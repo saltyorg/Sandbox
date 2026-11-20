@@ -11,4 +11,5 @@ ignored_roles:
   - "n8n_runner"
   - "plex_auto_languages"
   - "sanity_check"
+  - "silo_migrate"
   - "sure_worker"
