@@ -51,3 +51,15 @@ announcements:
       `docker logs recyclarr` now shows JSON unless you set `server.logging.format` to `text` in `/opt/recyclarr/settings.yml`. Log files have moved from `/opt/recyclarr/logs/cli` to `/opt/recyclarr/logs/server`.
 
       See https://recyclarr.dev/guide/upgrade-guide/v9.0/ for the full list of changes, including removed commands.
+
+  - date: "2026-12-01"
+    title: "Breaking Changes: Silo"
+    required_folder: "/opt/silo"
+    message: |
+      ## Silo role update
+
+      The Silo role is available again and now deploys the single-container image, which bundles PostgreSQL and Redis. Its data is stored in `/opt/silo/config` (by default).
+
+      Existing installations must be migrated with `sb install sandbox-silo-migrate`. The regular `sb install sandbox-silo` refuses to run until this is done, so Silo never starts on an empty database. The migration copies the database and links the application folders, so the existing `postgres`, `redis`, `plugins`, `artwork` and `compat` folders in `/opt/silo` are left untouched. Once Silo works, you can delete them.
+
+      For further assistance, join us in Discord.
