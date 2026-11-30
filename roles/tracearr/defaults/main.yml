@@ -174,7 +174,7 @@ tracearr_role_docker_envs: "{{ lookup('role_var', '_docker_envs_default', role='
 # Volumes
 tracearr_role_docker_volumes_default:
   - "{{ lookup('role_var', '_paths_location', role='tracearr') }}/backup:/data/backup"
-  - "{{ lookup('role_var', '_paths_location', role='tracearr') }}/image-cache:/app/data/image-cache"
+  - "{{ lookup('role_var', '_paths_location', role='tracearr') }}/image-cache:/data/tracearr/image-cache"
 tracearr_role_docker_volumes_custom: []
 tracearr_role_docker_volumes: "{{ lookup('role_var', '_docker_volumes_default', role='tracearr')
                                   + lookup('role_var', '_docker_volumes_custom', role='tracearr') }}"
