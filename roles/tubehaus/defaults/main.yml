@@ -19,8 +19,9 @@ tubehaus_name: tubehaus
 
 # Who may open TubeHaus.
 # Valid options: auto, none, basic, accounts
+# none: sign-in is left to the Traefik SSO middleware (Authelia) and everyone who passes it shares one library
 # auto: the TubeHaus server decides from its settings page (first start asks for a setup code from the server container logs)
-tubehaus_role_auth: "auto"
+tubehaus_role_auth: "none"
 # Send YouTube through a proxy of your own (host:port). Empty connects directly.
 tubehaus_role_proxy: ""
 
