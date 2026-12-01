@@ -20,6 +20,11 @@
 - name: Create directories
   ansible.builtin.include_tasks: "{{ resources_tasks_path }}/directories/create_directories.yml"
 
+- name: Check if `config.yaml` exists
+  ansible.builtin.stat:
+    path: "{{ lookup('role_var', '_paths_location', role='beets') }}/config.yaml"
+  register: beets_config
+
 - name: Create Docker container
   ansible.builtin.include_tasks: "{{ resources_tasks_path }}/docker/create_docker_container.yml"
 
@@ -31,20 +36,17 @@
     job: "docker exec -u abc {{ lookup('role_var', '_docker_container', role='beets') }} /bin/bash -c 'beet import -q /downloads'"
     state: present
 
+# The image copies its default config on the first start; wait until it has content.
 - name: Wait for config.yaml to be created
   ansible.builtin.wait_for:
     path: "{{ lookup('role_var', '_paths_location', role='beets') }}/config.yaml"
-    state: present
+    search_regex: '\S'
+  when: (not beets_config.stat.exists)
 
-- name: Stop Docker container
-  ansible.builtin.include_tasks: "{{ resources_tasks_path }}/docker/stop_docker_container.yml"
-
+# Beets reads the config on every command and never rewrites it, so no restart is needed.
 - name: Set filename length
   ansible.builtin.lineinfile:
     path: "{{ lookup('role_var', '_paths_location', role='beets') }}/config.yaml"
     line: "max_filename_length: 255"
     insertafter: per_disc*
     state: present
-
-- name: Start Docker container
-  ansible.builtin.include_tasks: "{{ resources_tasks_path }}/docker/start_docker_container.yml"
