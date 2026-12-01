@@ -12,9 +12,9 @@
     path: "{{ lookup('role_var', '_paths_rtorrent_rc_location', role='rflood') }}"
     section: null
     option: "{{ item.option }}"
-    value: "{{ item.value }}"
+    value: "{{ item.value | default(omit) }}"
     no_extra_spaces: false
-    state: present
+    state: "{{ item.state | default('present') }}"
     owner: "{{ user.name }}"
     group: "{{ user.name }}"
     mode: "0664"
