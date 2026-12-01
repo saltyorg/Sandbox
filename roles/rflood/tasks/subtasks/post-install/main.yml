@@ -12,15 +12,25 @@
     path: "{{ lookup('role_var', '_paths_rtorrent_rc_location', role='rflood') }}"
     state: present
 
-- name: Post-Install | Wait for 10 seconds
-  ansible.builtin.wait_for:
-    timeout: 10
+- name: Post-Install | Wait for Flood to start
+  community.docker.docker_container_exec:
+    container: "{{ lookup('role_var', '_docker_container', role='rflood') }}"
+    argv:
+      - "bash"
+      - "-c"
+      - "exec 3<>/dev/tcp/127.0.0.1/{{ lookup('role_var', '_web_port', role='rflood') }}"
+  register: rflood_ready
+  until: (rflood_ready.rc | default(1) == 0)
+  retries: 120
+  delay: 1
+  changed_when: false
+  failed_when: (rflood_ready.rc | default(1) != 0)
 
 - name: Post-Install | Stop container
   ansible.builtin.include_tasks: "{{ resources_tasks_path }}/docker/stop_docker_container.yml"
 
 - name: Post-Install | Settings Task
-  ansible.builtin.include_tasks: "settings/main.yml"
+  ansible.builtin.include_tasks: "subtasks/settings/main.yml"
 
 - name: Post-Install | Start container
   ansible.builtin.include_tasks: "{{ resources_tasks_path }}/docker/start_docker_container.yml"

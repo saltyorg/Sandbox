@@ -35,8 +35,18 @@
 - name: Create directories
   ansible.builtin.include_tasks: "{{ resources_tasks_path }}/directories/create_directories.yml"
 
+- name: Check if `{{ lookup('role_var', '_paths_rtorrent_rc_location', role='rflood') | basename }}` exists
+  ansible.builtin.stat:
+    path: "{{ lookup('role_var', '_paths_rtorrent_rc_location', role='rflood') }}"
+  register: rflood_role_paths_rtorrent_rc_stat
+
+- name: Settings Tasks
+  ansible.builtin.include_tasks: "subtasks/settings/main.yml"
+  when: rflood_role_paths_rtorrent_rc_stat.stat.exists
+
 - name: Create Docker container
   ansible.builtin.include_tasks: "{{ resources_tasks_path }}/docker/create_docker_container.yml"
 
 - name: Post-Install Tasks
   ansible.builtin.include_tasks: "subtasks/post-install/main.yml"
+  when: (not rflood_role_paths_rtorrent_rc_stat.stat.exists)

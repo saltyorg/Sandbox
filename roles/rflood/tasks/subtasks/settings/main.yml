@@ -1,5 +1,5 @@
 ####################################################################################
-# Title:         Sandbox: rflood | Post-Install | Settings | Existing Installs     #
+# Title:         Sandbox: rflood | Settings                                        #
 # Author(s):     salty                                                             #
 # URL:           https://github.com/saltyorg/Sandbox                               #
 # --                                                                               #
@@ -7,7 +7,7 @@
 #                   GNU General Public License v3.0                                #
 ####################################################################################
 ---
-- name: Post-Install | Settings | Update 'rtorrent.rc' config settings
+- name: Settings | Update 'rtorrent.rc' config settings
   community.general.ini_file:
     path: "{{ lookup('role_var', '_paths_rtorrent_rc_location', role='rflood') }}"
     section: null
