@@ -7,6 +7,19 @@
 #                   GNU General Public License v3.0                                #
 ####################################################################################
 ---
+# rTorrent 0.16 no longer accepts these lines from the image's earlier default 'rtorrent.rc' and does not start with them.
+- name: Settings | Update 'rtorrent.rc' lines that rTorrent 0.16 rejects
+  ansible.builtin.replace:
+    path: "{{ lookup('role_var', '_paths_rtorrent_rc_location', role='rflood') }}"
+    regexp: "{{ item.regexp }}"
+    replace: "{{ item.replace }}"
+  loop:
+    - { regexp: '^network\.port_random\.set(\s*=)', replace: 'network.listen.port.random.set\1' }
+    - { regexp: '^schedule2(\s*=)', replace: 'schedule\1' }
+    - { regexp: '^(encoding\.add\s*=.*)$', replace: '#\1' }
+    - { regexp: '^network\.max_open_sockets\.set = 300$', replace: 'network.max_open_sockets.set = 512' }
+    - { regexp: '^log\.add_output = "info", "log"$', replace: 'log.add_output = "errors", "log"\nlog.add_output = "events", "log"' }
+
 - name: Settings | Update 'rtorrent.rc' config settings
   community.general.ini_file:
     path: "{{ lookup('role_var', '_paths_rtorrent_rc_location', role='rflood') }}"
