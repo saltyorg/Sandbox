@@ -50,13 +50,29 @@
 - name: Create Docker container
   ansible.builtin.include_tasks: "{{ resources_tasks_path }}/docker/create_docker_container.yml"
 
-- name: Wait for 10 seconds
-  ansible.builtin.wait_for:
-    timeout: 10
+# PufferPanel creates its database schema before it opens the web port.
+- name: Wait for PufferPanel to start
+  community.docker.docker_container_exec:
+    container: "{{ lookup('role_var', '_docker_container', role='pufferpanel') }}"
+    argv:
+      - "nc"
+      - "-z"
+      - "127.0.0.1"
+      - "{{ lookup('role_var', '_web_port', role='pufferpanel') }}"
+  register: pufferpanel_ready
+  until: (pufferpanel_ready.rc | default(1) == 0)
+  retries: 120
+  delay: 1
+  changed_when: false
+  failed_when: (pufferpanel_ready.rc | default(1) != 0)
   when: (not pufferpanel_config.stat.exists)
 
+# The command exits with 0 even when it could not add the user, so check its output too.
 - name: Create admin user
   community.docker.docker_container_exec:
     container: "{{ pufferpanel_name }}"
     command: "/pufferpanel/bin/pufferpanel user add --admin --name {{ user.name }} --email {{ user.email }} --password {{ user.pass }}"
+  register: pufferpanel_admin
+  failed_when: (pufferpanel_admin.rc | default(1) != 0) or ('User added' not in (pufferpanel_admin.stdout | default('')))
   when: (not pufferpanel_config.stat.exists)
+  no_log: true
