@@ -79,9 +79,20 @@
 - name: Create Docker container
   ansible.builtin.include_tasks: "{{ resources_tasks_path }}/docker/create_docker_container.yml"
 
-- name: koel | Wait 15 seconds before continuing
-  ansible.builtin.wait_for:
-    timeout: 15
+- name: Wait for Koel to start
+  community.docker.docker_container_exec:
+    container: "{{ lookup('role_var', '_docker_container', role='koel') }}"
+    argv:
+      - "bash"
+      - "-c"
+      - "exec 3<>/dev/tcp/127.0.0.1/{{ lookup('role_var', '_web_port', role='koel') }}"
+  register: koel_ready
+  until: (koel_ready.rc | default(1) == 0)
+  retries: 300
+  delay: 1
+  changed_when: false
+  failed_when: (koel_ready.rc | default(1) != 0)
+  when: (not stat_koel_db_folder.stat.exists)
 
 - name: Init koel
   community.docker.docker_container_exec:
@@ -91,6 +102,7 @@
   register: koel_init
   until: "koel_init is not failed"
   retries: 5
+  failed_when: (koel_init.rc | default(1) != 0)
   when: (not stat_koel_db_folder.stat.exists)
 
 - name: Generate Admin password hash
