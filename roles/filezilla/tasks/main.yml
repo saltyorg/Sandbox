@@ -22,12 +22,3 @@
 
 - name: Create Docker container
   ansible.builtin.include_tasks: "{{ resources_tasks_path }}/docker/create_docker_container.yml"
-
-- name: Filezilla directory permissions | Wait 30 seconds before continuing
-  ansible.builtin.wait_for:
-    timeout: 30
-
-- name: Reset directory ownership
-  ansible.builtin.include_tasks: "{{ resources_tasks_path }}/directories/chown.yml"
-  vars:
-    chown_paths: "{{ lookup('role_var', '_paths_folders_list', role='filezilla') }}"
