@@ -33,22 +33,45 @@
     - (nextcloud_skip_data_directory_permissions_check is defined)
     - (nextcloud_skip_data_directory_permissions_check | bool)
   block:
-    - name: Set '_nextcloud_config_path' variable
-      ansible.builtin.set_fact:
-        _nextcloud_config_path: "{{ lookup('role_var', '_paths_location', role='nextcloud') }}/config/config.php"
+    # Apache only starts once the image's entrypoint has finished installing or upgrading.
+    - name: Wait for Nextcloud to start
+      community.docker.docker_container_exec:
+        container: "{{ lookup('role_var', '_docker_container', role='nextcloud') }}"
+        argv:
+          - "bash"
+          - "-c"
+          - "exec 3<>/dev/tcp/127.0.0.1/{{ lookup('role_var', '_web_port', role='nextcloud') }}"
+      register: nextcloud_ready
+      until: (nextcloud_ready.rc | default(1) == 0)
+      retries: 600
+      delay: 1
+      changed_when: false
+      failed_when: (nextcloud_ready.rc | default(1) != 0)
 
-    - name: Wait for 'config.php' to be created
-      ansible.builtin.wait_for:
-        path: "{{ _nextcloud_config_path }}"
-        state: present
-        timeout: 120
+    # Exits with 1 and no output when the key is not set yet.
+    - name: Get check_data_directory_permissions
+      community.docker.docker_container_exec:
+        container: "{{ lookup('role_var', '_docker_container', role='nextcloud') }}"
+        argv:
+          - "php"
+          - "/var/www/html/occ"
+          - "config:system:get"
+          - "check_data_directory_permissions"
+      register: nextcloud_check_data_directory_permissions
+      changed_when: false
+      failed_when: (nextcloud_check_data_directory_permissions.rc | default(2) not in [0, 1])
 
+    # Nextcloud reads config.php on every request, so no restart is needed.
     - name: Set check_data_directory_permissions to false
-      ansible.builtin.lineinfile:
-        path: "{{ _nextcloud_config_path }}"
-        insertbefore: '^(\s*)\);(\s*)$'
-        search_string: "check_data_directory_permissions"
-        line: "  'check_data_directory_permissions' => false,"
-
-    - name: Restart Docker container
-      ansible.builtin.include_tasks: "{{ resources_tasks_path }}/docker/restart_docker_container.yml"
+      community.docker.docker_container_exec:
+        container: "{{ lookup('role_var', '_docker_container', role='nextcloud') }}"
+        argv:
+          - "php"
+          - "/var/www/html/occ"
+          - "config:system:set"
+          - "check_data_directory_permissions"
+          - "--value=false"
+          - "--type=boolean"
+      register: nextcloud_check_data_directory_permissions_set
+      failed_when: (nextcloud_check_data_directory_permissions_set.rc | default(1) != 0)
+      when: (nextcloud_check_data_directory_permissions.stdout | trim != 'false')
