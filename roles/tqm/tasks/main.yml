@@ -108,14 +108,13 @@
     mode: "0664"
     force: true
 
-- name: Load 'tqm_service'
+# The timer starts the service, at boot and every hour, so the service itself stays disabled.
+- name: Disable 'tqm_service'
   ansible.builtin.include_tasks: "{{ resources_tasks_path }}/systemd/manage_service.yml"
   vars:
     _service_name: tqm.service
-    _service_state: started
-    _service_enabled: true
+    _service_enabled: false
     _service_daemon_reload: true
-    _service_reenable: true
   when: (not (continuous_integration | bool))
 
 - name: Import 'tqm_timer'
