@@ -12,6 +12,7 @@
     container: "{{ lookup('role_var', '_docker_container', role='authelia') }}"
     command: "authelia crypto hash generate pbkdf2 --password {{ dockhand_saltbox.facts.oidc_client_secret }}"
   register: dockhand_oidc_hash_result
+  failed_when: (dockhand_oidc_hash_result.rc | default(1) != 0)
   ignore_errors: true
   no_log: true
 

@@ -66,6 +66,7 @@
       - "config"
       - "create"
   register: recyclarr_config_create
+  failed_when: (recyclarr_config_create.rc | default(1) != 0)
   until: recyclarr_config_create is succeeded
   retries: 5
   delay: 5

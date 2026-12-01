@@ -97,6 +97,7 @@
           - -c
           - "SELECT id, username, role::text, encode(password, 'hex') FROM users ORDER BY id"
       register: koito_migrate_postgres_users
+      failed_when: (koito_migrate_postgres_users.rc | default(1) != 0)
       changed_when: false
       when: (lookup('role_var', '_postgres_deploy', role='koito_migrate') | bool)
 
