@@ -43,9 +43,20 @@
 - name: New install
   when: (not gitea_install_stat.stat.exists)
   block:
-    - name: Wait 30 seconds before continuing
-      ansible.builtin.wait_for:
-        timeout: 30
+    # The image runs its first-start setup as root before the web server starts.
+    - name: Wait for Gitea to start
+      community.docker.docker_container_exec:
+        container: "{{ lookup('role_var', '_docker_container', role='gitea') }}"
+        argv:
+          - "bash"
+          - "-c"
+          - "exec 3<>/dev/tcp/127.0.0.1/{{ lookup('role_var', '_web_port', role='gitea') }}"
+      register: gitea_ready
+      until: (gitea_ready.rc | default(1) == 0)
+      retries: 120
+      delay: 1
+      changed_when: false
+      failed_when: (gitea_ready.rc | default(1) != 0)
 
     - name: Chown directories
       ansible.builtin.include_tasks: "{{ resources_tasks_path }}/directories/create_directories.yml"
