@@ -54,7 +54,7 @@
     - name: Remove existing Koito Docker container
       ansible.builtin.include_tasks: "{{ resources_tasks_path }}/docker/remove_docker_container.yml"
       vars:
-        container_name: "{{ koito_name }}"
+        container_name: "{{ lookup('role_var', '_docker_container', role='koito') }}"
 
     - name: Import PostgreSQL role
       ansible.builtin.include_role:
@@ -64,22 +64,12 @@
         postgres_instances: ["{{ lookup('role_var', '_postgres_name', role='koito_migrate') }}"]
         postgres_role_docker_image_tag: "{{ lookup('role_var', '_postgres_docker_image_tag', role='koito_migrate') }}"
         postgres_role_docker_image_repo: "{{ lookup('role_var', '_postgres_docker_image_repo', role='koito_migrate') }}"
-        postgres_role_paths_folder: "{{ koito_name }}"
+        postgres_role_paths_folder: "{{ lookup('role_var', '_postgres_paths_folder', role='koito_migrate') }}"
         postgres_role_paths_location: "{{ lookup('role_var', '_postgres_paths_location', role='koito_migrate') }}"
         postgres_role_docker_env_db: "{{ lookup('role_var', '_postgres_docker_env_db', role='koito_migrate') }}"
         postgres_role_docker_env_user_include: "{{ lookup('role_var', '_postgres_user', role='koito_migrate') }}"
         postgres_role_docker_env_password_include: "{{ lookup('role_var', '_postgres_password', role='koito_migrate') }}"
-        postgres_role_docker_healthcheck: "{{ lookup('role_var', '_postgres_docker_healthcheck', role='koito_migrate') }}"
-      when: (lookup('role_var', '_postgres_deploy', role='koito_migrate') | bool)
-
-    - name: Set Koito database URL
-      ansible.builtin.set_fact:
-        koito_migrate_database_url_effective: "{{ lookup('role_var', '_database_url', role='koito_migrate', default='postgres://' + lookup('role_var', '_postgres_user', role='koito_migrate', default=lookup('role_var', '_docker_env_user', role='postgres'), default_if_empty=true) + ':' + lookup('role_var', '_postgres_password', role='koito_migrate', default=lookup('role_var', '_docker_env_password', role='postgres'), default_if_empty=true) + '@' + lookup('role_var', '_postgres_name', role='koito_migrate') + ':5432/' + lookup('role_var', '_postgres_docker_env_db', role='koito_migrate'), default_if_empty=true) }}"
-      no_log: true
-
-    - name: Set Koito PostgreSQL user
-      ansible.builtin.set_fact:
-        koito_migrate_postgres_user_effective: "{{ lookup('role_var', '_postgres_user', role='koito_migrate', default=lookup('role_var', '_docker_env_user', role='postgres'), default_if_empty=true) }}"
+        postgres_role_docker_healthcheck: "{{ lookup('role_var', '_postgres_docker_healthcheck_lookup', role='koito_migrate') }}"
       when: (lookup('role_var', '_postgres_deploy', role='koito_migrate') | bool)
 
     - name: Read Koito PostgreSQL users
@@ -88,7 +78,7 @@
         argv:
           - psql
           - -U
-          - "{{ koito_migrate_postgres_user_effective }}"
+          - "{{ lookup('role_var', '_postgres_user_lookup', role='koito_migrate') }}"
           - -d
           - "{{ lookup('role_var', '_postgres_docker_env_db', role='koito_migrate') }}"
           - -At
@@ -108,11 +98,8 @@
         - (lookup('role_var', '_postgres_deploy', role='koito_migrate') | bool)
         - (koito_migrate_postgres_users.stdout | trim | length == 0)
 
-    - name: Set Koito migration bridge environment
-      ansible.builtin.set_fact:
-        koito_migrate_bridge_envs: "{{ (koito_role_docker_envs_custom | default({})) | combine(lookup('role_var', '_docker_envs_custom', role='koito_migrate')) | combine({'KOITO_DATABASE_URL': koito_migrate_database_url_effective}) }}"
-      no_log: true
-
+    # The whole environment is passed, so the database URL also reaches the bridge when the
+    # user's own custom environment is set in the instance form (koito_docker_envs_custom).
     - name: Deploy Koito v0.2.1 migration bridge
       ansible.builtin.include_role:
         name: koito
@@ -124,7 +111,10 @@
         koito_role_depends_on_delay: "0"
         koito_role_depends_on_healthchecks: "false"
         koito_role_docker_image_tag: "v0.2.1"
-        koito_role_docker_envs_custom: "{{ koito_migrate_bridge_envs }}"
+        koito_role_docker_envs: "{{ lookup('role_var', '_docker_envs_default', role='koito')
+                                    | combine(lookup('role_var', '_docker_envs_custom', role='koito'))
+                                    | combine(lookup('role_var', '_docker_envs_custom', role='koito_migrate'))
+                                    | combine({'KOITO_DATABASE_URL': lookup('role_var', '_database_url_lookup', role='koito_migrate')}) }}"
 
     - name: Wait for Koito SQLite migration
       ansible.builtin.command:
@@ -175,7 +165,7 @@
     - name: Remove Koito v0.2.1 migration bridge
       ansible.builtin.include_tasks: "{{ resources_tasks_path }}/docker/remove_docker_container.yml"
       vars:
-        container_name: "{{ koito_name }}"
+        container_name: "{{ lookup('role_var', '_docker_container', role='koito') }}"
 
     - name: Remove legacy Koito PostgreSQL container
       ansible.builtin.include_tasks: "{{ resources_tasks_path }}/docker/remove_docker_container.yml"

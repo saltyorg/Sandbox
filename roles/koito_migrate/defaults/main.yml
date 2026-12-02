@@ -17,20 +17,26 @@ koito_migrate_name: koito-migrate
 # Settings
 ################################
 
-koito_migrate_role_postgres_deploy: "{{ koito_role_postgres_deploy | default(true) }}"
-koito_migrate_role_database_url: "{{ koito_role_database_url | default('') }}"
+koito_migrate_role_postgres_deploy: "{{ lookup('role_var', '_postgres_deploy', role='koito', default=true) }}"
+koito_migrate_role_database_url: "{{ lookup('role_var', '_database_url', role='koito', default='') }}"
+# Skip docs
+koito_migrate_role_database_url_lookup: "{{ lookup('role_var', '_database_url', role='koito_migrate', default='postgres://' + lookup('role_var', '_postgres_user_lookup', role='koito_migrate') + ':' + lookup('role_var', '_postgres_password_lookup', role='koito_migrate') + '@' + lookup('role_var', '_postgres_name', role='koito_migrate') + ':5432/' + lookup('role_var', '_postgres_docker_env_db', role='koito_migrate'), default_if_empty=true) }}"
 koito_migrate_role_docker_envs_custom: {}
 
 ################################
 # Postgres
 ################################
 
-koito_migrate_role_postgres_name: "{{ koito_role_postgres_name | default(koito_name + '-postgres') }}"
-koito_migrate_role_postgres_user: "{{ koito_role_postgres_user | default('') }}"
-koito_migrate_role_postgres_password: "{{ koito_role_postgres_password | default('') }}"
-koito_migrate_role_postgres_docker_env_db: "{{ koito_role_postgres_docker_env_db | default('koitodb') }}"
-koito_migrate_role_postgres_docker_image_tag: "{{ koito_role_postgres_docker_image_tag | default('16') }}"
-koito_migrate_role_postgres_docker_image_repo: "{{ koito_role_postgres_docker_image_repo | default('postgres') }}"
+koito_migrate_role_postgres_name: "{{ lookup('role_var', '_postgres_name', role='koito', default=koito_name + '-postgres') }}"
+koito_migrate_role_postgres_user: "{{ lookup('role_var', '_postgres_user', role='koito', default='') }}"
+koito_migrate_role_postgres_password: "{{ lookup('role_var', '_postgres_password', role='koito', default='') }}"
+# Skip docs
+koito_migrate_role_postgres_user_lookup: "{{ lookup('role_var', '_postgres_user', role='koito_migrate', default=lookup('role_var', '_docker_env_user', role='postgres'), default_if_empty=true) }}"
+# Skip docs
+koito_migrate_role_postgres_password_lookup: "{{ lookup('role_var', '_postgres_password', role='koito_migrate', default=lookup('role_var', '_docker_env_password', role='postgres'), default_if_empty=true) }}"
+koito_migrate_role_postgres_docker_env_db: "{{ lookup('role_var', '_postgres_docker_env_db', role='koito', default='koitodb') }}"
+koito_migrate_role_postgres_docker_image_tag: "{{ lookup('role_var', '_postgres_docker_image_tag', role='koito', default='16') }}"
+koito_migrate_role_postgres_docker_image_repo: "{{ lookup('role_var', '_postgres_docker_image_repo', role='koito', default='postgres') }}"
 koito_migrate_role_postgres_docker_healthcheck:
   test:
     - "CMD"
@@ -38,9 +44,13 @@ koito_migrate_role_postgres_docker_healthcheck:
     - "-d"
     - "{{ lookup('role_var', '_postgres_docker_env_db', role='koito_migrate') }}"
     - "-U"
-    - "{{ lookup('role_var', '_postgres_user', role='koito_migrate', default=lookup('role_var', '_docker_env_user', role='postgres'), default_if_empty=true) }}"
+    - "{{ lookup('role_var', '_postgres_user_lookup', role='koito_migrate') }}"
   start_period: 20s
   interval: 30s
   retries: 5
   timeout: 5s
-koito_migrate_role_postgres_paths_location: "{{ lookup('role_var', '_paths_location', role='koito') }}/postgres"
+# Skip docs
+koito_migrate_role_postgres_docker_healthcheck_lookup: "{{ lookup('role_var', '_postgres_docker_healthcheck', role='koito', default=lookup('role_var', '_postgres_docker_healthcheck', role='koito_migrate')) }}"
+koito_migrate_role_postgres_paths_folder: "{{ lookup('role_var', '_postgres_paths_folder', role='koito', default=koito_name) }}"
+# The legacy default was built from koito_role_postgres_paths_folder itself, so only that form moves it.
+koito_migrate_role_postgres_paths_location: "{{ lookup('role_var', '_postgres_paths_location', role='koito', default=server_appdata_path + '/' + (koito_role_postgres_paths_folder | default(koito_name)) + '/postgres') }}"
