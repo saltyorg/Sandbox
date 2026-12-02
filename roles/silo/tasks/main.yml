@@ -22,20 +22,26 @@
     path: "{{ lookup('role_var', '_paths_location', role='silo') }}/config/postgres/data/PG_VERSION"
   register: silo_migrated_postgres
 
-- name: Validate legacy Silo database type
+- name: Check for migrated Silo plugins folder
+  ansible.builtin.stat:
+    path: "{{ lookup('role_var', '_paths_location', role='silo') }}/config/silo/plugins"
+  register: silo_migrated_plugins
+
+- name: Validate Silo database URL
   ansible.builtin.fail:
-    msg: "The legacy Silo installation uses an external PostgreSQL database. The single-container image only supports its bundled database, so this installation cannot be migrated automatically. Move the data into the bundled database manually, then remove silo_role_postgres_deploy and silo_role_database_url from the inventory."
+    msg: "silo_role_database_url points at the legacy {{ lookup('role_var', '_postgres_name', role='silo', default=silo_name + '-postgres') }} container, which the single-container image replaces. Remove it from the inventory to use the bundled database."
   when:
-    - (silo_legacy_postgres.stat.exists or silo_legacy_plugins.stat.exists)
-    - (not silo_migrated_postgres.stat.exists)
-    - ((not (lookup('role_var', '_postgres_deploy', role='silo', default=true) | bool)) or (lookup('role_var', '_database_url', role='silo', default='') | trim | length > 0))
+    - (lookup('role_var', '_database_url', role='silo') | trim | length > 0)
+    - ((lookup('role_var', '_database_url', role='silo') | urlsplit('hostname')) in [(lookup('role_var', '_postgres_name', role='silo', default=silo_name + '-postgres') | lower), 'localhost', '127.0.0.1', '::1'])
 
 - name: Validate Silo migration state
   ansible.builtin.fail:
     msg: "A legacy multi-container Silo installation was found, but it has not been migrated. Run 'sb install sandbox-silo-migrate' before installing Silo."
   when:
     - (silo_legacy_postgres.stat.exists or silo_legacy_plugins.stat.exists)
-    - (not silo_migrated_postgres.stat.exists)
+    - (not (silo_migrated_plugins.stat.exists
+            if (lookup('role_var', '_database_url', role='silo') | trim | length > 0)
+            else silo_migrated_postgres.stat.exists))
 
 - name: "Save Silo Saltbox facts"
   saltbox_facts:
@@ -93,13 +99,16 @@
   register: silo_migrated_database
   changed_when: false
   failed_when: false
-  when: (silo_legacy_postgres.stat.exists or silo_legacy_plugins.stat.exists)
+  when:
+    - (silo_legacy_postgres.stat.exists or silo_legacy_plugins.stat.exists)
+    - (lookup('role_var', '_database_url', role='silo') | trim | length == 0)
 
 - name: Validate migrated Silo database
   ansible.builtin.fail:
     msg: "The migrated Silo database in {{ lookup('role_var', '_paths_location', role='silo') }}/config/postgres is incomplete or has no users. Run 'sb install sandbox-silo-migrate' to complete the migration."
   when:
     - (silo_legacy_postgres.stat.exists or silo_legacy_plugins.stat.exists)
+    - (lookup('role_var', '_database_url', role='silo') | trim | length == 0)
     - (((silo_migrated_database.status | default(1)) != 0) or (not ((silo_migrated_database.container.Output | default('') | trim | split('\n') | last) is match('silo[|][1-9][0-9]*$'))))
 
 - name: Add DNS record

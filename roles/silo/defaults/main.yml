@@ -25,6 +25,14 @@ silo_role_abs_enabled: false
 silo_role_secret_key: "{{ silo_saltbox_facts.facts.secret_key }}"
 
 ################################
+# Postgres
+################################
+
+# Connection string of an external PostgreSQL database
+# Leave empty to use the database bundled in the image
+silo_role_database_url: ""
+
+################################
 # Paths
 ################################
 
@@ -112,6 +120,9 @@ silo_role_docker_envs_default:
   TZ: "{{ tz }}"
   SECRET_KEY: "{{ lookup('role_var', '_secret_key', role='silo') }}"
   ENABLE_REDIS: "true"
+  DATABASE_URL: "{{ lookup('role_var', '_database_url', role='silo')
+                 if (lookup('role_var', '_database_url', role='silo') | trim | length > 0)
+                 else omit }}"
 silo_role_docker_envs_custom: {}
 silo_role_docker_envs: "{{ lookup('role_var', '_docker_envs_default', role='silo')
                            | combine(lookup('role_var', '_docker_envs_custom', role='silo')) }}"

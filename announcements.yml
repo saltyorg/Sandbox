@@ -62,6 +62,6 @@ announcements:
 
       Existing installations must be migrated with `sb install sandbox-silo-migrate`. The regular `sb install sandbox-silo` refuses to run until this is done, so Silo never starts on an empty database. The migration copies the database and links the application folders, so the existing `postgres`, `redis`, `plugins`, `artwork` and `compat` folders in `/opt/silo` are left untouched. Once Silo works, you can delete them.
 
-      If Silo used an external PostgreSQL database (`silo_role_postgres_deploy: false` or `silo_role_database_url`), the migration cannot move it. Move the data into the bundled database manually, then remove those settings from the inventory.
+      If Silo used an external PostgreSQL database through `silo_role_database_url`, keep that setting. The migration then moves only the application folders, and Silo keeps using that database. If `silo_role_database_url` points at the old `silo-postgres` container, remove it before migrating.
 
       For further assistance, join us in Discord.

@@ -51,6 +51,8 @@ silo_migrate_role_postgres_paths_folder: "{{ lookup('role_var', '_postgres_paths
 silo_migrate_role_postgres_paths_location: "{{ lookup('role_var', '_postgres_paths_location', role='silo', default=server_appdata_path + '/' + lookup('role_var', '_postgres_paths_folder', role='silo_migrate') + '/postgres') }}"
 # Connection string of an external PostgreSQL database used by the legacy Silo installation
 silo_migrate_role_database_url: "{{ lookup('role_var', '_database_url', role='silo', default='') }}"
+# Skip docs
+silo_migrate_role_database_external_lookup: "{{ lookup('role_var', '_database_url', role='silo_migrate') | trim | length > 0 }}"
 
 ################################
 # Redis
