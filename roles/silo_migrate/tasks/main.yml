@@ -7,6 +7,11 @@
 #                   GNU General Public License v3.0                      #
 ##########################################################################
 ---
+- name: Validate legacy Silo database type
+  ansible.builtin.fail:
+    msg: "The legacy Silo installation uses an external PostgreSQL database. The single-container image only supports its bundled database, so this installation cannot be migrated automatically. Move the data into the bundled database manually, then remove silo_role_postgres_deploy and silo_role_database_url from the inventory."
+  when: ((not (lookup('role_var', '_postgres_deploy', role='silo_migrate') | bool)) or (lookup('role_var', '_database_url', role='silo_migrate') | trim | length > 0))
+
 - name: Check for legacy Silo PostgreSQL data
   ansible.builtin.stat:
     path: "{{ lookup('role_var', '_postgres_paths_location', role='silo_migrate') }}/PG_VERSION"
@@ -33,7 +38,7 @@
     - name: Remove existing Silo Docker container
       ansible.builtin.include_tasks: "{{ resources_tasks_path }}/docker/remove_docker_container.yml"
       vars:
-        container_name: "{{ silo_name }}"
+        container_name: "{{ lookup('role_var', '_docker_container', role='silo') }}"
 
     - name: Import PostgreSQL role
       ansible.builtin.include_role:
@@ -44,16 +49,12 @@
         postgres_role_docker_image_repo: "{{ lookup('role_var', '_postgres_docker_image_repo', role='silo_migrate') }}"
         postgres_role_docker_image_tag: "{{ lookup('role_var', '_postgres_docker_image_tag', role='silo_migrate') }}"
         postgres_role_docker_shm_size: "{{ lookup('role_var', '_postgres_docker_shm_size', role='silo_migrate') }}"
-        postgres_role_paths_folder: "{{ silo_name }}"
+        postgres_role_paths_folder: "{{ lookup('role_var', '_postgres_paths_folder', role='silo_migrate') }}"
         postgres_role_paths_location: "{{ lookup('role_var', '_postgres_paths_location', role='silo_migrate') }}"
         postgres_role_docker_env_db: "{{ lookup('role_var', '_postgres_docker_env_db', role='silo_migrate') }}"
         postgres_role_docker_env_user_include: "{{ lookup('role_var', '_postgres_user', role='silo_migrate') }}"
         postgres_role_docker_env_password_include: "{{ lookup('role_var', '_postgres_password', role='silo_migrate') }}"
         postgres_role_docker_healthcheck: "{{ lookup('role_var', '_postgres_docker_healthcheck', role='silo_migrate') }}"
-
-    - name: Set Silo PostgreSQL user
-      ansible.builtin.set_fact:
-        silo_migrate_postgres_user: "{{ lookup('role_var', '_postgres_user', role='silo_migrate', default=lookup('role_var', '_docker_env_user', role='postgres'), default_if_empty=true) }}"
 
     - name: Wait for legacy Silo PostgreSQL
       community.docker.docker_container_exec:
@@ -61,7 +62,7 @@
         argv:
           - pg_isready
           - -U
-          - "{{ silo_migrate_postgres_user }}"
+          - "{{ lookup('role_var', '_postgres_user_lookup', role='silo_migrate') }}"
           - -d
           - "{{ lookup('role_var', '_postgres_docker_env_db', role='silo_migrate') }}"
       register: silo_migrate_postgres_ready
@@ -77,7 +78,7 @@
         argv:
           - psql
           - -U
-          - "{{ silo_migrate_postgres_user }}"
+          - "{{ lookup('role_var', '_postgres_user_lookup', role='silo_migrate') }}"
           - -d
           - "{{ lookup('role_var', '_postgres_docker_env_db', role='silo_migrate') }}"
           - -XAt
@@ -114,7 +115,7 @@
           PUID: "{{ uid | string }}"
           PGID: "{{ gid | string }}"
           SILO_DATA_ROOT: "{{ lookup('role_var', '_paths_location', role='silo') }}"
-          POSTGRES_USER: "{{ silo_migrate_postgres_user }}"
+          POSTGRES_USER: "{{ lookup('role_var', '_postgres_user_lookup', role='silo_migrate') }}"
           POSTGRES_DB: "{{ lookup('role_var', '_postgres_docker_env_db', role='silo_migrate') }}"
         mounts:
           - type: bind
@@ -149,7 +150,7 @@
 - name: Remove existing Silo Docker container
   ansible.builtin.include_tasks: "{{ resources_tasks_path }}/docker/remove_docker_container.yml"
   vars:
-    container_name: "{{ silo_name }}"
+    container_name: "{{ lookup('role_var', '_docker_container', role='silo') }}"
 
 - name: Set Silo database owner
   community.docker.docker_container:
@@ -202,7 +203,7 @@
 
 - name: Wait for Silo to become healthy
   community.docker.docker_container_info:
-    name: "{{ silo_name }}"
+    name: "{{ lookup('role_var', '_docker_container', role='silo') }}"
   register: silo_migrate_silo_info
   retries: 90
   delay: 10
@@ -211,7 +212,7 @@
 
 - name: Validate Silo health
   ansible.builtin.fail:
-    msg: "Silo did not become healthy. Check 'docker logs {{ silo_name }}'. The legacy data in {{ lookup('role_var', '_paths_location', role='silo') }} is unchanged."
+    msg: "Silo did not become healthy. Check docker logs {{ lookup('role_var', '_docker_container', role='silo') }}. The legacy data in {{ lookup('role_var', '_paths_location', role='silo') }} is unchanged."
   when: ((silo_migrate_silo_info.container.State.Health.Status | default('')) != 'healthy')
 
 - name: Validate migrated Silo installation
@@ -219,7 +220,7 @@
   block:
     - name: Read migrated Silo row counts
       community.docker.docker_container_exec:
-        container: "{{ silo_name }}"
+        container: "{{ lookup('role_var', '_docker_container', role='silo') }}"
         user: silo
         argv:
           - psql

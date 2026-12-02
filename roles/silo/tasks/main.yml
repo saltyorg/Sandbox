@@ -22,6 +22,14 @@
     path: "{{ lookup('role_var', '_paths_location', role='silo') }}/config/postgres/data/PG_VERSION"
   register: silo_migrated_postgres
 
+- name: Validate legacy Silo database type
+  ansible.builtin.fail:
+    msg: "The legacy Silo installation uses an external PostgreSQL database. The single-container image only supports its bundled database, so this installation cannot be migrated automatically. Move the data into the bundled database manually, then remove silo_role_postgres_deploy and silo_role_database_url from the inventory."
+  when:
+    - (silo_legacy_postgres.stat.exists or silo_legacy_plugins.stat.exists)
+    - (not silo_migrated_postgres.stat.exists)
+    - ((not (lookup('role_var', '_postgres_deploy', role='silo', default=true) | bool)) or (lookup('role_var', '_database_url', role='silo', default='') | trim | length > 0))
+
 - name: Validate Silo migration state
   ansible.builtin.fail:
     msg: "A legacy multi-container Silo installation was found, but it has not been migrated. Run 'sb install sandbox-silo-migrate' before installing Silo."
