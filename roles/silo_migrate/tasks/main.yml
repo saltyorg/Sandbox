@@ -108,6 +108,7 @@
           - "{{ lookup('role_var', '_validation_query', role='silo_migrate') }}"
       register: silo_migrate_legacy_counts
       changed_when: false
+      failed_when: (silo_migrate_legacy_counts.rc | default(1) != 0)
 
     - name: Stop legacy Silo PostgreSQL container
       ansible.builtin.include_tasks: "{{ resources_tasks_path }}/docker/stop_docker_container.yml"
@@ -249,6 +250,7 @@
           - "{{ lookup('role_var', '_validation_query', role='silo_migrate') }}"
       register: silo_migrate_new_counts
       changed_when: false
+      failed_when: (silo_migrate_new_counts.rc | default(1) != 0)
 
     - name: Validate migrated Silo row counts
       ansible.builtin.fail:
