@@ -52,7 +52,7 @@ announcements:
 
       See https://recyclarr.dev/guide/upgrade-guide/v9.0/ for the full list of changes, including removed commands.
 
-  - date: "2026-12-01"
+  - date: "2026-12-04"
     title: "Breaking Changes: Silo"
     required_folder: "/opt/silo"
     message: |
