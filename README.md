@@ -178,6 +178,13 @@ Before opening a new issue, search existing ones to see if the app has already b
         </a>
     </td>
     <td align="center" style="word-wrap: break-word; width: 150.0; height: 150.0">
+        <a href=https://github.com/After-Shock>
+            <img src=https://avatars.githubusercontent.com/u/17056047?v=4 width="100;"  alt=Sully/>
+            <br />
+            <sub style="font-size:14px"><b>Sully</b></sub>
+        </a>
+    </td>
+    <td align="center" style="word-wrap: break-word; width: 150.0; height: 150.0">
         <a href=https://github.com/Zuke97>
             <img src=https://avatars.githubusercontent.com/u/17680409?v=4 width="100;"  alt=Zuke97/>
             <br />
@@ -205,6 +212,8 @@ Before opening a new issue, search existing ones to see if the app has already b
             <sub style="font-size:14px"><b>kxzaon</b></sub>
         </a>
     </td>
+</tr>
+<tr>
     <td align="center" style="word-wrap: break-word; width: 150.0; height: 150.0">
         <a href=https://github.com/dvsmasta>
             <img src=https://avatars.githubusercontent.com/u/14364893?v=4 width="100;"  alt=dvsmasta/>
@@ -212,20 +221,11 @@ Before opening a new issue, search existing ones to see if the app has already b
             <sub style="font-size:14px"><b>dvsmasta</b></sub>
         </a>
     </td>
-</tr>
-<tr>
     <td align="center" style="word-wrap: break-word; width: 150.0; height: 150.0">
         <a href=https://github.com/TAPCollins>
             <img src=https://avatars.githubusercontent.com/u/13802426?v=4 width="100;"  alt=Tom Collins/>
             <br />
             <sub style="font-size:14px"><b>Tom Collins</b></sub>
-        </a>
-    </td>
-    <td align="center" style="word-wrap: break-word; width: 150.0; height: 150.0">
-        <a href=https://github.com/After-Shock>
-            <img src=https://avatars.githubusercontent.com/u/17056047?v=4 width="100;"  alt=Sully/>
-            <br />
-            <sub style="font-size:14px"><b>Sully</b></sub>
         </a>
     </td>
     <td align="center" style="word-wrap: break-word; width: 150.0; height: 150.0">
