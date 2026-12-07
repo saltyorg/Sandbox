@@ -1,0 +1,142 @@
+##########################################################################
+# Title:            Sandbox: Silo                                        #
+# Author(s):        After-Shock                                          #
+# URL:              https://github.com/saltyorg/Sandbox                  #
+# --                                                                     #
+##########################################################################
+#                   GNU General Public License v3.0                      #
+##########################################################################
+---
+- name: Check for legacy Silo PostgreSQL data
+  ansible.builtin.stat:
+    path: "{{ lookup('role_var', '_paths_location', role='silo') }}/postgres/PG_VERSION"
+  register: silo_legacy_postgres
+
+- name: Check for legacy Silo plugins folder
+  ansible.builtin.stat:
+    path: "{{ lookup('role_var', '_paths_location', role='silo') }}/plugins"
+  register: silo_legacy_plugins
+
+- name: Check for migrated Silo PostgreSQL data
+  ansible.builtin.stat:
+    path: "{{ lookup('role_var', '_paths_location', role='silo') }}/config/postgres/data/PG_VERSION"
+  register: silo_migrated_postgres
+
+- name: Check for migrated Silo plugins folder
+  ansible.builtin.stat:
+    path: "{{ lookup('role_var', '_paths_location', role='silo') }}/config/silo/plugins"
+  register: silo_migrated_plugins
+
+- name: Validate Silo database URL
+  ansible.builtin.fail:
+    msg: "silo_role_database_url points at the legacy {{ lookup('role_var', '_postgres_name', role='silo', default=silo_name + '-postgres') }} container, which the single-container image replaces. Remove it from the inventory to use the bundled database."
+  when:
+    - (lookup('role_var', '_database_url', role='silo') | trim | length > 0)
+    - ((lookup('role_var', '_database_url', role='silo') | urlsplit('hostname')) in [(lookup('role_var', '_postgres_name', role='silo', default=silo_name + '-postgres') | lower), 'localhost', '127.0.0.1', '::1'])
+
+- name: Validate Silo migration state
+  ansible.builtin.fail:
+    msg: "A legacy multi-container Silo installation was found, but it has not been migrated. Run 'sb install sandbox-silo-migrate' before installing Silo."
+  when:
+    - (silo_legacy_postgres.stat.exists or silo_legacy_plugins.stat.exists)
+    - (not (silo_migrated_plugins.stat.exists
+            if (lookup('role_var', '_database_url', role='silo') | trim | length > 0)
+            else silo_migrated_postgres.stat.exists))
+
+- name: "Save Silo Saltbox facts"
+  saltbox_facts:
+    role: "silo"
+    instance: "{{ silo_name }}"
+    keys:
+      secret_key: "{{ lookup('ansible.builtin.password', '/dev/null', chars=['ascii_letters', 'digits'], length=50) }}"
+    owner: "{{ user.name }}"
+    group: "{{ user.name }}"
+    base_path: "{{ server_appdata_path }}"
+  register: silo_saltbox_facts
+  no_log: true
+
+- name: Validate Silo secret key
+  ansible.builtin.assert:
+    that:
+      - lookup('role_var', '_secret_key', role='silo') | trim | length > 0
+    fail_msg: "silo_role_secret_key must not be empty."
+
+- name: Remove existing Docker container
+  ansible.builtin.include_tasks: "{{ resources_tasks_path }}/docker/remove_docker_container.yml"
+
+- name: Check migrated Silo database
+  community.docker.docker_container:
+    name: "{{ silo_name }}-check"
+    image: "{{ lookup('role_var', '_docker_image', role='silo') }}"
+    pull: "{{ 'always' if (lookup('role_var', '_docker_image_pull', role='silo') | bool) else 'missing' }}"
+    entrypoint:
+      - bash
+      - -c
+      - |
+        set -euo pipefail
+        pgdata=/config/postgres/data
+        usermod -o -u "$(stat -c %u "$pgdata")" postgres 2>/dev/null
+        groupmod -o -g "$(stat -c %g "$pgdata")" postgres 2>/dev/null
+        work="$(mktemp -d)"
+        chmod 0755 "$work"
+        install -d -o postgres -g postgres -m 0700 "$work/socket"
+        printf 'local all all trust\n' > "$work/hba.conf"
+        chown postgres:postgres "$work/hba.conf"
+        trap '/command/s6-setuidgid postgres pg_ctl -D "$pgdata" -s -m fast stop >/dev/null 2>&1 || true' EXIT
+        /command/s6-setuidgid postgres pg_ctl -D "$pgdata" -s -w -t 600 -l "$work/socket/server.log" \
+          -o "-c listen_addresses='' -c unix_socket_directories='$work/socket' -c hba_file='$work/hba.conf' -c archive_mode=off" start
+        /command/s6-setuidgid postgres psql -h "$work/socket" -U silo -d silo -XAtq -v ON_ERROR_STOP=1 \
+          -c "SELECT (SELECT rolname FROM pg_roles WHERE oid = 10), (SELECT count(*) FROM users)"
+    mounts:
+      - type: bind
+        source: "{{ lookup('role_var', '_paths_location', role='silo') }}/config"
+        target: /config
+    network_mode: none
+    detach: false
+    cleanup: true
+    keep_volumes: false
+    container_default_behavior: compatibility
+    tls_hostname: localhost
+  register: silo_migrated_database
+  changed_when: false
+  failed_when: false
+  when:
+    - (silo_legacy_postgres.stat.exists or silo_legacy_plugins.stat.exists)
+    - (lookup('role_var', '_database_url', role='silo') | trim | length == 0)
+
+- name: Validate migrated Silo database
+  ansible.builtin.fail:
+    msg: "The migrated Silo database in {{ lookup('role_var', '_paths_location', role='silo') }}/config/postgres is incomplete or has no users. Run 'sb install sandbox-silo-migrate' to complete the migration."
+  when:
+    - (silo_legacy_postgres.stat.exists or silo_legacy_plugins.stat.exists)
+    - (lookup('role_var', '_database_url', role='silo') | trim | length == 0)
+    - (((silo_migrated_database.status | default(1)) != 0) or (not ((silo_migrated_database.container.Output | default('') | trim | split('\n') | last) is match('silo[|][1-9][0-9]*$'))))
+
+- name: Add DNS record
+  ansible.builtin.include_tasks: "{{ resources_tasks_path }}/dns/tasker.yml"
+  vars:
+    dns_record: "{{ lookup('role_var', '_dns_record', role='silo') }}"
+    dns_zone: "{{ lookup('role_var', '_dns_zone', role='silo') }}"
+    dns_proxy: "{{ lookup('role_var', '_dns_proxy', role='silo') }}"
+
+- name: Add DNS record (Jellyfin-compatible endpoint)
+  ansible.builtin.include_tasks: "{{ resources_tasks_path }}/dns/tasker.yml"
+  vars:
+    dns_record: "{{ lookup('role_var', '_jf_dns_record', role='silo') }}"
+    dns_zone: "{{ lookup('role_var', '_jf_dns_zone', role='silo') }}"
+    dns_proxy: "{{ lookup('role_var', '_jf_dns_proxy', role='silo') }}"
+  when: (lookup('role_var', '_jf_enabled', role='silo') | bool)
+
+- name: Add DNS record (Audiobookshelf-compatible endpoint)
+  ansible.builtin.include_tasks: "{{ resources_tasks_path }}/dns/tasker.yml"
+  vars:
+    dns_record: "{{ lookup('role_var', '_abs_dns_record', role='silo') }}"
+    dns_zone: "{{ lookup('role_var', '_abs_dns_zone', role='silo') }}"
+    dns_proxy: "{{ lookup('role_var', '_abs_dns_proxy', role='silo') }}"
+  when: (lookup('role_var', '_abs_enabled', role='silo') | bool)
+
+- name: Create directories
+  ansible.builtin.include_tasks: "{{ resources_tasks_path }}/directories/create_directories.yml"
+
+- name: Create Docker container
+  ansible.builtin.include_tasks: "{{ resources_tasks_path }}/docker/create_docker_container.yml"
