@@ -7,3 +7,6 @@ mount_appdata:
   - source: "{{ server_appdata_path }}"
     roles: ["code_server"]
     reason: "edits files anywhere in appdata"
+nonstandard_roles:
+  koito_migrate: "one-time migration role; its sidecars keep their legacy-fallback defaults, which role metadata can't declare"
+  silo_migrate: "one-time migration role; its sidecars keep their legacy-fallback defaults, which role metadata can't declare"
