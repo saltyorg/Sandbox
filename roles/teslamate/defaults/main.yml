@@ -21,7 +21,6 @@ teslamate_role_postgres_deploy: true
 # Postgres
 ################################
 
-teslamate_role_postgres_name: "{{ teslamate_name }}-postgres"
 # If empty it will fallback to postgres role default
 teslamate_role_postgres_user: ""
 teslamate_role_postgres_password: "{{ teslamate_saltbox_facts.facts.postgres_password }}"
@@ -40,8 +39,6 @@ teslamate_role_postgres_docker_healthcheck:
   interval: 30s
   retries: 5
   timeout: 5s
-teslamate_role_postgres_paths_folder: "{{ teslamate_name }}"
-teslamate_role_postgres_paths_location: "{{ server_appdata_path }}/{{ teslamate_role_postgres_paths_folder }}/postgres"
 
 ################################
 # Paths

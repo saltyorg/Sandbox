@@ -5,3 +5,14 @@ instances:
 paths:
   folder: "{name}"
   location: "{appdata}/{folder}/app"
+sidecars:
+  redis:
+    name: "{parent.name}-redis"
+    folder: "{parent.name}"
+    location: "{appdata}/{folder}/redis"
+    shape: "existing"
+  elasticsearch:
+    name: "{parent.name}-elasticsearch"
+    folder: "{parent.name}"
+    location: "{appdata}/{folder}/elastiscsearch"
+    shape: "existing"

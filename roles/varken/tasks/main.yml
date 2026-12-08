@@ -53,7 +53,7 @@
   ansible.builtin.include_role:
     name: telegraf
   vars:
-    telegraf_instances: ["telegraf"]
+    telegraf_instances: ["{{ lookup('role_var', '_telegraf_name', role='varken') }}"]
 
 - name: Grafana Role
   ansible.builtin.include_role:

@@ -20,10 +20,10 @@
   ansible.builtin.include_role:
     name: redis
   vars:
-    redis_instances: ["{{ paperless_ngx_name }}-redis"]
+    redis_instances: ["{{ lookup('role_var', '_redis_name', role='paperless_ngx') }}"]
     redis_role_docker_image_tag: "8-alpine"
-    redis_role_paths_folder: "{{ paperless_ngx_name }}"
-    redis_role_paths_location: "{{ server_appdata_path }}/{{ lookup('role_var', '_paths_folder', role='redis') }}/redis"
+    redis_role_paths_folder: "{{ lookup('role_var', '_redis_paths_folder', role='paperless_ngx') }}"
+    redis_role_paths_location: "{{ lookup('role_var', '_redis_paths_location', role='paperless_ngx') }}"
 
 - name: Remove legacy PostgreSQL Docker container
   ansible.builtin.include_tasks: "{{ resources_tasks_path }}/docker/remove_docker_container.yml"

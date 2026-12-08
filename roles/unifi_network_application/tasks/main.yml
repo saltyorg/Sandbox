@@ -49,9 +49,8 @@
   ansible.builtin.include_role:
     name: mongodb
   vars:
-    mongodb_instances:
-      - "{{ unifi_network_application_name }}-mongo"
-    mongodb_role_paths_location: "{{ server_appdata_path }}/{{ unifi_network_application_name }}"
+    mongodb_instances: ["{{ lookup('role_var', '_mongodb_name', role='unifi_network_application') }}"]
+    mongodb_role_paths_location: "{{ lookup('role_var', '_mongodb_paths_location', role='unifi_network_application') }}"
     mongodb_role_docker_image_tag: "{{ unifi_network_application_mongodb_role_docker_image_tag }}"
     mongodb_role_docker_envs_custom:
       MONGO_INITDB_ROOT_USERNAME: "{{ unifi_network_application_mongo_user }}"

@@ -5,3 +5,7 @@ instances:
 paths:
   folder: "{name}"
   location: "{appdata}/{folder}"
+sidecars:
+  nginx:
+    name: "invoiceninja-nginx"
+    data: false

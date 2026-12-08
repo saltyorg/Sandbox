@@ -17,7 +17,6 @@ paperless_ngx_role_postgres_deploy: true
 # Postgres
 ################################
 
-paperless_ngx_role_postgres_name: "{{ paperless_ngx_name }}-postgres"
 # If empty it will fallback to postgres role default
 paperless_ngx_role_postgres_user: ""
 # If empty it will fallback to postgres role default
@@ -37,8 +36,6 @@ paperless_ngx_role_postgres_docker_healthcheck:
   interval: 30s
   retries: 5
   timeout: 5s
-paperless_ngx_role_postgres_paths_folder: "{{ paperless_ngx_name }}"
-paperless_ngx_role_postgres_paths_location: "{{ server_appdata_path }}/{{ paperless_ngx_role_postgres_paths_folder }}/postgres"
 
 ################################
 # Paths
