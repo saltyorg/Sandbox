@@ -5,3 +5,17 @@ instances:
 paths:
   folder: "{name}"
   location: "{appdata}/{folder}"
+sidecars:
+  mongodb:
+    name: "{parent.name}-mongo"
+    location: "{parent.location}/mongo"
+    shape: "existing"
+renamed_from:
+  rocketchat_role_mongodb_docker_image_tag:
+    - "rocketchat_mongodb_role_docker_image_tag"
+  rocketchat_role_mongodb_docker_commands:
+    - "rocketchat_mongodb_role_docker_commands"
+  rocketchat_role_mongodb_docker_volumes_custom:
+    - "rocketchat_mongodb_role_docker_volumes_custom"
+  rocketchat_role_mongodb_paths_location:
+    - "rocketchat_mongodb_role_paths_location"
