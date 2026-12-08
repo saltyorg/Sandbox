@@ -68,11 +68,11 @@
   ansible.builtin.include_role:
     name: mongodb
   vars:
-    mongodb_instances: ["{{ rocketchat_name }}-mongo"]
-    mongodb_role_docker_image_tag: "{{ rocketchat_mongodb_role_docker_image_tag }}"
-    mongodb_role_docker_commands: "{{ rocketchat_mongodb_role_docker_commands }}"
-    mongodb_role_docker_volumes_custom: "{{ rocketchat_mongodb_role_docker_volumes_custom }}"
-    mongodb_role_paths_location: "{{ lookup('role_var', '_paths_location', role='rocketchat_mongodb') }}"
+    mongodb_instances: ["{{ lookup('role_var', '_mongodb_name', role='rocketchat') }}"]
+    mongodb_role_docker_image_tag: "{{ rocketchat_role_mongodb_docker_image_tag }}"
+    mongodb_role_docker_commands: "{{ rocketchat_role_mongodb_docker_commands }}"
+    mongodb_role_docker_volumes_custom: "{{ rocketchat_role_mongodb_docker_volumes_custom }}"
+    mongodb_role_paths_location: "{{ lookup('role_var', '_mongodb_paths_location', role='rocketchat') }}"
 
 - name: Create Docker container
   ansible.builtin.include_tasks: "{{ resources_tasks_path }}/docker/create_docker_container.yml"
