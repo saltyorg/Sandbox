@@ -1,0 +1,9 @@
+mount_appdata:
+  - source: "{{ server_appdata_path }}/scripts"
+    reason: "shared folder for user scripts, mounted by every role that runs them"
+  - source: "{{ server_appdata_path }}"
+    roles: ["duplicati"]
+    reason: "backs up the whole appdata tree"
+  - source: "{{ server_appdata_path }}"
+    roles: ["code_server"]
+    reason: "edits files anywhere in appdata"

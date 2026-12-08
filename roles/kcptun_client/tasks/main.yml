@@ -22,18 +22,18 @@
     owner: "{{ user.name }}"
     group: "{{ user.name }}"
   with_items:
-    - "{{ server_appdata_path }}/kcptun-client"
-    - "{{ server_appdata_path }}/kcptun-client/config"
+    - "{{ lookup('role_var', '_paths_location', role='kcptun_client') }}"
+    - "{{ lookup('role_var', '_paths_location', role='kcptun_client') }}/config"
 
 - name: "Check if kcptun-client config file exists"
   ansible.builtin.stat:
-    path: "{{ server_appdata_path }}/kcptun-client/config/config.json"
+    path: "{{ lookup('role_var', '_paths_location', role='kcptun_client') }}/config/config.json"
   register: kcptun_config
 
 - name: "Import config file if it doesnt exist"
   ansible.builtin.template:
     src: config.json.j2
-    dest: "{{ server_appdata_path }}/kcptun-client/config/config.json"
+    dest: "{{ lookup('role_var', '_paths_location', role='kcptun_client') }}/config/config.json"
     force: true
     owner: "{{ user.name }}"
     group: "{{ user.name }}"
@@ -48,7 +48,7 @@
     env:
       TZ: "{{ tz }}"
     volumes:
-      - "{{ server_appdata_path }}/kcptun-client/config:/config"
+      - "{{ lookup('role_var', '_paths_location', role='kcptun_client') }}/config:/config"
     command: "/bin/client -c /config/config.json"
     labels:
       "com.github.saltbox.saltbox_managed": "true"

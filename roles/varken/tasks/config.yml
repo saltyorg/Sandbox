@@ -79,7 +79,7 @@
 - name: Import 'config.ini'
   ansible.builtin.template:
     src: varken.ini.j2
-    dest: "{{ server_appdata_path }}/varken/varken.ini"
+    dest: "{{ lookup('role_var', '_paths_location', role='varken') }}/varken.ini"
     owner: "{{ user.name }}"
     group: "{{ user.name }}"
     mode: "0664"
