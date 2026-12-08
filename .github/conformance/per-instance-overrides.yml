@@ -1,0 +1,38 @@
+# Per-instance keys, in dash and underscore form, move one instance and its sidecars only. A
+# per-instance folder alone doesn't move a location.
+---
+localhost:
+  rutorrent_instances:
+  - "rutorrent"
+  - "rutorrent-2"
+  rutorrent_2_paths_location: "/data/rt2"
+  minecraft_instances:
+  - "minecraft"
+  - "mc-creative"
+  mc-creative_paths_location: "/data/mc"
+  wordpress_instances:
+  - "wordpress"
+  - "blog-two"
+  blog_two_paths_folder: "ignored-for-location"
+  immich_postgres_paths_location: "/data/immich-db"
+expect:
+  rutorrent:
+    instances:
+      rutorrent: "/opt/rtorrent-rutorrent"
+      rutorrent-2: "/data/rt2"
+  minecraft:
+    instances:
+      mc-creative: "/data/mc"
+      minecraft: "/opt/minecraft"
+  wordpress:
+    instances:
+      blog-two: "/opt/blog-two"
+      wordpress: "/opt/wordpress"
+  immich:
+    instances:
+      immich: "/opt/immich"
+    sidecars:
+      postgres:
+        immich-postgres: "/data/immich-db"
+      redis:
+        immich-redis: "/opt/immich/redis"

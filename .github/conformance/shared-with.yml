@@ -1,0 +1,15 @@
+# fireflyiii_importer uses fireflyiii's folder and location, following fireflyiii's overrides.
+---
+localhost:
+  fireflyiii_name: "firefly"
+  firefly_paths_location: "/data/firefly"
+expect:
+  fireflyiii:
+    instances:
+      firefly: "/data/firefly"
+    sidecars:
+      mariadb:
+        firefly-mariadb: "/opt/firefly/mariadb"
+  fireflyiii_importer:
+    instances:
+      fireflyiii-importer: "/data/firefly"

@@ -1,0 +1,544 @@
+# Every Sandbox role with paths or instances, and every declared sidecar, with an empty localhost.yml.
+---
+localhost: {}
+expect:
+  actualbudget:
+    instances:
+      actualbudget: "/opt/actualbudget"
+  adguardhome:
+    instances:
+      adguardhome: "/opt/adguardhome"
+  airdcpp:
+    instances:
+      airdcpp: "/opt/airdcpp"
+  airsonic:
+    instances:
+      airsonic: "/opt/airsonic"
+  apprise:
+    instances:
+      apprise: "/opt/apprise"
+  archivebox:
+    instances:
+      archivebox: "/opt/archivebox"
+  audiobookshelf:
+    instances:
+      audiobookshelf: "/opt/audiobookshelf"
+  beets:
+    instances:
+      beets: "/opt/beets"
+  booklore:
+    instances:
+      booklore: "/opt/booklore"
+  bookstack:
+    instances:
+      bookstack: "/opt/bookstack"
+  calibre:
+    instances:
+      calibre: "/opt/calibre"
+  calibre_web:
+    instances:
+      calibre-web: "/opt/calibre-web"
+  changedetection:
+    instances:
+      changedetection: "/opt/changedetection"
+  cherry:
+    instances:
+      cherry: "/opt/cherry"
+  chrome:
+    instances:
+      chrome: "/opt/chrome"
+  cleanuparr:
+    instances:
+      cleanuparr: "/opt/cleanuparr"
+  code_server:
+    instances:
+      code-server: "/opt/code-server"
+  codex:
+    instances:
+      codex: "/opt/codex"
+  comixed:
+    instances:
+      comixed: "/opt/comixed"
+  crafty:
+    instances:
+      crafty: "/opt/crafty"
+  dashdot:
+    instances:
+      dashdot: "/opt/dashdot"
+  dashy:
+    instances:
+      dashy: "/opt/dashy"
+  deemix:
+    instances:
+      deemix: "/opt/deemix"
+  delugevpn:
+    instances:
+      delugevpn: "/opt/delugevpn"
+  discoflix:
+    instances:
+      discoflix: "/opt/discoflix"
+  dockhand:
+    instances:
+      dockhand: "/opt/dockhand"
+    sidecars:
+      postgres:
+        dockhand-postgres: "/opt/dockhand/postgres"
+  dockwatch:
+    instances:
+      dockwatch: "/opt/dockwatch"
+  duplicati:
+    instances:
+      duplicati: "/opt/duplicati"
+  elasticsearch:
+    instances:
+      elasticsearch: "/opt/elasticsearch"
+  factorio:
+    instances:
+      factorio: "/opt/factorio"
+  filebot:
+    instances:
+      filebot: "/opt/filebot"
+  filezilla:
+    instances:
+      filezilla: "/opt/filezilla"
+  fireflyiii:
+    instances:
+      fireflyiii: "/opt/fireflyiii"
+    sidecars:
+      mariadb:
+        fireflyiii-mariadb: "/opt/fireflyiii/mariadb"
+  fireflyiii_importer:
+    instances:
+      fireflyiii-importer: "/opt/fireflyiii"
+  firefox:
+    instances:
+      firefox: "/opt/firefox"
+  flaresolverr:
+    instances:
+      flaresolverr: "/opt/flaresolverr"
+  forgejo:
+    instances:
+      forgejo: "/opt/forgejo"
+  foundry:
+    instances:
+      foundry: "/opt/foundry"
+  freshrss:
+    instances:
+      freshrss: "/opt/freshrss"
+  gitea:
+    instances:
+      gitea: "/opt/gitea"
+  glances_web:
+    instances:
+      glances: "/opt/glances"
+  goaccess:
+    instances:
+      goaccess: "/opt/goaccess"
+  gotify:
+    instances:
+      gotify: "/opt/gotify"
+  grimmory:
+    instances:
+      grimmory: "/opt/grimmory"
+    sidecars:
+      mariadb:
+        grimmory-mariadb: "/opt/grimmory/mariadb"
+  grocy:
+    instances:
+      grocy: "/opt/grocy"
+  handbrake:
+    instances:
+      handbrake: "/opt/handbrake"
+  healthchecks:
+    instances:
+      healthchecks: "/opt/healthchecks"
+  heimdall:
+    instances:
+      heimdall: "/opt/heimdall"
+  homarr:
+    instances:
+      homarr: "/opt/homarr"
+  homarr_legacy:
+    instances:
+      homarr-legacy: "/opt/homarr-legacy"
+  homeassistant:
+    instances:
+      homeassistant: "/opt/homeassistant"
+  homebox:
+    instances:
+      homebox: "/opt/homebox"
+  homepage:
+    instances:
+      homepage: "/opt/homepage"
+  immich:
+    instances:
+      immich: "/opt/immich"
+    sidecars:
+      postgres:
+        immich-postgres: "/opt/immich/postgres"
+      redis:
+        immich-redis: "/opt/immich/redis"
+  influxdb:
+    instances:
+      influxdb: "/opt/influxdb"
+  influxdb2:
+    instances:
+      influxdb2: "/opt/influxdb2"
+  invoiceninjav5:
+    instances:
+      invoiceninja: "/opt/invoiceninja"
+  jdownloader2:
+    instances:
+      jdownloader2: "/opt/jdownloader2"
+  jellystat:
+    instances:
+      jellystat: "/opt/jellystat"
+    sidecars:
+      postgres:
+        jellystat-postgres: "/opt/jellystat/postgres"
+  joplin:
+    instances:
+      joplin: "/opt/joplin"
+    sidecars:
+      postgres:
+        joplin-postgres: "/opt/joplin/postgres"
+  kapowarr:
+    instances:
+      kapowarr: "/opt/kapowarr"
+  karakeep:
+    instances:
+      karakeep: "/opt/karakeep"
+  kavita:
+    instances:
+      kavita: "/opt/kavita"
+  koel:
+    instances:
+      koel: "/opt/koel"
+    sidecars:
+      mariadb:
+        koel-mariadb: "/opt/koel/db"
+  koito:
+    instances:
+      koito: "/opt/koito"
+  kometa:
+    instances:
+      kometa: "/opt/kometa"
+  komga:
+    instances:
+      komga: "/opt/komga"
+  krusader:
+    instances:
+      krusader: "/opt/krusader"
+  lazylibrarian:
+    instances:
+      lazylibrarian: "/opt/lazylibrarian"
+  lgsm:
+    instances: {}
+  linkding:
+    instances:
+      linkding: "/opt/linkding"
+  linkwarden:
+    instances:
+      linkwarden: "/opt/linkwarden"
+    sidecars:
+      postgres:
+        linkwarden-postgres: "/opt/linkwarden/postgres"
+  maintainerr:
+    instances:
+      maintainerr: "/opt/maintainerr"
+  makemkv:
+    instances:
+      makemkv: "/opt/makemkv"
+  mealie:
+    instances:
+      mealie: "/opt/mealie"
+  medusa:
+    instances:
+      medusa: "/opt/medusa"
+  meilisearch:
+    instances:
+      meilisearch: "/opt/meilisearch"
+  membarr:
+    instances:
+      membarr: "/opt/membarr"
+  metube:
+    instances:
+      metube: "/opt/metube"
+  minecraft:
+    instances:
+      minecraft: "/opt/minecraft"
+  minecraft_bedrock:
+    instances:
+      minecraft-bedrock: "/opt/minecraft-bedrock"
+  miniflux:
+    instances:
+      miniflux: "/opt/miniflux"
+    sidecars:
+      postgres:
+        miniflux-postgres: "/opt/miniflux/postgres"
+  mkvtoolnix:
+    instances:
+      mkvtoolnix: "/opt/mkvtoolnix"
+  mqtt:
+    instances:
+      mqtt: "/opt/mqtt"
+  mylar3:
+    instances:
+      mylar3: "/opt/mylar3"
+  n8n:
+    instances:
+      n8n: "/opt/n8n"
+    sidecars:
+      postgres:
+        n8n-postgres: "/opt/n8n/postgres"
+  nabarr:
+    instances:
+      nabarr: "/opt/nabarr"
+  navidrome:
+    instances:
+      navidrome: "/opt/navidrome"
+  nextcloud:
+    instances:
+      nextcloud: "/opt/nextcloud"
+  node_red:
+    instances:
+      node-red: "/opt/node-red"
+  notifiarr:
+    instances:
+      notifiarr: "/opt/notifiarr"
+  olivetin:
+    instances:
+      olivetin: "/opt/olivetin"
+  ombi:
+    instances:
+      ombi: "/opt/ombi"
+  openobserve:
+    instances:
+      openobserve: "/opt/openobserve"
+  paperless_ai:
+    instances:
+      paperless-ai: "/opt/paperless-ai"
+  paperless_ngx:
+    instances:
+      paperless: "/opt/paperless/app"
+    sidecars:
+      postgres:
+        paperless-postgres: "/opt/paperless/postgres"
+      redis:
+        paperless-redis: "/opt/paperless/redis"
+  photoprism:
+    instances:
+      photoprism: "/opt/photoprism"
+  plex_auto_languages:
+    instances:
+      plex-auto-languages: "/opt/plex-auto-languages"
+  plextraktsync:
+    instances:
+      plextraktsync: "/opt/plextraktsync"
+  privatebin:
+    instances:
+      privatebin: "/opt/privatebin"
+  profilarr:
+    instances:
+      profilarr: "/opt/profilarr"
+  puddletag:
+    instances:
+      puddletag: "/opt/puddletag"
+  pufferpanel:
+    instances:
+      pufferpanel: "/opt/pufferpanel"
+  pyload:
+    instances:
+      pyload: "/opt/pyload"
+  qbit_manage:
+    instances:
+      qbit-manage: "/opt/qbit-manage"
+  qbittorrentvpn:
+    instances:
+      qbittorrentvpn: "/opt/qbittorrentvpn"
+  qui:
+    instances:
+      qui: "/opt/qui"
+  recyclarr:
+    instances:
+      recyclarr: "/opt/recyclarr"
+  reposilite:
+    instances:
+      reposilite: "/opt/reposilite"
+  requestrr:
+    instances:
+      requestrr: "/opt/requestrr"
+  resiliosync:
+    instances:
+      resiliosync: "/opt/resiliosync"
+  rflood:
+    instances:
+      rflood: "/opt/rflood"
+  rocketchat:
+    instances:
+      rocketchat: "/opt/rocketchat"
+    sidecars:
+      mongodb:
+        rocketchat-mongo: "/opt/rocketchat/mongo"
+  rutorrent:
+    instances:
+      rutorrent: "/opt/rtorrent-rutorrent"
+  sabthrottle:
+    instances:
+      sabthrottle: "/opt/sabthrottle"
+  semaphoreui:
+    instances:
+      semaphoreui: "/opt/semaphoreui"
+    sidecars:
+      postgres:
+        semaphoreui-postgres: "/opt/semaphoreui/postgres"
+  shelfmark:
+    instances:
+      shelfmark: "/opt/shelfmark"
+  silo:
+    instances:
+      silo: "/opt/silo"
+  slskd:
+    instances:
+      slskd: "/opt/slskd"
+  speedtest:
+    instances:
+      speedtest: "/opt/speedtest"
+  sqlitebrowser:
+    instances:
+      sqlitebrowser: "/opt/sqlitebrowser"
+  sshwifty:
+    instances:
+      sshwifty: "/opt/sshwifty"
+  stash:
+    instances:
+      stash: "/opt/stash"
+  sure:
+    instances:
+      sure: "/opt/sure"
+    sidecars:
+      postgres:
+        sure-postgres: "/opt/sure/postgres"
+      redis:
+        sure-redis: "/opt/sure/redis"
+  suwayomi:
+    instances:
+      suwayomi: "/opt/suwayomi"
+  syncthing:
+    instances:
+      syncthing: "/opt/syncthing"
+  tandoor:
+    instances:
+      tandoor: "/opt/tandoor"
+    sidecars:
+      postgres:
+        tandoor-postgres: "/opt/tandoor/postgres"
+  tauticord:
+    instances:
+      tauticord: "/opt/tauticord"
+  tdarr:
+    instances:
+      tdarr: "/opt/tdarr"
+  telegraf:
+    instances:
+      telegraf: "/opt/telegraf"
+  teslamate:
+    instances:
+      teslamate: "/opt/teslamate"
+    sidecars:
+      postgres:
+        teslamate-postgres: "/opt/teslamate/postgres"
+  thelounge:
+    instances:
+      thelounge: "/opt/thelounge"
+  threadfin:
+    instances:
+      threadfin: "/opt/threadfin"
+  tofa:
+    instances:
+      tofa: "/opt/tofa"
+  tqm:
+    instances:
+      tqm: "/opt/tqm"
+  traccar:
+    instances:
+      traccar: "/opt/traccar"
+    sidecars:
+      timescaledb:
+        traccar-postgres: "/opt/traccar/postgres"
+  tracearr:
+    instances:
+      tracearr: "/opt/tracearr"
+    sidecars:
+      redis:
+        tracearr-redis: "/opt/tracearr/redis"
+      timescaledb:
+        tracearr-postgres: "/opt/tracearr/postgres"
+  transmission:
+    instances:
+      transmission: "/opt/transmission"
+  transmissionvpn:
+    instances:
+      transmissionvpn: "/opt/transmissionvpn"
+  trilium:
+    instances:
+      trilium: "/opt/trilium"
+  tubearchivist:
+    instances:
+      tubearchivist: "/opt/tubearchivist/app"
+    sidecars:
+      elasticsearch:
+        tubearchivist-elasticsearch: "/opt/tubearchivist/elastiscsearch"
+      redis:
+        tubearchivist-redis: "/opt/tubearchivist/redis"
+  unifi_network_application:
+    instances:
+      unifi: "/opt/unifi"
+    sidecars:
+      mongodb:
+        unifi-mongo: "/opt/unifi"
+  unmanic:
+    instances:
+      unmanic: "/opt/unmanic"
+  uptime_kuma:
+    instances:
+      uptime: "/opt/uptime"
+  vaultwarden:
+    instances:
+      vaultwarden: "/opt/vaultwarden"
+  watchstate:
+    instances:
+      watchstate: "/opt/watchstate"
+  wikijs:
+    instances:
+      wikijs: "/opt/wikijs"
+    sidecars:
+      postgres:
+        wikijs-postgres: "/opt/wikijs/postgres"
+  wireguard:
+    instances:
+      wireguard: "/opt/wireguard"
+  wizarr:
+    instances:
+      wizarr: "/opt/wizarr"
+  wordpress:
+    instances:
+      wordpress: "/opt/wordpress"
+  wrapperr:
+    instances:
+      wrapperr: "/opt/wrapperr"
+  xbackbone:
+    instances:
+      xbackbone: "/opt/xbackbone"
+  your_spotify:
+    instances:
+      your-spotify: ""
+    sidecars:
+      mongodb:
+        your-spotify-db: "/opt/your-spotify"
+  ytdl_sub:
+    instances:
+      ytdl-sub: "/opt/ytdl-sub"
+  znc:
+    instances:
+      znc: "/opt/znc"

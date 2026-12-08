@@ -97,6 +97,44 @@ jobs:
           version: v0.2.7
           working-directory: sandbox
 
+  role-metadata-conformance:
+    if: github.event_name == 'pull_request' || !(github.event_name == 'push' && github.actor == 'renovate[bot]')
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: sandbox
+          persist-credentials: false
+
+      - *resolve-saltbox-branch
+
+      - name: Checkout Saltbox repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: saltyorg/Saltbox
+          ref: ${{ env.SALTBOX_BRANCH }}
+          path: saltbox
+          persist-credentials: false
+
+      # Same pinned uv, Python and locked requirements as Saltbox's own CI.
+      - uses: ./saltbox/.github/actions/setup-saltbox-uv
+
+      - name: Install packages
+        working-directory: saltbox
+        run: |
+          uv python install --managed-python --no-bin "$(< .python-version)"
+          uv venv --python "$(< .python-version)" --managed-python --no-project .venv
+          uv pip sync --python .venv/bin/python --require-hashes requirements/requirements-saltbox.txt
+
+      # Saltbox's conformance runner checks Sandbox's role metadata against Saltbox's schema
+      # and resolves Sandbox's cases with Sandbox's roles before Saltbox's, as a Sandbox run does.
+      - name: Resolve the role metadata corpus with Ansible
+        run: >-
+          saltbox/.venv/bin/python saltbox/schema/conformance/run.py
+          --saltbox saltbox --roles sandbox/roles
+          --ansible-playbook saltbox/.venv/bin/ansible-playbook
+          sandbox/.github/conformance/*.yml
+
   check-entries:
     if: github.event_name == 'pull_request' || !(github.event_name == 'push' && github.actor == 'renovate[bot]')
     runs-on: ubuntu-26.04
