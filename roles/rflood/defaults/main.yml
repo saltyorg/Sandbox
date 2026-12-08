@@ -7,17 +7,9 @@
 #########################################################################
 ---
 ################################
-# Basics
-################################
-
-rflood_instances: ["rflood"]
-
-################################
 # Paths
 ################################
 
-rflood_role_paths_folder: "{{ rflood_name }}"
-rflood_role_paths_location: "{{ server_appdata_path }}/{{ rflood_role_paths_folder }}"
 rflood_role_paths_downloads_location: "{{ downloads_torrents_path }}/{{ rflood_role_paths_folder }}"
 rflood_role_paths_folders_list:
   - "{{ rflood_role_paths_location }}"

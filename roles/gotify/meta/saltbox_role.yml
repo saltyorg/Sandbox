@@ -1,0 +1,7 @@
+---
+schema: 1
+instances:
+  single: "gotify"
+paths:
+  folder: "{name}"
+  location: "{appdata}/{folder}"

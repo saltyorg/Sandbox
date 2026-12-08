@@ -8,12 +8,6 @@
 ##########################################################################
 ---
 ################################
-# Basics
-################################
-
-grimmory_name: grimmory
-
-################################
 # Settings
 ################################
 
@@ -35,8 +29,6 @@ grimmory_role_mariadb_docker_env_db: "{{ grimmory_name }}-mariadb"
 # Paths
 ################################
 
-grimmory_role_paths_folder: "{{ grimmory_name }}"
-grimmory_role_paths_location: "{{ server_appdata_path }}/{{ grimmory_role_paths_folder }}"
 grimmory_role_paths_media_location: "{{ server_local_folder_path }}/Media/{{ grimmory_role_media_subfolder }}"
 grimmory_role_paths_bookdrop_location: "{{ downloads_root_path }}/{{ grimmory_role_bookdrop_subfolder }}"
 grimmory_role_paths_folders_list:

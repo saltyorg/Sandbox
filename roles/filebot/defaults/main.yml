@@ -8,17 +8,9 @@
 ##########################################################################
 ---
 ################################
-# Basics
-################################
-
-filebot_name: filebot
-
-################################
 # Paths
 ################################
 
-filebot_role_paths_folder: "{{ filebot_name }}"
-filebot_role_paths_location: "{{ server_appdata_path }}/{{ filebot_role_paths_folder }}"
 filebot_role_paths_folders_list:
   - "{{ filebot_role_paths_location }}"
 filebot_role_paths_config_location: "{{ filebot_role_paths_location }}/config.yml"

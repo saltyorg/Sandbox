@@ -8,17 +8,9 @@
 #########################################################################
 ---
 ################################
-# Basics
-################################
-
-factorio_name: factorio
-
-################################
 # Paths
 ################################
 
-factorio_role_paths_folder: "{{ factorio_name }}"
-factorio_role_paths_location: "{{ server_appdata_path }}/{{ factorio_role_paths_folder }}"
 factorio_role_paths_folders_list:
   - "{{ factorio_role_paths_location }}"
 

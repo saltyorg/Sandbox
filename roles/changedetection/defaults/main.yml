@@ -8,17 +8,9 @@
 #########################################################################
 ---
 ################################
-# Basics
-################################
-
-changedetection_name: changedetection
-
-################################
 # Paths
 ################################
 
-changedetection_role_paths_folder: "{{ changedetection_name }}"
-changedetection_role_paths_location: "{{ server_appdata_path }}/{{ changedetection_role_paths_folder }}"
 changedetection_role_paths_folders_list:
   - "{{ changedetection_role_paths_location }}"
 

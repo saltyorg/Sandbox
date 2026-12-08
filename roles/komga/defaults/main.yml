@@ -8,17 +8,9 @@
 #########################################################################
 ---
 ################################
-# Basics
-################################
-
-komga_name: komga
-
-################################
 # Paths
 ################################
 
-komga_role_paths_folder: "{{ komga_name }}"
-komga_role_paths_location: "{{ server_appdata_path }}/{{ komga_role_paths_folder }}"
 komga_role_paths_folders_list:
   - "{{ komga_role_paths_location }}"
   - "{{ server_local_folder_path }}/Media/Comics"

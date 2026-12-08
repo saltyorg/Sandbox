@@ -8,17 +8,9 @@
 ##########################################################################
 ---
 ################################
-# Basics
-################################
-
-privatebin_name: privatebin
-
-################################
 # Paths
 ################################
 
-privatebin_role_paths_folder: "{{ privatebin_name }}"
-privatebin_role_paths_location: "{{ server_appdata_path }}/{{ privatebin_role_paths_folder }}"
 privatebin_role_paths_folders_list:
   - "{{ privatebin_role_paths_location }}"
 

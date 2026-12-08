@@ -8,12 +8,6 @@
 ##########################################################################
 ---
 ################################
-# Basics
-################################
-
-wireguard_name: wireguard
-
-################################
 # Settings
 ################################
 
@@ -33,8 +27,6 @@ wireguard_role_docker_ipam_config:
 # Paths
 ################################
 
-wireguard_role_paths_folder: "{{ wireguard_name }}"
-wireguard_role_paths_location: "{{ server_appdata_path }}/{{ wireguard_role_paths_folder }}"
 wireguard_role_paths_folders_list:
   - "{{ wireguard_role_paths_location }}"
 

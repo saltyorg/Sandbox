@@ -8,12 +8,6 @@
 ##########################################################################
 ---
 ################################
-# Basics
-################################
-
-fireflyiii_name: fireflyiii
-
-################################
 # Settings
 ################################
 
@@ -28,8 +22,6 @@ fireflyiii_role_mariadb_docker_env_db: "{{ fireflyiii_name }}-mariadb"
 # Paths
 ################################
 
-fireflyiii_role_paths_folder: "{{ fireflyiii_name }}"
-fireflyiii_role_paths_location: "{{ server_appdata_path }}/{{ fireflyiii_role_paths_folder }}"
 fireflyiii_role_paths_folders_list:
   - "{{ fireflyiii_role_paths_location }}"
 

@@ -8,12 +8,6 @@
 ##########################################################################
 ---
 ################################
-# Basics
-################################
-
-dashdot_name: dashdot
-
-################################
 # Settings
 ################################
 
@@ -34,8 +28,6 @@ dashdot_role_gpu_label_list: "brand,model,memory"
 # Paths
 ################################
 
-dashdot_role_paths_folder: "{{ dashdot_name }}"
-dashdot_role_paths_location: "{{ server_appdata_path }}/{{ dashdot_role_paths_folder }}"
 dashdot_role_paths_folders_list:
   - "{{ dashdot_role_paths_location }}"
 

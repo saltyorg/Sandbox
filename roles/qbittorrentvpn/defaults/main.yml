@@ -7,12 +7,6 @@
 #########################################################################
 ---
 ################################
-# Basics
-################################
-
-qbittorrentvpn_instances: ["qbittorrentvpn"]
-
-################################
 # Settings
 ################################
 
@@ -29,8 +23,6 @@ qbittorrentvpn_role_vpn_client: "wireguard"
 # Paths
 ################################
 
-qbittorrentvpn_role_paths_folder: "{{ qbittorrentvpn_name }}"
-qbittorrentvpn_role_paths_location: "{{ server_appdata_path }}/{{ qbittorrentvpn_role_paths_folder }}"
 qbittorrentvpn_role_paths_downloads_location: "{{ downloads_torrents_path }}/{{ qbittorrentvpn_role_paths_folder }}"
 qbittorrentvpn_role_paths_conf: "{{ qbittorrentvpn_role_paths_location }}/qBittorrent/config/qBittorrent.conf"
 qbittorrentvpn_role_paths_folders_list:

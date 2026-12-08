@@ -1,0 +1,7 @@
+---
+schema: 1
+instances:
+  single: "ytdl-sub"
+paths:
+  folder: "{name}"
+  location: "{appdata}/{folder}"

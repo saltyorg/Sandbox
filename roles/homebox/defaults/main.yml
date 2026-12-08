@@ -8,12 +8,6 @@
 ##########################################################################
 ---
 ################################
-# Basics
-################################
-
-homebox_name: homebox
-
-################################
 # Settings
 ################################
 
@@ -23,8 +17,6 @@ homebox_role_auth_api_key_pepper: "{{ homebox_saltbox_facts.facts.api_key_pepper
 # Paths
 ################################
 
-homebox_role_paths_folder: "{{ homebox_name }}"
-homebox_role_paths_location: "{{ server_appdata_path }}/{{ homebox_role_paths_folder }}"
 homebox_role_paths_folders_list:
   - "{{ homebox_role_paths_location }}"
 

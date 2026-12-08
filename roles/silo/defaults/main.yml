@@ -8,12 +8,6 @@
 ##########################################################################
 ---
 ################################
-# Basics
-################################
-
-silo_name: silo
-
-################################
 # Settings
 ################################
 
@@ -36,8 +30,6 @@ silo_role_database_url: ""
 # Paths
 ################################
 
-silo_role_paths_folder: "{{ silo_name }}"
-silo_role_paths_location: "{{ server_appdata_path }}/{{ silo_role_paths_folder }}"
 silo_role_paths_transcodes_location: "{{ transcodes_path }}/{{ silo_role_paths_folder }}"
 silo_role_paths_folders_list:
   - "{{ silo_role_paths_location }}"

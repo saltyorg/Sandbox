@@ -8,12 +8,6 @@
 ##########################################################################
 ---
 ################################
-# Basics
-################################
-
-qbit_manage_name: qbit-manage
-
-################################
 # Settings
 ################################
 
@@ -40,8 +34,6 @@ qbit_manage_role_qbt_trace: "false"
 # Paths
 ################################
 
-qbit_manage_role_paths_folder: "{{ qbit_manage_name }}"
-qbit_manage_role_paths_location: "{{ server_appdata_path }}/{{ qbit_manage_role_paths_folder }}"
 qbit_manage_role_paths_folders_list:
   - "{{ qbit_manage_role_paths_location }}"
 

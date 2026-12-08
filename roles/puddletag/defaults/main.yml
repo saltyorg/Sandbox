@@ -8,17 +8,9 @@
 #########################################################################
 ---
 ################################
-# Basics
-################################
-
-puddletag_name: puddletag
-
-################################
 # Paths
 ################################
 
-puddletag_role_paths_folder: "{{ puddletag_name }}"
-puddletag_role_paths_location: "{{ server_appdata_path }}/{{ puddletag_role_paths_folder }}"
 puddletag_role_paths_folders_list:
   - "{{ puddletag_role_paths_location }}"
 

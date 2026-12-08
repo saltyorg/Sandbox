@@ -8,17 +8,9 @@
 ##########################################################################
 ---
 ################################
-# Basics
-################################
-
-audiobookshelf_name: audiobookshelf
-
-################################
 # Paths
 ################################
 
-audiobookshelf_role_paths_folder: "{{ audiobookshelf_name }}"
-audiobookshelf_role_paths_location: "{{ server_appdata_path }}/{{ audiobookshelf_role_paths_folder }}"
 audiobookshelf_role_paths_folders_list:
   - "{{ audiobookshelf_role_paths_location }}"
   - "{{ audiobookshelf_role_paths_location }}/config"

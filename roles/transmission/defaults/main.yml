@@ -8,17 +8,9 @@
 #########################################################################
 ---
 ################################
-# Basics
-################################
-
-transmission_instances: ["transmission"]
-
-################################
 # Paths
 ################################
 
-transmission_role_paths_folder: "{{ transmission_name }}"
-transmission_role_paths_location: "{{ server_appdata_path }}/{{ transmission_role_paths_folder }}"
 transmission_role_paths_downloads_location: "{{ downloads_torrents_path }}/{{ transmission_role_paths_folder }}"
 transmission_role_paths_folders_list:
   - "{{ transmission_role_paths_location }}"

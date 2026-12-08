@@ -8,12 +8,6 @@
 ##########################################################################
 ---
 ################################
-# Basics
-################################
-
-koito_name: koito
-
-################################
 # Settings
 ################################
 
@@ -49,8 +43,6 @@ koito_role_cors_allowed_origins: ""
 # Paths
 ################################
 
-koito_role_paths_folder: "{{ koito_name }}"
-koito_role_paths_location: "{{ server_appdata_path }}/{{ koito_role_paths_folder }}"
 koito_role_paths_location_data: "{{ koito_role_paths_location }}/data"
 koito_role_paths_folders_list:
   - "{{ koito_role_paths_location }}"

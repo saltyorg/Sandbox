@@ -8,12 +8,6 @@
 ##########################################################################
 ---
 ################################
-# Basics
-################################
-
-transmissionvpn_name: transmissionvpn
-
-################################
 # Settings
 ################################
 
@@ -28,8 +22,6 @@ transmissionvpn_role_vpn_prov: ""
 # Paths
 ################################
 
-transmissionvpn_role_paths_folder: "{{ transmissionvpn_name }}"
-transmissionvpn_role_paths_location: "{{ server_appdata_path }}/{{ transmissionvpn_role_paths_folder }}"
 transmissionvpn_role_paths_downloads_location: "{{ downloads_torrents_path }}/{{ transmissionvpn_role_paths_folder }}"
 transmissionvpn_role_paths_folders_list:
   - "{{ transmissionvpn_role_paths_location }}"

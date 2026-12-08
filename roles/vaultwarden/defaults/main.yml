@@ -8,17 +8,9 @@
 ##########################################################################
 ---
 ################################
-# Basics
-################################
-
-vaultwarden_name: vaultwarden
-
-################################
 # Paths
 ################################
 
-vaultwarden_role_paths_folder: "{{ vaultwarden_name }}"
-vaultwarden_role_paths_location: "{{ server_appdata_path }}/{{ vaultwarden_role_paths_folder }}"
 vaultwarden_role_paths_folders_list:
   - "{{ vaultwarden_role_paths_location }}"
 vaultwarden_role_paths_config_location: "{{ vaultwarden_role_paths_location }}/env"

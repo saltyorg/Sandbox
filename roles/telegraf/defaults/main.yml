@@ -7,17 +7,9 @@
 #########################################################################
 ---
 ################################
-# Basics
-################################
-
-telegraf_instances: ["telegraf"]
-
-################################
 # Paths
 ################################
 
-telegraf_role_paths_folder: "telegraf"
-telegraf_role_paths_location: "{{ server_appdata_path }}/{{ telegraf_role_paths_folder }}"
 telegraf_role_paths_folders_list:
   - "{{ telegraf_role_paths_location }}/"
   - "{{ telegraf_role_paths_location }}/{{ telegraf_name }}"

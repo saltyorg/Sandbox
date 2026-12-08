@@ -1,0 +1,7 @@
+---
+schema: 1
+instances:
+  single: "linkding"
+paths:
+  folder: "{name}"
+  location: "{appdata}/{folder}"

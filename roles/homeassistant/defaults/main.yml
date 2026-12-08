@@ -8,17 +8,9 @@
 ##########################################################################
 ---
 ################################
-# Basics
-################################
-
-homeassistant_name: homeassistant
-
-################################
 # Paths
 ################################
 
-homeassistant_role_paths_folder: "{{ homeassistant_name }}"
-homeassistant_role_paths_location: "{{ server_appdata_path }}/{{ homeassistant_role_paths_folder }}"
 homeassistant_role_paths_conf: "{{ homeassistant_role_paths_location }}/configuration.yaml"
 homeassistant_role_paths_folders_list:
   - "{{ homeassistant_role_paths_location }}"

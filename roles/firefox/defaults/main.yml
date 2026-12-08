@@ -8,17 +8,9 @@
 ##########################################################################
 ---
 ################################
-# Basics
-################################
-
-firefox_name: firefox
-
-################################
 # Paths
 ################################
 
-firefox_role_paths_folder: "{{ firefox_name }}"
-firefox_role_paths_location: "{{ server_appdata_path }}/{{ firefox_role_paths_folder }}"
 firefox_role_paths_downloads_location: "{{ downloads_root_path }}/{{ firefox_role_paths_folder }}"
 firefox_role_paths_folders_list:
   - "{{ firefox_role_paths_location }}"

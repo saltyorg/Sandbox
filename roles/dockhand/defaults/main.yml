@@ -8,12 +8,6 @@
 ##########################################################################
 ---
 ################################
-# Basics
-################################
-
-dockhand_name: dockhand
-
-################################
 # Settings
 ################################
 
@@ -179,8 +173,6 @@ dockhand_role_oidc_redirect_uri: "{{ lookup('role_var', '_web_url', role='dockha
 # Paths
 ################################
 
-dockhand_role_paths_folder: "{{ dockhand_name }}"
-dockhand_role_paths_location: "{{ server_appdata_path }}/{{ dockhand_role_paths_folder }}"
 dockhand_role_paths_folders_list:
   - "{{ dockhand_role_paths_location }}"
 dockhand_role_paths_template_dest: "/tmp/{{ dockhand_name }}_oidc_client.yml"

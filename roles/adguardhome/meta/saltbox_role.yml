@@ -1,0 +1,7 @@
+---
+schema: 1
+instances:
+  single: "adguardhome"
+paths:
+  folder: "{name}"
+  location: "{appdata}/{folder}"

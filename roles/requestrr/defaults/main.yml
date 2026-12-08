@@ -8,17 +8,9 @@
 ##########################################################################
 ---
 ################################
-# Basics
-################################
-
-requestrr_instances: ["requestrr"]
-
-################################
 # Paths
 ################################
 
-requestrr_role_paths_folder: "{{ requestrr_name }}"
-requestrr_role_paths_location: "{{ server_appdata_path }}/{{ requestrr_role_paths_folder }}"
 requestrr_role_paths_folders_list:
   - "{{ requestrr_role_paths_location }}"
 

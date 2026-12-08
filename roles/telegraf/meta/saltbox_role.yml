@@ -1,0 +1,7 @@
+---
+schema: 1
+instances:
+  multi: ["telegraf"]
+paths:
+  folder: "telegraf"
+  location: "{appdata}/{folder}"

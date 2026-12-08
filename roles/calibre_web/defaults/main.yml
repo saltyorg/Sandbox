@@ -8,17 +8,9 @@
 #########################################################################
 ---
 ################################
-# Basics
-################################
-
-calibre_web_name: calibre-web
-
-################################
 # Paths
 ################################
 
-calibre_web_role_paths_folder: "{{ calibre_web_name }}"
-calibre_web_role_paths_location: "{{ server_appdata_path }}/{{ calibre_web_role_paths_folder }}"
 calibre_web_role_paths_folders_list:
   - "{{ calibre_web_role_paths_location }}"
   - "{{ calibre_web_role_paths_location }}/cache"

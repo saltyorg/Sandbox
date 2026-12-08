@@ -8,12 +8,6 @@
 ##########################################################################
 ---
 ################################
-# Basics
-################################
-
-delugevpn_name: delugevpn
-
-################################
 # Settings
 ################################
 
@@ -31,8 +25,6 @@ delugevpn_role_vpn_client: "wireguard"
 # Paths
 ################################
 
-delugevpn_role_paths_folder: "{{ delugevpn_name }}"
-delugevpn_role_paths_location: "{{ server_appdata_path }}/{{ delugevpn_role_paths_folder }}"
 delugevpn_role_paths_folders_list:
   - "{{ delugevpn_role_paths_location }}"
   - "{{ delugevpn_role_paths_location }}/wireguard"

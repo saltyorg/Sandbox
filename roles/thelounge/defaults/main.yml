@@ -8,17 +8,9 @@
 ##########################################################################
 ---
 ################################
-# Basics
-################################
-
-thelounge_name: thelounge
-
-################################
 # Paths
 ################################
 
-thelounge_role_paths_folder: "{{ thelounge_name }}"
-thelounge_role_paths_location: "{{ server_appdata_path }}/{{ thelounge_role_paths_folder }}"
 thelounge_role_paths_folders_list:
   - "{{ thelounge_role_paths_location }}"
 

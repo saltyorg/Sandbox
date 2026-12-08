@@ -8,17 +8,9 @@
 #########################################################################
 ---
 ################################
-# Basics
-################################
-
-apprise_name: apprise
-
-################################
 # Paths
 ################################
 
-apprise_role_paths_folder: "{{ apprise_name }}"
-apprise_role_paths_location: "{{ server_appdata_path }}/{{ apprise_role_paths_folder }}"
 apprise_role_paths_folders_list:
   - "{{ apprise_role_paths_location }}"
 

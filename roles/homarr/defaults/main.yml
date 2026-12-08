@@ -9,12 +9,6 @@
 ##########################################################################
 ---
 ################################
-# Basics
-################################
-
-homarr_name: homarr
-
-################################
 # Docker Socket Proxy
 ################################
 
@@ -26,8 +20,6 @@ homarr_role_docker_socket_proxy_envs:
 # Paths
 ################################
 
-homarr_role_paths_folder: "{{ homarr_name }}"
-homarr_role_paths_location: "{{ server_appdata_path }}/{{ homarr_role_paths_folder }}"
 homarr_role_paths_folders_list:
   - "{{ homarr_role_paths_location }}"
 

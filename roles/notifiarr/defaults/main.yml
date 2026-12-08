@@ -8,12 +8,6 @@
 ##########################################################################
 ---
 ################################
-# Basics
-################################
-
-notifiarr_name: notifiarr
-
-################################
 # Settings
 ################################
 
@@ -39,8 +33,6 @@ notifiarr_role_tautulli_api_key: "{{ lookup('ini', 'api_key section=General file
 # Paths
 ################################
 
-notifiarr_role_paths_folder: "{{ notifiarr_name }}"
-notifiarr_role_paths_location: "{{ server_appdata_path }}/{{ notifiarr_role_paths_folder }}"
 notifiarr_role_paths_folders_list:
   - "{{ notifiarr_role_paths_location }}"
 notifiarr_role_paths_recursive: true

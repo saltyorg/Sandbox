@@ -1,0 +1,7 @@
+---
+schema: 1
+instances:
+  multi: ["rutorrent"]
+paths:
+  folder: "rtorrent-{name}"
+  location: "{appdata}/{folder}"

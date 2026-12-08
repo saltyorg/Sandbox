@@ -8,12 +8,6 @@
 ##########################################################################
 ---
 ################################
-# Basics
-################################
-
-wizarr_instances: ["wizarr"]
-
-################################
 # Migration
 ################################
 
@@ -30,8 +24,6 @@ wizarr_role_migration_health_timeout: 300
 # Paths
 ################################
 
-wizarr_role_paths_folder: "{{ wizarr_name }}"
-wizarr_role_paths_location: "{{ server_appdata_path }}/{{ wizarr_role_paths_folder }}"
 wizarr_role_paths_folders_list:
   - "{{ wizarr_role_paths_location }}"
 

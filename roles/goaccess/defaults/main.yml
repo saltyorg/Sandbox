@@ -8,17 +8,9 @@
 ##########################################################################
 ---
 ################################
-# Basics
-################################
-
-goaccess_name: goaccess
-
-################################
 # Paths
 ################################
 
-goaccess_role_paths_folder: "{{ goaccess_name }}"
-goaccess_role_paths_location: "{{ server_appdata_path }}/{{ goaccess_role_paths_folder }}"
 goaccess_role_paths_folders_list:
   - "{{ goaccess_role_paths_location }}"
 

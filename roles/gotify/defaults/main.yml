@@ -8,17 +8,9 @@
 #########################################################################
 ---
 ################################
-# Basics
-################################
-
-gotify_name: gotify
-
-################################
 # Paths
 ################################
 
-gotify_role_paths_folder: "{{ gotify_name }}"
-gotify_role_paths_location: "{{ server_appdata_path }}/{{ gotify_role_paths_folder }}"
 gotify_role_paths_folders_list:
   - "{{ gotify_role_paths_location }}"
 

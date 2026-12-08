@@ -8,17 +8,9 @@
 ##########################################################################
 ---
 ################################
-# Basics
-################################
-
-shelfmark_instances: ["shelfmark"]
-
-################################
 # Paths
 ################################
 
-shelfmark_role_paths_folder: "{{ shelfmark_name }}"
-shelfmark_role_paths_location: "{{ server_appdata_path }}/{{ shelfmark_role_paths_folder }}"
 shelfmark_role_paths_downloads_location: "{{ downloads_root_path }}/{{ shelfmark_role_paths_folder }}"
 shelfmark_role_paths_folders_list:
   - "{{ shelfmark_role_paths_location }}"

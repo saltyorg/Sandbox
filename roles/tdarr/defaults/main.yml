@@ -8,12 +8,6 @@
 ##########################################################################
 ---
 ################################
-# Basics
-################################
-
-tdarr_name: tdarr
-
-################################
 # Settings
 ################################
 
@@ -24,8 +18,6 @@ tdarr_role_server_external: false
 # Paths
 ################################
 
-tdarr_role_paths_folder: "{{ tdarr_name }}"
-tdarr_role_paths_location: "{{ server_appdata_path }}/{{ tdarr_role_paths_folder }}"
 tdarr_role_paths_server_location: "{{ tdarr_role_paths_location }}/server"
 tdarr_role_paths_configs_location: "{{ tdarr_role_paths_location }}/configs"
 tdarr_role_paths_logs_location: "{{ tdarr_role_paths_location }}/logs"

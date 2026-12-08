@@ -1,0 +1,7 @@
+---
+schema: 1
+instances:
+  single: "xbackbone"
+paths:
+  folder: "{name}"
+  location: "{appdata}/{folder}"

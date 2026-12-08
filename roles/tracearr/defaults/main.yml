@@ -8,12 +8,6 @@
 ##########################################################################
 ---
 ################################
-# Basics
-################################
-
-tracearr_name: tracearr
-
-################################
 # Settings
 ################################
 
@@ -101,8 +95,6 @@ tracearr_role_redis_paths_location: "{{ server_appdata_path }}/{{ tracearr_role_
 # Paths
 ################################
 
-tracearr_role_paths_folder: "{{ tracearr_name }}"
-tracearr_role_paths_location: "{{ server_appdata_path }}/{{ tracearr_role_paths_folder }}"
 tracearr_role_paths_folders_list:
   - "{{ tracearr_role_paths_location }}"
   - "{{ tracearr_role_paths_location }}/backup"

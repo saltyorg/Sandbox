@@ -8,17 +8,9 @@
 ##########################################################################
 ---
 ################################
-# Basics
-################################
-
-unmanic_name: unmanic
-
-################################
 # Paths
 ################################
 
-unmanic_role_paths_folder: "{{ unmanic_name }}"
-unmanic_role_paths_location: "{{ server_appdata_path }}/{{ unmanic_role_paths_folder }}"
 unmanic_role_paths_transcodes_location: "{{ transcodes_path }}/{{ unmanic_role_paths_folder }}"
 unmanic_role_paths_folders_list:
   - "{{ unmanic_role_paths_location }}"

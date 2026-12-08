@@ -9,12 +9,6 @@
 ##########################################################################
 ---
 ################################
-# Basics
-################################
-
-homepage_name: homepage
-
-################################
 # Docker Socket Proxy
 ################################
 
@@ -26,8 +20,6 @@ homepage_role_docker_socket_proxy_envs:
 # Paths
 ################################
 
-homepage_role_paths_folder: "{{ homepage_name }}"
-homepage_role_paths_location: "{{ server_appdata_path }}/{{ homepage_role_paths_folder }}"
 homepage_role_paths_folders_list:
   - "{{ homepage_role_paths_location }}"
   - "{{ homepage_role_paths_location }}/config"

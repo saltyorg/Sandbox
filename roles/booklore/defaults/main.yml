@@ -8,12 +8,6 @@
 ##########################################################################
 ---
 ################################
-# Basics
-################################
-
-booklore_name: booklore
-
-################################
 # Settings
 ################################
 
@@ -35,8 +29,6 @@ booklore_role_mariadb_docker_env_db: "{{ booklore_name }}-mariadb"
 # Paths
 ################################
 
-booklore_role_paths_folder: "{{ booklore_name }}"
-booklore_role_paths_location: "{{ server_appdata_path }}/{{ booklore_role_paths_folder }}"
 booklore_role_paths_media_location: "{{ server_local_folder_path }}/Media/{{ booklore_role_media_subfolder }}"
 booklore_role_paths_bookdrop_location: "{{ downloads_root_path }}/{{ booklore_role_bookdrop_subfolder }}"
 booklore_role_paths_folders_list:

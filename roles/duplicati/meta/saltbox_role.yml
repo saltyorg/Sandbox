@@ -1,0 +1,7 @@
+---
+schema: 1
+instances:
+  single: "duplicati"
+paths:
+  folder: "{name}"
+  location: "{appdata}/{folder}"

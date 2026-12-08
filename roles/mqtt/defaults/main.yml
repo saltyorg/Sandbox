@@ -8,17 +8,9 @@
 ##########################################################################
 ---
 ################################
-# Basics
-################################
-
-mqtt_name: mqtt
-
-################################
 # Paths
 ################################
 
-mqtt_role_paths_folder: "{{ mqtt_name }}"
-mqtt_role_paths_location: "{{ server_appdata_path }}/{{ mqtt_role_paths_folder }}"
 mqtt_role_paths_config_location: "{{ mqtt_role_paths_location }}/config/mosquitto.conf"
 mqtt_role_paths_folders_list:
   - "{{ mqtt_role_paths_location }}/config"

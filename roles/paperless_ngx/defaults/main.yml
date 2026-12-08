@@ -8,12 +8,6 @@
 ##########################################################################
 ---
 ################################
-# Basics
-################################
-
-paperless_ngx_name: paperless
-
-################################
 # Settings
 ################################
 
@@ -50,8 +44,6 @@ paperless_ngx_role_postgres_paths_location: "{{ server_appdata_path }}/{{ paperl
 # Paths
 ################################
 
-paperless_ngx_role_paths_folder: "{{ paperless_ngx_name }}"
-paperless_ngx_role_paths_location: "{{ server_appdata_path }}/{{ paperless_ngx_role_paths_folder }}/app"
 paperless_ngx_role_paths_folders_list:
   - "{{ paperless_ngx_role_paths_location }}"
   - "{{ paperless_ngx_role_paths_location }}/data"

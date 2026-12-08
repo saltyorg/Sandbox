@@ -1,0 +1,7 @@
+---
+schema: 1
+instances:
+  single: "codex"
+paths:
+  folder: "{name}"
+  location: "{appdata}/{folder}"
