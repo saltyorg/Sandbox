@@ -78,8 +78,21 @@ jobs:
         with:
           path: sandbox
 
+      - *resolve-saltbox-branch
+
+      # Sandbox's roles follow Saltbox's role metadata schema and include Saltbox roles as sidecars.
+      - name: Checkout Saltbox repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: saltyorg/Saltbox
+          ref: ${{ env.SALTBOX_BRANCH }}
+          path: saltbox
+          persist-credentials: false
+
       - name: Run Saltbox Linter
         uses: saltyorg/github-actions/saltbox-lint@v1.5.4
+        env:
+          SALTBOX_LINT_SALTBOX_ROOT: ${{ github.workspace }}/saltbox
         with:
           version: v0.2.7
           working-directory: sandbox
