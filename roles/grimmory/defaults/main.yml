@@ -82,7 +82,7 @@ grimmory_role_docker_envs_default:
   TZ: "{{ tz }}"
   USER_ID: "{{ uid }}"
   GROUP_ID: "{{ gid }}"
-  DATABASE_URL: "jdbc:mariadb://{{ grimmory_name }}-mariadb:3306/{{ lookup('role_var', '_mariadb_docker_env_db', role='grimmory') }}"
+  DATABASE_URL: "jdbc:mariadb://{{ lookup('role_var', '_mariadb_name', role='grimmory') }}:3306/{{ lookup('role_var', '_mariadb_docker_env_db', role='grimmory') }}"
   DATABASE_USERNAME: "root"
   DATABASE_PASSWORD: "{{ lookup('role_var', '_docker_env_password', role='mariadb') }}"
   APP_BOOKDROP_FOLDER: "{{ lookup('role_var', '_paths_bookdrop_location', role='grimmory') }}"
@@ -136,6 +136,6 @@ grimmory_role_docker_healthcheck:
   timeout: 10s
 
 # Dependencies
-grimmory_role_depends_on: "{{ grimmory_name }}-mariadb"
+grimmory_role_depends_on: "{{ lookup('role_var', '_mariadb_name', role='grimmory') }}"
 grimmory_role_depends_on_delay: "0"
 grimmory_role_depends_on_healthchecks: "false"
