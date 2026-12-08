@@ -1,0 +1,118 @@
+# Moved appdata, extra instances, renamed instances and per-instance keys in Sandbox roles and sidecars.
+---
+localhost:
+  server_appdata_path: "/srv/appdata"
+  rutorrent_instances:
+  - "rutorrent"
+  - "rutorrent-2"
+  minecraft_instances:
+  - "minecraft"
+  - "mc-creative"
+  telegraf_instances:
+  - "telegraf"
+  - "telegraf-lab"
+  paperless_ngx_name: "paperless-home"
+  koel_role_paths_folder: "music/koel"
+  rocketchat_paths_location: "/data/rocketchat"
+  unifi_network_application_name: "unifi"
+  immich_postgres_paths_location: "/data/immich-db"
+  traccar_name: "traccar-fleet"
+  sure_role_redis_paths_location: "/data/sure-cache"
+  tubearchivist_role_paths_folder: "media/ta"
+  lgsm_instances:
+  - "lgsm-valheim"
+  wordpress_instances:
+  - "wordpress"
+  - "blog-two"
+  fireflyiii_name: "firefly"
+expect:
+  fireflyiii:
+    instances:
+      firefly: "/srv/appdata/firefly"
+    sidecars:
+      mariadb:
+        firefly-mariadb: "/srv/appdata/firefly/mariadb"
+  fireflyiii_importer:
+    instances:
+      fireflyiii-importer: "/srv/appdata/firefly"
+  immich:
+    instances:
+      immich: "/srv/appdata/immich"
+    sidecars:
+      postgres:
+        immich-postgres: "/data/immich-db"
+      redis:
+        immich-redis: "/srv/appdata/immich/redis"
+  koel:
+    instances:
+      koel: "/srv/appdata/music/koel"
+    sidecars:
+      mariadb:
+        koel-mariadb: "/srv/appdata/music/koel/db"
+  lgsm:
+    instances:
+      lgsm-valheim: "/srv/appdata/lgsm-valheim"
+  minecraft:
+    instances:
+      mc-creative: "/srv/appdata/minecraft"
+      minecraft: "/srv/appdata/minecraft"
+  paperless_ngx:
+    instances:
+      paperless-home: "/srv/appdata/paperless-home/app"
+    sidecars:
+      postgres:
+        paperless-home-postgres: "/srv/appdata/paperless-home/postgres"
+      redis:
+        paperless-home-redis: "/srv/appdata/paperless-home/redis"
+  rocketchat:
+    instances:
+      rocketchat: "/data/rocketchat"
+    sidecars:
+      mongodb:
+        rocketchat-mongo: "/data/rocketchat/mongo"
+  rutorrent:
+    instances:
+      rutorrent: "/srv/appdata/rtorrent-rutorrent"
+      rutorrent-2: "/srv/appdata/rtorrent-rutorrent-2"
+  sure:
+    instances:
+      sure: "/srv/appdata/sure"
+    sidecars:
+      postgres:
+        sure-postgres: "/srv/appdata/sure/postgres"
+      redis:
+        sure-redis: "/data/sure-cache"
+  telegraf:
+    instances:
+      telegraf: "/srv/appdata/telegraf"
+      telegraf-lab: "/srv/appdata/telegraf"
+  traccar:
+    instances:
+      traccar-fleet: "/srv/appdata/traccar-fleet"
+    sidecars:
+      timescaledb:
+        traccar-fleet-postgres: "/srv/appdata/traccar-fleet/postgres"
+  tubearchivist:
+    instances:
+      tubearchivist: "/srv/appdata/media/ta/app"
+    sidecars:
+      elasticsearch:
+        tubearchivist-elasticsearch: "/srv/appdata/tubearchivist/elastiscsearch"
+      redis:
+        tubearchivist-redis: "/srv/appdata/tubearchivist/redis"
+  unifi_network_application:
+    instances:
+      unifi: "/srv/appdata/unifi"
+    sidecars:
+      mongodb:
+        unifi-mongo: "/srv/appdata/unifi"
+  wordpress:
+    instances:
+      blog-two: "/srv/appdata/blog-two"
+      wordpress: "/srv/appdata/wordpress"
+  your_spotify:
+    instances:
+      your-spotify: ""
+    sidecars:
+      mongodb:
+        your-spotify-db: "/srv/appdata/your-spotify"
