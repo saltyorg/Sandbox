@@ -1,8 +1,10 @@
 ---
+schema: 1
 announcements:
   - date: "2026-11-01"
     title: "Breaking Changes"
-    required_folder: "/opt/rutorrent"
+    conditions:
+      - folder: "{appdata}/rutorrent"
     message: |
       ## Rutorrent role update
 
@@ -14,7 +16,8 @@ announcements:
 
   - date: "2026-11-02"
     title: "Removed Role: Silo"
-    required_folder: "/opt/silo"
+    conditions:
+      - folder: "{role:silo}"
     message: |
       ## Silo discontinuation
 
@@ -30,7 +33,8 @@ announcements:
 
   - date: "2026-11-28"
     title: "Breaking Changes: Recyclarr"
-    required_folder: "/opt/recyclarr"
+    conditions:
+      - folder: "{role:recyclarr}"
     message: |
       ## Recyclarr role update
 
@@ -54,7 +58,8 @@ announcements:
 
   - date: "2026-12-04"
     title: "Breaking Changes: Silo"
-    required_folder: "/opt/silo"
+    conditions:
+      - folder: "{role:silo}"
     message: |
       ## Silo role update
 
