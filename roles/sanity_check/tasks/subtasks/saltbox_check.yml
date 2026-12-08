@@ -16,3 +16,10 @@
   ansible.builtin.fail:
     msg: "Saltbox installation is required before running the Sandbox roles."
   when: (not saltbox_path.stat.exists)
+
+- name: "Saltbox | Check that Saltbox reads role metadata schema 1"
+  ansible.builtin.assert:
+    that:
+      - 1 in (saltbox_role_metadata_schemas | default([]))
+    fail_msg: "Sandbox's roles need a Saltbox that reads role metadata schema 1. Update Saltbox with 'sb update'."
+    quiet: true
