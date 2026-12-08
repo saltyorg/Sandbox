@@ -8,12 +8,6 @@
 ##########################################################################
 ---
 ################################
-# Basics
-################################
-
-wikijs_name: wikijs
-
-################################
 # Settings
 ################################
 
@@ -50,8 +44,6 @@ wikijs_role_postgres_paths_location: "{{ server_appdata_path }}/{{ wikijs_role_p
 # Paths
 ################################
 
-wikijs_role_paths_folder: "{{ wikijs_name }}"
-wikijs_role_paths_location: "{{ server_appdata_path }}/{{ wikijs_role_paths_folder }}"
 wikijs_role_paths_folders_list:
   - "{{ wikijs_role_paths_location }}"
 

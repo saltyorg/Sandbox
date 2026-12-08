@@ -8,17 +8,9 @@
 #########################################################################
 ---
 ################################
-# Basics
-################################
-
-medusa_name: medusa
-
-################################
 # Paths
 ################################
 
-medusa_role_paths_folder: "{{ medusa_name }}"
-medusa_role_paths_location: "{{ server_appdata_path }}/{{ medusa_role_paths_folder }}"
 medusa_role_paths_folders_list:
   - "{{ medusa_role_paths_location }}"
 

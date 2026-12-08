@@ -8,12 +8,6 @@
 ##########################################################################
 ---
 ################################
-# Basics
-################################
-
-jellystat_name: jellystat
-
-################################
 # Settings
 ################################
 
@@ -52,8 +46,6 @@ jellystat_role_postgres_paths_location: "{{ server_appdata_path }}/{{ jellystat_
 # Paths
 ################################
 
-jellystat_role_paths_folder: "{{ jellystat_name }}"
-jellystat_role_paths_location: "{{ server_appdata_path }}/{{ jellystat_role_paths_folder }}"
 jellystat_role_paths_jwt_secret_file: "{{ jellystat_role_paths_location }}/jwt_secret.txt"
 jellystat_role_paths_folders_list:
   - "{{ jellystat_role_paths_location }}"

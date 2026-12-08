@@ -8,12 +8,6 @@
 ##########################################################################
 ---
 ################################
-# Basics
-################################
-
-joplin_name: joplin
-
-################################
 # Settings
 ################################
 
@@ -48,8 +42,6 @@ joplin_role_postgres_paths_location: "{{ server_appdata_path }}/{{ joplin_role_p
 # Paths
 ################################
 
-joplin_role_paths_folder: "{{ joplin_name }}"
-joplin_role_paths_location: "{{ server_appdata_path }}/{{ joplin_role_paths_folder }}"
 joplin_role_paths_folders_list:
   - "{{ joplin_role_paths_location }}"
 

@@ -8,17 +8,9 @@
 ##########################################################################
 ---
 ################################
-# Basics
-################################
-
-syncthing_name: syncthing
-
-################################
 # Paths
 ################################
 
-syncthing_role_paths_folder: "{{ syncthing_name }}"
-syncthing_role_paths_location: "{{ server_appdata_path }}/{{ syncthing_role_paths_folder }}"
 syncthing_role_paths_folders_list:
   - "{{ syncthing_role_paths_location }}"
 

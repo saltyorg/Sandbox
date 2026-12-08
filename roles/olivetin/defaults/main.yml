@@ -8,17 +8,9 @@
 ##########################################################################
 ---
 ################################
-# Basics
-################################
-
-olivetin_name: olivetin
-
-################################
 # Paths
 ################################
 
-olivetin_role_paths_folder: "{{ olivetin_name }}"
-olivetin_role_paths_location: "{{ server_appdata_path }}/{{ olivetin_role_paths_folder }}"
 olivetin_role_paths_config_location: "{{ olivetin_role_paths_location }}/config.yaml"
 olivetin_role_paths_folders_list:
   - "{{ olivetin_role_paths_location }}"

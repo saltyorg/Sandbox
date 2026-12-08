@@ -9,17 +9,9 @@
 #########################################################################
 ---
 ################################
-# Basics
-################################
-
-reposilite_name: reposilite
-
-################################
 # Paths
 ################################
 
-reposilite_role_paths_folder: "{{ reposilite_name }}"
-reposilite_role_paths_location: "{{ server_appdata_path }}/{{ reposilite_role_paths_folder }}"
 reposilite_role_paths_folders_list:
   - "{{ reposilite_role_paths_location }}"
 

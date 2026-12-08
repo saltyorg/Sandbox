@@ -8,12 +8,6 @@
 ##########################################################################
 ---
 ################################
-# Basics
-################################
-
-miniflux_name: miniflux
-
-################################
 # Settings
 ################################
 
@@ -61,8 +55,6 @@ miniflux_role_postgres_paths_location: "{{ server_appdata_path }}/{{ miniflux_ro
 # Paths
 ################################
 
-miniflux_role_paths_folder: "{{ miniflux_name }}"
-miniflux_role_paths_location: "{{ server_appdata_path }}/{{ miniflux_role_paths_folder }}"
 miniflux_role_paths_folders_list:
   - "{{ miniflux_role_paths_location }}"
 

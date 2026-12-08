@@ -8,17 +8,9 @@
 ##########################################################################
 ---
 ################################
-# Basics
-################################
-
-healthchecks_name: healthchecks
-
-################################
 # Paths
 ################################
 
-healthchecks_role_paths_folder: "{{ healthchecks_name }}"
-healthchecks_role_paths_location: "{{ server_appdata_path }}/{{ healthchecks_role_paths_folder }}"
 healthchecks_role_paths_config_location: "{{ healthchecks_role_paths_location }}/local_settings.py"
 healthchecks_role_paths_folders_list:
   - "{{ healthchecks_role_paths_location }}"

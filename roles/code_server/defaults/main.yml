@@ -8,17 +8,9 @@
 #########################################################################
 ---
 ################################
-# Basics
-################################
-
-code_server_name: code-server
-
-################################
 # Paths
 ################################
 
-code_server_role_paths_folder: "{{ code_server_name }}"
-code_server_role_paths_location: "{{ server_appdata_path }}/{{ code_server_role_paths_folder }}"
 code_server_role_paths_folders_list:
   - "{{ code_server_role_paths_location }}"
   - "{{ code_server_role_paths_location }}/project"

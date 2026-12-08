@@ -8,12 +8,6 @@
 ##########################################################################
 ---
 ################################
-# Basics
-################################
-
-homarr_legacy_name: homarr-legacy
-
-################################
 # Docker Socket Proxy
 ################################
 
@@ -25,8 +19,6 @@ homarr_legacy_role_docker_socket_proxy_envs:
 # Paths
 ################################
 
-homarr_legacy_role_paths_folder: "{{ homarr_legacy_name }}"
-homarr_legacy_role_paths_location: "{{ server_appdata_path }}/{{ homarr_legacy_role_paths_folder }}"
 homarr_legacy_role_paths_folders_list:
   - "{{ homarr_legacy_role_paths_location }}"
   - "{{ homarr_legacy_role_paths_location }}/icons"

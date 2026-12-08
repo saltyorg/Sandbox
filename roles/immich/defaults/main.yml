@@ -8,12 +8,6 @@
 ##########################################################################
 ---
 ################################
-# Basics
-################################
-
-immich_name: immich
-
-################################
 # Settings
 ################################
 
@@ -54,8 +48,6 @@ immich_role_postgres_docker_envs_custom:
 # Paths
 ################################
 
-immich_role_paths_folder: "{{ immich_name }}"
-immich_role_paths_location: "{{ server_appdata_path }}/{{ immich_role_paths_folder }}"
 immich_role_paths_folders_list:
   - "{{ immich_role_paths_location }}"
   - "{{ immich_role_paths_location }}/machine-learning"

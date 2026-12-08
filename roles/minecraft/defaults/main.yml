@@ -7,12 +7,6 @@
 #########################################################################
 ---
 ################################
-# Basics
-################################
-
-minecraft_instances: ["minecraft"]
-
-################################
 # Settings
 ################################
 
@@ -22,8 +16,6 @@ minecraft_role_dynmap_router_enabled: false
 # Paths
 ################################
 
-minecraft_role_paths_folder: "minecraft"
-minecraft_role_paths_location: "{{ server_appdata_path }}/{{ minecraft_role_paths_folder }}"
 minecraft_role_paths_folders_list:
   - "{{ minecraft_role_paths_location }}/"
   - "{{ minecraft_role_paths_location }}/{{ minecraft_name }}"

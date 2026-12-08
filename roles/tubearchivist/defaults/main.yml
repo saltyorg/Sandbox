@@ -9,12 +9,6 @@
 ##########################################################################
 ---
 ################################
-# Basics
-################################
-
-tubearchivist_name: tubearchivist
-
-################################
 # Settings
 ################################
 
@@ -24,8 +18,6 @@ tubearchivist_role_enable_cast: "false"
 # Paths
 ################################
 
-tubearchivist_role_paths_folder: "{{ tubearchivist_name }}"
-tubearchivist_role_paths_location: "{{ server_appdata_path }}/{{ tubearchivist_role_paths_folder }}/app"
 tubearchivist_role_paths_downloads_location: "{{ downloads_root_path }}/{{ tubearchivist_role_paths_folder }}"
 tubearchivist_role_paths_folders_list:
   - "{{ tubearchivist_role_paths_location }}"

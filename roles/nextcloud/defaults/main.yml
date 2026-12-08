@@ -8,12 +8,6 @@
 ##########################################################################
 ---
 ################################
-# Basics
-################################
-
-nextcloud_name: nextcloud
-
-################################
 # Settings
 ################################
 
@@ -25,8 +19,6 @@ nextcloud_role_php_upload_limit: "512M"
 # Paths
 ################################
 
-nextcloud_role_paths_folder: "{{ nextcloud_name }}"
-nextcloud_role_paths_location: "{{ server_appdata_path }}/{{ nextcloud_role_paths_folder }}"
 nextcloud_role_paths_folders_list:
   - "{{ nextcloud_role_paths_location }}"
 

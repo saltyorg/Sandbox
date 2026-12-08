@@ -8,17 +8,9 @@
 ##########################################################################
 ---
 ################################
-# Basics
-################################
-
-ombi_instances: ["ombi"]
-
-################################
 # Paths
 ################################
 
-ombi_role_paths_folder: "{{ ombi_name }}"
-ombi_role_paths_location: "{{ server_appdata_path }}/{{ ombi_role_paths_folder }}"
 ombi_role_paths_folders_list:
   - "{{ ombi_role_paths_location }}"
 

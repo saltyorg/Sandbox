@@ -8,12 +8,6 @@
 ##########################################################################
 ---
 ################################
-# Basics
-################################
-
-recyclarr_name: recyclarr
-
-################################
 # Settings
 ################################
 
@@ -25,8 +19,6 @@ recyclarr_role_api_key: "{{ recyclarr_saltbox_facts.facts.api_key }}"
 # Paths
 ################################
 
-recyclarr_role_paths_folder: "{{ recyclarr_name }}"
-recyclarr_role_paths_location: "{{ server_appdata_path }}/{{ recyclarr_role_paths_folder }}"
 recyclarr_role_paths_folders_list:
   - "{{ recyclarr_role_paths_location }}"
 

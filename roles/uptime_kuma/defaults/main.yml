@@ -8,12 +8,6 @@
 ##########################################################################
 ---
 ################################
-# Basics
-################################
-
-uptime_kuma_name: uptime
-
-################################
 # Docker Socket Proxy
 ################################
 
@@ -25,8 +19,6 @@ uptime_kuma_role_docker_socket_proxy_envs:
 # Paths
 ################################
 
-uptime_kuma_role_paths_folder: "{{ uptime_kuma_name }}"
-uptime_kuma_role_paths_location: "{{ server_appdata_path }}/{{ uptime_kuma_role_paths_folder }}"
 uptime_kuma_role_paths_folders_list:
   - "{{ uptime_kuma_role_paths_location }}"
 uptime_kuma_role_paths_recursive: true

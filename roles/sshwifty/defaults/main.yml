@@ -8,17 +8,9 @@
 #########################################################################
 ---
 ################################
-# Basics
-################################
-
-sshwifty_name: sshwifty
-
-################################
 # Paths
 ################################
 
-sshwifty_role_paths_folder: "{{ sshwifty_name }}"
-sshwifty_role_paths_location: "{{ server_appdata_path }}/{{ sshwifty_role_paths_folder }}"
 sshwifty_role_paths_folders_list:
   - "{{ sshwifty_role_paths_location }}"
   - "{{ sshwifty_role_paths_location }}/config"

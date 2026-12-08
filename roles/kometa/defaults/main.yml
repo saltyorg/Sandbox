@@ -8,12 +8,6 @@
 ##########################################################################
 ---
 ################################
-# Basics
-################################
-
-kometa_instances: ["kometa"]
-
-################################
 # Settings
 ################################
 
@@ -23,8 +17,6 @@ kometa_role_time: "03:00"
 # Paths
 ################################
 
-kometa_role_paths_folder: "{{ kometa_name }}"
-kometa_role_paths_location: "{{ server_appdata_path }}/{{ kometa_role_paths_folder }}"
 kometa_role_paths_folders_list:
   - "{{ kometa_role_paths_location }}"
 kometa_role_paths_recursive: true

@@ -1,0 +1,7 @@
+---
+schema: 1
+instances:
+  single: "miniflux"
+paths:
+  folder: "{name}"
+  location: "{appdata}/{folder}"

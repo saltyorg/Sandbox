@@ -8,12 +8,6 @@
 ##########################################################################
 ---
 ################################
-# Basics
-################################
-
-membarr_name: membarr
-
-################################
 # Settings
 ################################
 
@@ -23,8 +17,6 @@ membarr_role_discord_token: "your_discord_bot_token"
 # Paths
 ################################
 
-membarr_role_paths_folder: "{{ membarr_name }}"
-membarr_role_paths_location: "{{ server_appdata_path }}/{{ membarr_role_paths_folder }}"
 membarr_role_paths_recursive: true
 membarr_role_paths_config_location: "{{ membarr_role_paths_location }}/config.ini"
 membarr_role_paths_folders_list:

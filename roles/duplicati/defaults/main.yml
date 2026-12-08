@@ -9,17 +9,9 @@
 #########################################################################
 ---
 ################################
-# Basics
-################################
-
-duplicati_name: duplicati
-
-################################
 # Paths
 ################################
 
-duplicati_role_paths_folder: "{{ duplicati_name }}"
-duplicati_role_paths_location: "{{ server_appdata_path }}/{{ duplicati_role_paths_folder }}"
 duplicati_role_paths_folders_list:
   - "{{ duplicati_role_paths_location }}"
 

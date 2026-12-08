@@ -8,17 +8,9 @@
 ##########################################################################
 ---
 ################################
-# Basics
-################################
-
-chrome_name: chrome
-
-################################
 # Paths
 ################################
 
-chrome_role_paths_folder: "{{ chrome_name }}"
-chrome_role_paths_location: "{{ server_appdata_path }}/{{ chrome_role_paths_folder }}"
 chrome_role_paths_folders_list:
   - "{{ chrome_role_paths_location }}"
 

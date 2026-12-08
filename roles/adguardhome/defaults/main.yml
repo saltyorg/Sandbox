@@ -8,17 +8,9 @@
 #########################################################################
 ---
 ################################
-# Basics
-################################
-
-adguardhome_name: adguardhome
-
-################################
 # Paths
 ################################
 
-adguardhome_role_paths_folder: "{{ adguardhome_name }}"
-adguardhome_role_paths_location: "{{ server_appdata_path }}/{{ adguardhome_role_paths_folder }}"
 adguardhome_role_paths_config_path: "{{ adguardhome_role_paths_location }}/conf/AdGuardHome.yaml"
 adguardhome_role_paths_folders_list:
   - "{{ adguardhome_role_paths_location }}"

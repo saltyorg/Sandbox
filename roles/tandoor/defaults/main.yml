@@ -8,12 +8,6 @@
 ##########################################################################
 ---
 ################################
-# Basics
-################################
-
-tandoor_name: tandoor
-
-################################
 # Settings
 ################################
 
@@ -50,8 +44,6 @@ tandoor_role_postgres_paths_location: "{{ server_appdata_path }}/{{ tandoor_role
 # Paths
 ################################
 
-tandoor_role_paths_folder: "{{ tandoor_name }}"
-tandoor_role_paths_location: "{{ server_appdata_path }}/{{ tandoor_role_paths_folder }}"
 tandoor_role_paths_folders_list:
   - "{{ tandoor_role_paths_location }}"
   - "{{ tandoor_role_paths_location }}/staticfiles"

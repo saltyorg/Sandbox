@@ -8,12 +8,6 @@
 ########################################################################
 ---
 ################################
-# Basics
-################################
-
-watchstate_instances: ["watchstate"]
-
-################################
 # Settings
 ################################
 
@@ -25,8 +19,6 @@ watchstate_role_secure_api_endpoints: true
 # Paths
 ################################
 
-watchstate_role_paths_folder: "{{ watchstate_name }}"
-watchstate_role_paths_location: "{{ server_appdata_path }}/{{ watchstate_role_paths_folder }}"
 watchstate_role_paths_folders_list:
   - "{{ watchstate_role_paths_location }}"
 

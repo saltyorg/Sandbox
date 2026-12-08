@@ -8,12 +8,6 @@
 ##########################################################################
 ---
 ################################
-# Basics
-################################
-
-elasticsearch_name: elasticsearch
-
-################################
 # Settings
 ################################
 
@@ -26,8 +20,6 @@ elasticsearch_role_sysctl_vm_max_map_count: "262144"
 # Paths
 ################################
 
-elasticsearch_role_paths_folder: "{{ elasticsearch_name }}"
-elasticsearch_role_paths_location: "{{ server_appdata_path }}/{{ elasticsearch_role_paths_folder }}"
 elasticsearch_role_paths_folders_list:
   - "{{ elasticsearch_role_paths_location }}"
 elasticsearch_role_paths_recursive: true

@@ -8,17 +8,9 @@
 ##########################################################################
 ---
 ################################
-# Basics
-################################
-
-flaresolverr_name: flaresolverr
-
-################################
 # Paths
 ################################
 
-flaresolverr_role_paths_folder: "{{ flaresolverr_name }}"
-flaresolverr_role_paths_location: "{{ server_appdata_path }}/{{ flaresolverr_role_paths_folder }}"
 flaresolverr_role_paths_folders_list:
   - "{{ flaresolverr_role_paths_location }}"
 

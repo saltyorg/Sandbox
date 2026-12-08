@@ -8,12 +8,6 @@
 ##########################################################################
 ---
 ################################
-# Basics
-################################
-
-tofa_instances: ["tofa"]
-
-################################
 # Settings
 ################################
 
@@ -43,8 +37,6 @@ tofa_role_postgres_url: ""
 # Paths
 ################################
 
-tofa_role_paths_folder: "{{ tofa_name }}"
-tofa_role_paths_location: "{{ server_appdata_path }}/{{ tofa_role_paths_folder }}"
 tofa_role_paths_transcodes_location: "{{ transcodes_path }}/{{ tofa_role_paths_folder }}"
 tofa_role_paths_folders_list:
   - "{{ tofa_role_paths_location }}"

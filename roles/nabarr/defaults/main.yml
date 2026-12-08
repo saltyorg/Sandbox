@@ -8,17 +8,9 @@
 ##########################################################################
 ---
 ################################
-# Basics
-################################
-
-nabarr_name: nabarr
-
-################################
 # Paths
 ################################
 
-nabarr_role_paths_folder: "{{ nabarr_name }}"
-nabarr_role_paths_location: "{{ server_appdata_path }}/{{ nabarr_role_paths_folder }}"
 nabarr_role_paths_folders_list:
   - "{{ nabarr_role_paths_location }}"
 nabarr_role_paths_config_location: "{{ nabarr_role_paths_location }}/config.yml"

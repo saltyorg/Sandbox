@@ -1,0 +1,7 @@
+---
+schema: 1
+instances:
+  single: "rocketchat"
+paths:
+  folder: "{name}"
+  location: "{appdata}/{folder}"

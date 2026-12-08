@@ -8,17 +8,9 @@
 ##########################################################################
 ---
 ################################
-# Basics
-################################
-
-tauticord_name: tauticord
-
-################################
 # Paths
 ################################
 
-tauticord_role_paths_folder: "{{ tauticord_name }}"
-tauticord_role_paths_location: "{{ server_appdata_path }}/{{ tauticord_role_paths_folder }}"
 tauticord_role_paths_folders_list:
   - "{{ tauticord_role_paths_location }}"
   - "{{ tauticord_role_paths_location }}/config"

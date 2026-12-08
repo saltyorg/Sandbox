@@ -8,12 +8,6 @@
 ##########################################################################
 ---
 ################################
-# Basics
-################################
-
-openobserve_name: openobserve
-
-################################
 # Settings
 ################################
 
@@ -24,8 +18,6 @@ openobserve_role_root_user_password: "{{ user.pass }}"
 # Paths
 ################################
 
-openobserve_role_paths_folder: "{{ openobserve_name }}"
-openobserve_role_paths_location: "{{ server_appdata_path }}/{{ openobserve_role_paths_folder }}"
 openobserve_role_paths_folders_list:
   - "{{ openobserve_role_paths_location }}"
 

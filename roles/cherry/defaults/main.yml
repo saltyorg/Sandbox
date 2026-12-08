@@ -8,17 +8,9 @@
 ##########################################################################
 ---
 ################################
-# Basics
-################################
-
-cherry_name: cherry
-
-################################
 # Paths
 ################################
 
-cherry_role_paths_folder: "{{ cherry_name }}"
-cherry_role_paths_location: "{{ server_appdata_path }}/{{ cherry_role_paths_folder }}"
 cherry_role_paths_folders_list:
   - "{{ cherry_role_paths_location }}"
 

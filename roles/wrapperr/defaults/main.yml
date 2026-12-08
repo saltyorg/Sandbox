@@ -8,17 +8,9 @@
 ##########################################################################
 ---
 ################################
-# Basics
-################################
-
-wrapperr_name: wrapperr
-
-################################
 # Paths
 ################################
 
-wrapperr_role_paths_folder: "{{ wrapperr_name }}"
-wrapperr_role_paths_location: "{{ server_appdata_path }}/{{ wrapperr_role_paths_folder }}"
 wrapperr_role_paths_folders_list:
   - "{{ wrapperr_role_paths_location }}"
 

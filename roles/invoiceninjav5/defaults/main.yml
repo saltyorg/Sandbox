@@ -8,12 +8,6 @@
 #########################################################################
 ---
 ################################
-# Basics
-################################
-
-invoiceninjav5_name: "invoiceninja"
-
-################################
 # Settings
 ################################
 
@@ -24,8 +18,6 @@ invoiceninjav5_role_app_key: "base64:O1S3kAJEDgo92gPkXtxfdCJpoGShgKloUSdcaHMXmoY
 # Paths
 ################################
 
-invoiceninjav5_role_paths_folder: "{{ invoiceninjav5_name }}"
-invoiceninjav5_role_paths_location: "{{ server_appdata_path }}/{{ invoiceninjav5_role_paths_folder }}"
 invoiceninjav5_role_paths_folders_list:
   - "{{ invoiceninjav5_role_paths_location }}"
   - "{{ invoiceninjav5_role_paths_location }}/public"

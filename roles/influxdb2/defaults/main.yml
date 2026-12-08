@@ -8,17 +8,9 @@
 ##########################################################################
 ---
 ################################
-# Basics
-################################
-
-influxdb2_instances: ["influxdb2"]
-
-################################
 # Paths
 ################################
 
-influxdb2_role_paths_folder: "{{ influxdb2_name }}"
-influxdb2_role_paths_location: "{{ server_appdata_path }}/{{ influxdb2_role_paths_folder }}"
 influxdb2_role_paths_folders_list:
   - "{{ influxdb2_role_paths_location }}"
   - "{{ influxdb2_role_paths_location }}/config"

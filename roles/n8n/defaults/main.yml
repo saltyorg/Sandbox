@@ -8,12 +8,6 @@
 ##########################################################################
 ---
 ################################
-# Basics
-################################
-
-n8n_name: n8n
-
-################################
 # Settings
 ################################
 
@@ -56,8 +50,6 @@ n8n_role_postgres_paths_location: "{{ server_appdata_path }}/{{ n8n_role_postgre
 # Paths
 ################################
 
-n8n_role_paths_folder: "{{ n8n_name }}"
-n8n_role_paths_location: "{{ server_appdata_path }}/{{ n8n_role_paths_folder }}"
 n8n_role_paths_folders_list:
   - "{{ n8n_role_paths_location }}"
   - "{{ n8n_role_paths_location }}/data"

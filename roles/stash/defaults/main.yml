@@ -8,17 +8,9 @@
 #########################################################################
 ---
 ################################
-# Basics
-################################
-
-stash_name: stash
-
-################################
 # Paths
 ################################
 
-stash_role_paths_folder: "{{ stash_name }}"
-stash_role_paths_location: "{{ server_appdata_path }}/{{ stash_role_paths_folder }}"
 stash_role_paths_folders_list:
   - "{{ stash_role_paths_location }}"
   - "{{ stash_role_paths_location }}/config"

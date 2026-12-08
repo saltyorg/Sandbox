@@ -8,12 +8,6 @@
 ##########################################################################
 ---
 ################################
-# Basics
-################################
-
-ytdl_sub_name: ytdl-sub
-
-################################
 # Settings
 ################################
 
@@ -25,8 +19,6 @@ ytdl_sub_role_image_type: "headless"
 # Paths
 ################################
 
-ytdl_sub_role_paths_folder: "{{ ytdl_sub_name }}"
-ytdl_sub_role_paths_location: "{{ server_appdata_path }}/{{ ytdl_sub_role_paths_folder }}"
 ytdl_sub_role_paths_download_folder: "/mnt/unionfs/Media/Youtube/{{ ytdl_sub_name }}"
 ytdl_sub_role_paths_folders_list:
   - "{{ ytdl_sub_role_paths_location }}"

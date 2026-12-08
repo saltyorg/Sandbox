@@ -8,12 +8,6 @@
 ##########################################################################
 ---
 ################################
-# Basics
-################################
-
-resiliosync_name: resiliosync
-
-################################
 # Settings
 ################################
 
@@ -23,8 +17,6 @@ resiliosync_role_data_port: "55555"
 # Paths
 ################################
 
-resiliosync_role_paths_folder: "{{ resiliosync_name }}"
-resiliosync_role_paths_location: "{{ server_appdata_path }}/{{ resiliosync_role_paths_folder }}"
 resiliosync_role_paths_folders_list:
   - "{{ resiliosync_role_paths_location }}"
 

@@ -1,0 +1,7 @@
+---
+schema: 1
+instances:
+  single: "bookstack"
+paths:
+  folder: "{name}"
+  location: "{appdata}/{folder}"

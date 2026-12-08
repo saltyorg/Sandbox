@@ -8,17 +8,9 @@
 ##########################################################################
 ---
 ################################
-# Basics
-################################
-
-pyload_name: pyload
-
-################################
 # Paths
 ################################
 
-pyload_role_paths_folder: "{{ pyload_name }}"
-pyload_role_paths_location: "{{ server_appdata_path }}/{{ pyload_role_paths_folder }}"
 pyload_role_paths_folders_list:
   - "{{ pyload_role_paths_location }}"
 

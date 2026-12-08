@@ -8,17 +8,9 @@
 ##########################################################################
 ---
 ################################
-# Basics
-################################
-
-wordpress_instances: ["wordpress"]
-
-################################
 # Paths
 ################################
 
-wordpress_role_paths_folder: "{{ wordpress_name }}"
-wordpress_role_paths_location: "{{ server_appdata_path }}/{{ wordpress_role_paths_folder }}"
 wordpress_role_paths_folders_list:
   - "{{ wordpress_role_paths_location }}"
 wordpress_role_paths_recursive: true

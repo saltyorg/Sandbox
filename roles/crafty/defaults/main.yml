@@ -8,18 +8,10 @@
 ##########################################################################
 ---
 ################################
-# Basics
-################################
-
-crafty_name: crafty
-
-################################
 # Paths
 ################################
 
-crafty_role_paths_folder: "{{ crafty_name }}"
 crafty_role_paths_group: "root"
-crafty_role_paths_location: "{{ server_appdata_path }}/{{ crafty_role_paths_folder }}"
 crafty_role_paths_folders_list:
   - "{{ crafty_role_paths_location }}"
   - "{{ crafty_role_paths_location }}/backups"

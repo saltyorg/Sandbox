@@ -8,17 +8,9 @@
 #########################################################################
 ---
 ################################
-# Basics
-################################
-
-sabthrottle_name: sabthrottle
-
-################################
 # Paths
 ################################
 
-sabthrottle_role_paths_folder: "{{ sabthrottle_name }}"
-sabthrottle_role_paths_location: "{{ server_appdata_path }}/{{ sabthrottle_role_paths_folder }}"
 sabthrottle_role_paths_folders_list:
   - "{{ sabthrottle_role_paths_location }}"
 sabthrottle_role_paths_config_location: "{{ sabthrottle_role_paths_location }}/config.json"

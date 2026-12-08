@@ -8,12 +8,6 @@
 ##########################################################################
 ---
 ################################
-# Basics
-################################
-
-dockwatch_name: dockwatch
-
-################################
 # Settings
 ################################
 
@@ -49,8 +43,6 @@ dockwatch_role_docker_socket_proxy_envs:
 # Paths
 ################################
 
-dockwatch_role_paths_folder: "{{ dockwatch_name }}"
-dockwatch_role_paths_location: "{{ server_appdata_path }}/{{ dockwatch_role_paths_folder }}"
 dockwatch_role_paths_folders_list:
   - "{{ dockwatch_role_paths_location }}"
   - "{{ dockwatch_role_paths_location }}/icons"

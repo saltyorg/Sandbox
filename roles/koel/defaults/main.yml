@@ -8,17 +8,9 @@
 ##########################################################################
 ---
 ################################
-# Basics
-################################
-
-koel_name: koel
-
-################################
 # Paths
 ################################
 
-koel_role_paths_folder: "{{ koel_name }}"
-koel_role_paths_location: "{{ server_appdata_path }}/{{ koel_role_paths_folder }}"
 koel_role_paths_folders_list:
   - "{{ koel_role_paths_location }}"
   - "{{ koel_role_paths_location }}/app"

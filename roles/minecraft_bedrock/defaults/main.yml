@@ -8,12 +8,6 @@
 ##########################################################################
 ---
 ################################
-# Basics
-################################
-
-minecraft_bedrock_name: minecraft-bedrock
-
-################################
 # Settings
 ################################
 
@@ -23,8 +17,6 @@ minecraft_bedrock_role_version: "LATEST"
 # Paths
 ################################
 
-minecraft_bedrock_role_paths_folder: "{{ minecraft_bedrock_name }}"
-minecraft_bedrock_role_paths_location: "{{ server_appdata_path }}/{{ minecraft_bedrock_role_paths_folder }}"
 minecraft_bedrock_role_paths_folders_list:
   - "{{ minecraft_bedrock_role_paths_location }}"
 

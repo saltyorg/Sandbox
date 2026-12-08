@@ -8,17 +8,9 @@
 #########################################################################
 ---
 ################################
-# Basics
-################################
-
-deemix_name: deemix
-
-################################
 # Paths
 ################################
 
-deemix_role_paths_folder: "{{ deemix_name }}"
-deemix_role_paths_location: "{{ server_appdata_path }}/{{ deemix_role_paths_folder }}"
 deemix_role_paths_folders_list:
   - "{{ deemix_role_paths_location }}"
 

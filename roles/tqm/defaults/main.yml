@@ -8,12 +8,6 @@
 #########################################################################
 ---
 ################################
-# Basics
-################################
-
-tqm_name: tqm
-
-################################
 # Settings
 ################################
 
@@ -26,8 +20,6 @@ tqm_role_releases_url: "https://api.github.com/repos/autobrr/tqm/releases/latest
 # Paths
 ################################
 
-tqm_role_paths_folder: "{{ tqm_name }}"
-tqm_role_paths_location: "{{ server_appdata_path }}/{{ tqm_role_paths_folder }}"
 tqm_role_paths_config_location: "{{ tqm_role_paths_location }}/config.yaml"
 tqm_role_paths_service_location: "/etc/systemd/system/tqm.service"
 tqm_role_paths_timer_location: "/etc/systemd/system/tqm.timer"

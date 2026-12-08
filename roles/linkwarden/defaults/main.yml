@@ -8,12 +8,6 @@
 ##########################################################################
 ---
 ################################
-# Basics
-################################
-
-linkwarden_name: linkwarden
-
-################################
 # Settings
 ################################
 
@@ -48,8 +42,6 @@ linkwarden_role_postgres_paths_location: "{{ server_appdata_path }}/{{ linkwarde
 # Paths
 ################################
 
-linkwarden_role_paths_folder: "{{ linkwarden_name }}"
-linkwarden_role_paths_location: "{{ server_appdata_path }}/{{ linkwarden_role_paths_folder }}"
 linkwarden_role_paths_folders_list:
   - "{{ linkwarden_role_paths_location }}"
 

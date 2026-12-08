@@ -8,17 +8,9 @@
 ##########################################################################
 ---
 ################################
-# Basics
-################################
-
-grocy_name: grocy
-
-################################
 # Paths
 ################################
 
-grocy_role_paths_folder: "{{ grocy_name }}"
-grocy_role_paths_location: "{{ server_appdata_path }}/{{ grocy_role_paths_folder }}"
 grocy_role_paths_folders_list:
   - "{{ grocy_role_paths_location }}"
 

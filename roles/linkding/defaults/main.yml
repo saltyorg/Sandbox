@@ -8,17 +8,9 @@
 ##########################################################################
 ---
 ################################
-# Basics
-################################
-
-linkding_name: linkding
-
-################################
 # Paths
 ################################
 
-linkding_role_paths_folder: "{{ linkding_name }}"
-linkding_role_paths_location: "{{ server_appdata_path }}/{{ linkding_role_paths_folder }}"
 linkding_role_paths_folders_list:
   - "{{ linkding_role_paths_location }}"
 

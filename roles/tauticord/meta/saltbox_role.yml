@@ -1,0 +1,7 @@
+---
+schema: 1
+instances:
+  single: "tauticord"
+paths:
+  folder: "{name}"
+  location: "{appdata}/{folder}"
