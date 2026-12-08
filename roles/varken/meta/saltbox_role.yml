@@ -1,0 +1,8 @@
+---
+schema: 1
+instances:
+  single: "varken"
+sidecars:
+  telegraf:
+    name: "telegraf"
+    shape: "existing"

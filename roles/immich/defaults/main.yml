@@ -18,7 +18,6 @@ immich_role_postgres_deploy: true
 # Postgres
 ################################
 
-immich_role_postgres_name: "{{ immich_name }}-postgres"
 # If empty it will fallback to postgres role default
 immich_role_postgres_user: ""
 # If empty it will fallback to postgres role default
@@ -39,8 +38,6 @@ immich_role_postgres_docker_healthcheck:
   retries: 5
   timeout: 5s
 immich_role_postgres_docker_shm_size: "128M"
-immich_role_postgres_paths_folder: "{{ immich_name }}"
-immich_role_postgres_paths_location: "{{ server_appdata_path }}/{{ immich_role_postgres_paths_folder }}/postgres"
 immich_role_postgres_docker_envs_custom:
   POSTGRES_INITDB_ARGS: '--data-checksums'
 

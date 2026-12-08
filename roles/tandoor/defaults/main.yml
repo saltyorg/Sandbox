@@ -17,7 +17,6 @@ tandoor_role_postgres_deploy: true
 # Postgres
 ################################
 
-tandoor_role_postgres_name: "{{ tandoor_name }}-postgres"
 # If empty it will fallback to postgres role default
 tandoor_role_postgres_user: ""
 # If empty it will fallback to postgres role default
@@ -37,8 +36,6 @@ tandoor_role_postgres_docker_healthcheck:
   interval: 30s
   retries: 5
   timeout: 5s
-tandoor_role_postgres_paths_folder: "{{ tandoor_name }}"
-tandoor_role_postgres_paths_location: "{{ server_appdata_path }}/{{ tandoor_role_postgres_paths_folder }}/postgres"
 
 ################################
 # Paths

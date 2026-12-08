@@ -5,3 +5,8 @@ instances:
 paths:
   folder: "{name}"
   location: "{appdata}/{folder}"
+sidecars:
+  mongodb:
+    name: "{parent.name}-mongo"
+    location: "{appdata}/{parent.name}"
+    shape: "existing"

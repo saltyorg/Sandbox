@@ -24,9 +24,9 @@
   ansible.builtin.include_role:
     name: mariadb
   vars:
-    mariadb_instances: ["{{ koel_name }}-mariadb"]
-    mariadb_role_paths_folder: "{{ koel_name }}"
-    mariadb_role_paths_location: "{{ server_appdata_path }}/{{ lookup('role_var', '_paths_folder', role='koel') }}/db"
+    mariadb_instances: ["{{ lookup('role_var', '_mariadb_name', role='koel') }}"]
+    mariadb_role_paths_folder: "{{ lookup('role_var', '_mariadb_paths_folder', role='koel') }}"
+    mariadb_role_paths_location: "{{ lookup('role_var', '_mariadb_paths_location', role='koel') }}"
 
 - name: MariaDB | Create koel database
   ansible.mariadb.mariadb_db:

@@ -23,7 +23,6 @@ n8n_role_runners_docker_envs_custom: {}
 # Postgres
 ################################
 
-n8n_role_postgres_name: "{{ n8n_name }}-postgres"
 # If empty it will fallback to postgres role default
 n8n_role_postgres_user: ""
 # If empty it will fallback to postgres role default
@@ -43,8 +42,6 @@ n8n_role_postgres_docker_healthcheck:
   interval: 30s
   retries: 5
   timeout: 5s
-n8n_role_postgres_paths_folder: "{{ n8n_name }}"
-n8n_role_postgres_paths_location: "{{ server_appdata_path }}/{{ n8n_role_postgres_paths_folder }}/postgres"
 
 ################################
 # Paths
