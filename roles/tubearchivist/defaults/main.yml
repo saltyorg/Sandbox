@@ -76,8 +76,8 @@ tubearchivist_role_docker_envs_http_header: "{{ 'HTTP_REMOTE_USER'
                                                    else '') }}"
 tubearchivist_role_docker_envs_default:
   TZ: "{{ tz }}"
-  ES_URL: "http://{{ tubearchivist_name }}-elasticsearch:9200"
-  REDIS_HOST: "{{ tubearchivist_name }}-redis"
+  ES_URL: "http://{{ lookup('role_var', '_elasticsearch_name', role='tubearchivist') }}:9200"
+  REDIS_HOST: "{{ lookup('role_var', '_redis_name', role='tubearchivist') }}"
   HOST_UID: "{{ uid }}"
   HOST_GID: "{{ gid }}"
   TA_HOST: "localhost 127.0.0.1 {{ tubearchivist_name }} {{ lookup('role_web', role='tubearchivist') }} {{ lookup('role_var', '_web_url', role='tubearchivist') }}"
@@ -116,6 +116,6 @@ tubearchivist_role_docker_networks: "{{ docker_networks_common
 tubearchivist_role_docker_restart_policy: unless-stopped
 
 # Dependencies
-tubearchivist_role_depends_on: "{{ tubearchivist_name }}-elasticsearch,{{ tubearchivist_name }}-redis"
+tubearchivist_role_depends_on: "{{ lookup('role_var', '_elasticsearch_name', role='tubearchivist') }},{{ lookup('role_var', '_redis_name', role='tubearchivist') }}"
 tubearchivist_role_depends_on_delay: "0"
 tubearchivist_role_depends_on_healthchecks: "false"

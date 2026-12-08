@@ -98,7 +98,7 @@ paperless_ngx_role_docker_envs_default:
   PAPERLESS_TIME_ZONE: "{{ tz }}"
   USERMAP_UID: "{{ uid }}"
   USERMAP_GID: "{{ gid }}"
-  PAPERLESS_REDIS: "redis://{{ paperless_ngx_name }}-redis:6379"
+  PAPERLESS_REDIS: "redis://{{ lookup('role_var', '_redis_name', role='paperless_ngx') }}:6379"
   PAPERLESS_DBHOST: "{{ lookup('role_var', '_postgres_name', role='paperless_ngx') }}"
   PAPERLESS_DBPORT: "5432"
   PAPERLESS_DBNAME: "{{ lookup('role_var', '_postgres_docker_env_db', role='paperless_ngx') }}"
@@ -147,7 +147,7 @@ paperless_ngx_role_docker_networks: "{{ docker_networks_common
 paperless_ngx_role_docker_restart_policy: unless-stopped
 
 # Dependencies
-paperless_ngx_role_depends_on: "{{ paperless_ngx_role_postgres_name }},{{ paperless_ngx_name }}-redis"
+paperless_ngx_role_depends_on: "{{ lookup('role_var', '_postgres_name', role='paperless_ngx') }},{{ lookup('role_var', '_redis_name', role='paperless_ngx') }}"
 paperless_ngx_role_depends_on_delay: "0"
 paperless_ngx_role_depends_on_healthchecks: "false"
 
