@@ -69,7 +69,7 @@ telegraf_role_docker_envs: "{{ lookup('role_var', '_docker_envs_default', role='
 
 # Volumes
 telegraf_role_docker_volumes_default:
-  - "{{ server_appdata_path }}/telegraf/{{ telegraf_name }}:/etc/telegraf:ro"
+  - "{{ lookup('role_var', '_paths_location', role='telegraf') }}/{{ telegraf_name }}:/etc/telegraf:ro"
   - "/var/run/docker.sock:/var/run/docker.sock:ro"
   - "/var/run/utmp:/var/run/utmp"
   - "/:/host:ro"

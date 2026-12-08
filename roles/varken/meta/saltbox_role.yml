@@ -2,6 +2,9 @@
 schema: 1
 instances:
   single: "varken"
+paths:
+  folder: "{name}"
+  location: "{appdata}/{folder}"
 sidecars:
   telegraf:
     name: "telegraf"

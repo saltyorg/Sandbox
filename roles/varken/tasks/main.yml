@@ -61,7 +61,7 @@
 
 - name: Create required directories
   ansible.builtin.file:
-    path: "{{ server_appdata_path }}/varken"
+    path: "{{ lookup('role_var', '_paths_location', role='varken') }}"
     state: directory
     mode: "0775"
     owner: "{{ user.name }}"
@@ -71,11 +71,11 @@
   ansible.builtin.include_tasks: "{{ resources_tasks_path }}/directories/chown.yml"
   vars:
     chown_paths:
-      - "{{ server_appdata_path }}/varken"
+      - "{{ lookup('role_var', '_paths_location', role='varken') }}"
 
 - name: Check if varken config exists
   ansible.builtin.stat:
-    path: "{{ server_appdata_path }}/varken/varken.ini"
+    path: "{{ lookup('role_var', '_paths_location', role='varken') }}/varken.ini"
   register: varken_config_stat
 
 - name: Import config tasks
@@ -94,7 +94,7 @@
       TZ: "{{ tz }}"
     user: "{{ uid }}:{{ gid }}"
     volumes:
-      - "{{ server_appdata_path }}/varken:/config"
+      - "{{ lookup('role_var', '_paths_location', role='varken') }}:/config"
     labels:
       "com.github.saltbox.saltbox_managed": "true"
     networks:
