@@ -94,7 +94,7 @@ jobs:
         env:
           SALTBOX_LINT_SALTBOX_ROOT: ${{ github.workspace }}/saltbox
         with:
-          version: v0.2.7
+          version: v0.3.0
           working-directory: sandbox
 
   role-metadata-conformance:
