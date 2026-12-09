@@ -9,6 +9,8 @@
 ---
 # defaults/main.yml
 
+# [METADATA] teslamate_name
+
 ################################
 # Settings
 ################################
