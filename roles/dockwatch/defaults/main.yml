@@ -96,7 +96,7 @@ dockwatch_role_docker_envs_default:
   PUID: "{{ uid }}"
   PGID: "{{ gid }}"
   TZ: "{{ tz }}"
-  DOCKER_HOST: "{{ dockwatch_name }}-docker-socket-proxy:2375"
+  DOCKER_HOST: "{{ lookup('role_var', '_docker_socket_proxy_name', role='dockwatch') }}:2375"
   DOCKER_API_VERSION: "{{ dockwatch_docker_api_min_version[0]
                        if (dockwatch_docker_api_min_version is not none)
                        else omit }}"
@@ -126,6 +126,6 @@ dockwatch_role_docker_networks: "{{ docker_networks_common
 dockwatch_role_docker_restart_policy: unless-stopped
 
 # Dependencies
-dockwatch_role_depends_on: "{{ dockwatch_name }}-docker-socket-proxy"
+dockwatch_role_depends_on: "{{ lookup('role_var', '_docker_socket_proxy_name', role='dockwatch') }}"
 dockwatch_role_depends_on_delay: "0"
 dockwatch_role_depends_on_healthchecks: "false"

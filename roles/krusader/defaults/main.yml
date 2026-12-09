@@ -72,7 +72,7 @@ krusader_role_docker_envs_default:
   PUID: "{{ uid }}"
   PGID: "{{ gid }}"
   VNC_PASSWORD: "{{ user.pass }}"
-  DOCKER_HOST: "tcp://{{ krusader_name }}-docker-socket-proxy:2375"
+  DOCKER_HOST: "tcp://{{ lookup('role_var', '_docker_socket_proxy_name', role='krusader') }}:2375"
   WEBPAGE_TITLE: "Krusader File Manager Web"
   TEMP_FOLDER: "/tmp"
 krusader_role_docker_envs_custom: {}
@@ -101,6 +101,6 @@ krusader_role_docker_networks: "{{ docker_networks_common
 krusader_role_docker_restart_policy: unless-stopped
 
 # Dependencies
-krusader_role_depends_on: "{{ krusader_name }}-docker-socket-proxy"
+krusader_role_depends_on: "{{ lookup('role_var', '_docker_socket_proxy_name', role='krusader') }}"
 krusader_role_depends_on_delay: "0"
 krusader_role_depends_on_healthchecks: "false"

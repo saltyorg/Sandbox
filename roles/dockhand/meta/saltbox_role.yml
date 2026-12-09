@@ -11,3 +11,6 @@ sidecars:
     folder: "{parent.name}"
     location: "{appdata}/{folder}/postgres"
     shape: "existing"
+  docker_socket_proxy:
+    name: "{parent.name}-docker-socket-proxy"
+    data: false

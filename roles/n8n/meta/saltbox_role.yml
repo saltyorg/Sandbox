@@ -11,3 +11,7 @@ sidecars:
     folder: "{parent.name}"
     location: "{appdata}/{folder}/postgres"
     shape: "existing"
+  runners:
+    role: "n8n_runner"
+    name: "{parent.name}-runner"
+    data: false

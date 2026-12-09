@@ -6,5 +6,5 @@
 #   socket: /var/run/docker.sock
 
 my-docker:
-   host: {{ homepage_name }}-docker-socket-proxy
+   host: {{ lookup('role_var', '_docker_socket_proxy_name', role='homepage') }}
    port: 2375
