@@ -17,7 +17,6 @@ semaphoreui_role_postgres_deploy: true
 # Postgres
 ################################
 
-# [METADATA] semaphoreui_role_postgres_name
 semaphoreui_role_postgres_user: "semaphoreui"
 semaphoreui_role_postgres_password: "semaphoreui"
 semaphoreui_role_postgres_docker_env_db: "semaphoreui"
@@ -35,8 +34,6 @@ semaphoreui_role_postgres_docker_healthcheck:
   interval: 30s
   retries: 5
   timeout: 5s
-# [METADATA] semaphoreui_role_postgres_paths_folder
-# [METADATA] semaphoreui_role_postgres_paths_location
 
 ################################
 # Paths

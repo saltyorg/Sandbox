@@ -16,7 +16,6 @@ rocketchat_role_mongodb_docker_commands:
   - "mongod --oplogSize 128 --replSet rs0"
 rocketchat_role_mongodb_docker_volumes_custom:
   - "{{ lookup('role_var', '_paths_location', role='rocketchat') }}/init-mongo.js:/docker-entrypoint-initdb.d/init-mongo.js:ro"
-# [METADATA] rocketchat_role_mongodb_paths_location
 
 ################################
 # Paths

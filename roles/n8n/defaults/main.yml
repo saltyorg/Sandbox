@@ -13,7 +13,6 @@
 
 n8n_role_postgres_deploy: true
 n8n_role_runners_deploy: true
-# [METADATA] n8n_role_runners_name
 n8n_role_runners_auth_token: "{{ n8n_saltbox_facts.facts.runners_auth_token }}"
 n8n_role_runners_docker_image_repo: "n8nio/runners"
 n8n_role_runners_docker_image_tag: "{{ lookup('role_var', '_docker_image_tag', role='n8n') }}"
@@ -23,7 +22,6 @@ n8n_role_runners_docker_envs_custom: {}
 # Postgres
 ################################
 
-# [METADATA] n8n_role_postgres_name
 # If empty it will fallback to postgres role default
 n8n_role_postgres_user: ""
 # If empty it will fallback to postgres role default
@@ -43,8 +41,6 @@ n8n_role_postgres_docker_healthcheck:
   interval: 30s
   retries: 5
   timeout: 5s
-# [METADATA] n8n_role_postgres_paths_folder
-# [METADATA] n8n_role_postgres_paths_location
 
 ################################
 # Paths
