@@ -73,7 +73,7 @@ homarr_role_docker_envs_default:
   PUID: "{{ uid }}"
   PGID: "{{ gid }}"
   SECRET_ENCRYPTION_KEY: "{{ homarr_saltbox_facts.facts.secret_key }}"
-  DOCKER_HOST: "tcp://{{ homarr_name }}-docker-socket-proxy:2375"
+  DOCKER_HOST: "tcp://{{ lookup('role_var', '_docker_socket_proxy_name', role='homarr') }}:2375"
 homarr_role_docker_envs_custom: {}
 homarr_role_docker_envs: "{{ lookup('role_var', '_docker_envs_default', role='homarr')
                              | combine(lookup('role_var', '_docker_envs_custom', role='homarr')) }}"
@@ -103,6 +103,6 @@ homarr_role_docker_restart_policy: unless-stopped
 homarr_role_docker_init: true
 
 # Dependencies
-homarr_role_depends_on: "{{ homarr_name }}-docker-socket-proxy"
+homarr_role_depends_on: "{{ lookup('role_var', '_docker_socket_proxy_name', role='homarr') }}"
 homarr_role_depends_on_delay: "0"
 homarr_role_depends_on_healthchecks: "false"

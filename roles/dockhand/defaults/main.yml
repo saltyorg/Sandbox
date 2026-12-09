@@ -106,7 +106,6 @@ dockhand_role_postgres_labels: "{{ lookup('role_var', '_postgres_labels_default'
 # Docker Socket Proxy
 ################################
 
-dockhand_role_docker_socket_proxy_name: "{{ dockhand_name }}-docker-socket-proxy"
 dockhand_role_docker_socket_proxy_envs_default:
   CONTAINERS: "1"
   IMAGES: "1"

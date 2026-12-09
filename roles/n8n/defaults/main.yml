@@ -13,7 +13,6 @@
 
 n8n_role_postgres_deploy: true
 n8n_role_runners_deploy: true
-n8n_role_runners_name: "{{ n8n_name }}-runner"
 n8n_role_runners_auth_token: "{{ n8n_saltbox_facts.facts.runners_auth_token }}"
 n8n_role_runners_docker_image_repo: "n8nio/runners"
 n8n_role_runners_docker_image_tag: "{{ lookup('role_var', '_docker_image_tag', role='n8n') }}"
