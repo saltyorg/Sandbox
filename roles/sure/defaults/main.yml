@@ -42,17 +42,13 @@ sure_role_email_sender: ""
 # Redis
 ################################
 
-# [METADATA] sure_role_redis_name
 sure_role_redis_docker_image_tag: "8-alpine"
-# [METADATA] sure_role_redis_paths_folder
-# [METADATA] sure_role_redis_paths_location
 
 ################################
 # Postgres
 ################################
 
 sure_role_postgres_deploy: true
-# [METADATA] sure_role_postgres_name
 # If empty it will fallback to postgres role default
 sure_role_postgres_user: ""
 # If empty it will fallback to postgres role default
@@ -72,8 +68,6 @@ sure_role_postgres_docker_healthcheck:
   interval: 30s
   retries: 5
   timeout: 5s
-# [METADATA] sure_role_postgres_paths_folder
-# [METADATA] sure_role_postgres_paths_location
 
 ################################
 # Paths

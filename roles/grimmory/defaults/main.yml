@@ -19,9 +19,6 @@ grimmory_role_media_subfolder: "Books"
 # Will be placed in the downloads root: usually /mnt/unionfs/downloads/
 grimmory_role_bookdrop_subfolder: "bookdrop"
 
-# [METADATA] grimmory_role_mariadb_name
-# [METADATA] grimmory_role_mariadb_paths_folder
-# [METADATA] grimmory_role_mariadb_paths_location
 grimmory_role_mariadb_docker_image_tag: "11.4"
 grimmory_role_mariadb_docker_env_db: "{{ grimmory_name }}-mariadb"
 
