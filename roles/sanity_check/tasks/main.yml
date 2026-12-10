@@ -38,3 +38,11 @@
       tags:
         - always
   tags: always
+
+- name: "Renamed Variables Check"
+  ansible.builtin.include_tasks:
+    file: "{{ resources_tasks_path }}/variables/renamed_variables.yml"
+    apply:
+      tags:
+        - always
+  tags: always
