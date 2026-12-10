@@ -73,8 +73,8 @@ rocketchat_role_docker_image: "{{ lookup('role_var', '_docker_image_repo', role=
 rocketchat_role_docker_envs_default:
   TZ: "{{ tz }}"
   ROOT_URL: "{{ lookup('role_var', '_web_url', role='rocketchat') }}"
-  MONGO_URL: "mongodb://rocketchat-mongo:27017/rocketchat?replicaSet=rs0&directConnection=true"
-  MONGO_OPLOG_URL: "mongodb://rocketchat-mongo:27017/local?replicaSet=rs0&directConnection=true"
+  MONGO_URL: "mongodb://{{ lookup('role_var', '_mongodb_name', role='rocketchat') }}:27017/rocketchat?replicaSet=rs0&directConnection=true"
+  MONGO_OPLOG_URL: "mongodb://{{ lookup('role_var', '_mongodb_name', role='rocketchat') }}:27017/local?replicaSet=rs0&directConnection=true"
   DEPLOY_METHOD: "docker"
 rocketchat_role_docker_envs_custom: {}
 rocketchat_role_docker_envs: "{{ lookup('role_var', '_docker_envs_default', role='rocketchat')
