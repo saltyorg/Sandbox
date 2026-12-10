@@ -13,4 +13,6 @@ sidecars:
   elasticsearch:
     name: "{parent.name}-elasticsearch"
     folder: "{parent.name}"
+    # "elastiscsearch" is the folder existing installs already use; correcting the spelling
+    # would move their data.
     location: "{appdata}/{folder}/elastiscsearch"
