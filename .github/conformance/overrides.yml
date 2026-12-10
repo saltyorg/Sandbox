@@ -1,4 +1,4 @@
-# Moved appdata, extra instances, renamed instances and per-instance keys in Sandbox roles and sidecars.
+# Moved appdata, extra instances, renamed instances and per-instance keys in Sandbox roles.
 ---
 localhost:
   server_appdata_path: "/srv/appdata"
@@ -15,9 +15,7 @@ localhost:
   koel_role_paths_folder: "music/koel"
   rocketchat_paths_location: "/data/rocketchat"
   unifi_network_application_name: "unifi"
-  immich_postgres_paths_location: "/data/immich-db"
   traccar_name: "traccar-fleet"
-  sure_role_redis_paths_location: "/data/sure-cache"
   tubearchivist_role_paths_folder: "media/ta"
   lgsm_instances:
   - "lgsm-valheim"
@@ -29,26 +27,15 @@ expect:
   fireflyiii:
     instances:
       firefly: "/srv/appdata/firefly"
-    sidecars:
-      mariadb:
-        firefly-mariadb: "/srv/appdata/firefly/mariadb"
   fireflyiii_importer:
     instances:
       fireflyiii-importer: "/srv/appdata/firefly"
   immich:
     instances:
       immich: "/srv/appdata/immich"
-    sidecars:
-      postgres:
-        immich-postgres: "/data/immich-db"
-      redis:
-        immich-redis: "/srv/appdata/immich/redis"
   koel:
     instances:
       koel: "/srv/appdata/music/koel"
-    sidecars:
-      mariadb:
-        koel-mariadb: "/srv/appdata/music/koel/db"
   lgsm:
     instances:
       lgsm-valheim: "/srv/appdata/lgsm-valheim"
@@ -59,17 +46,9 @@ expect:
   paperless_ngx:
     instances:
       paperless-home: "/srv/appdata/paperless-home/app"
-    sidecars:
-      postgres:
-        paperless-home-postgres: "/srv/appdata/paperless-home/postgres"
-      redis:
-        paperless-home-redis: "/srv/appdata/paperless-home/redis"
   rocketchat:
     instances:
       rocketchat: "/data/rocketchat"
-    sidecars:
-      mongodb:
-        rocketchat-mongo: "/data/rocketchat/mongo"
   rutorrent:
     instances:
       rutorrent: "/srv/appdata/rtorrent-rutorrent"
@@ -77,11 +56,6 @@ expect:
   sure:
     instances:
       sure: "/srv/appdata/sure"
-    sidecars:
-      postgres:
-        sure-postgres: "/srv/appdata/sure/postgres"
-      redis:
-        sure-redis: "/data/sure-cache"
   telegraf:
     instances:
       telegraf: "/srv/appdata/telegraf"
@@ -89,23 +63,12 @@ expect:
   traccar:
     instances:
       traccar-fleet: "/srv/appdata/traccar-fleet"
-    sidecars:
-      timescaledb:
-        traccar-fleet-postgres: "/srv/appdata/traccar-fleet/postgres"
   tubearchivist:
     instances:
       tubearchivist: "/srv/appdata/media/ta/app"
-    sidecars:
-      elasticsearch:
-        tubearchivist-elasticsearch: "/srv/appdata/tubearchivist/elastiscsearch"
-      redis:
-        tubearchivist-redis: "/srv/appdata/tubearchivist/redis"
   unifi_network_application:
     instances:
       unifi: "/srv/appdata/unifi"
-    sidecars:
-      mongodb:
-        unifi-mongo: "/srv/appdata/unifi"
   wordpress:
     instances:
       blog-two: "/srv/appdata/blog-two"
@@ -113,6 +76,3 @@ expect:
   your_spotify:
     instances:
       your-spotify: ""
-    sidecars:
-      mongodb:
-        your-spotify-db: "/srv/appdata/your-spotify"

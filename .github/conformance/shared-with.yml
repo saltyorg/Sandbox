@@ -7,9 +7,6 @@ expect:
   fireflyiii:
     instances:
       firefly: "/data/firefly"
-    sidecars:
-      mariadb:
-        firefly-mariadb: "/opt/firefly/mariadb"
   fireflyiii_importer:
     instances:
       fireflyiii-importer: "/data/firefly"

@@ -24,14 +24,14 @@
   ansible.builtin.include_role:
     name: mariadb
   vars:
-    mariadb_instances: ["{{ lookup('role_var', '_mariadb_name', role='koel') }}"]
-    mariadb_role_paths_folder: "{{ lookup('role_var', '_mariadb_paths_folder', role='koel') }}"
-    mariadb_role_paths_location: "{{ lookup('role_var', '_mariadb_paths_location', role='koel') }}"
+    mariadb_instances: ["{{ koel_name }}-mariadb"]
+    mariadb_role_paths_folder: "{{ koel_name }}"
+    mariadb_role_paths_location: "{{ server_appdata_path }}/{{ lookup('role_var', '_paths_folder', role='koel') }}/db"
 
 - name: MariaDB | Create koel database
   ansible.mariadb.mariadb_db:
     name: "{{ koel_name }}"
-    login_host: "{{ lookup('role_var', '_mariadb_name', role='koel') }}"
+    login_host: "{{ koel_name }}-mariadb"
     login_user: "root"
     login_password: "{{ lookup('role_var', '_docker_env_password', role='mariadb') }}"
     state: present
@@ -135,7 +135,7 @@
 - name: Edit Admin user
   ansible.mariadb.mariadb_query:
     login_db: "{{ koel_name }}"
-    login_host: "{{ lookup('role_var', '_mariadb_name', role='koel') }}"
+    login_host: "{{ koel_name }}-mariadb"
     login_user: "root"
     login_password: "{{ lookup('role_var', '_docker_env_password', role='mariadb') }}"
     query: 'UPDATE `users` SET `id` = "1", `name` = "{{ user.name }}", `email` = "{{ user.email }}", `password` = "{{ koel_admin_password_hash }}", `preferences` = NULL, `remember_token` = NULL, `created_at` = "{{ koel_date.stdout }}", `updated_at` = "{{ koel_date.stdout }}" WHERE ((`id` = "1"));'

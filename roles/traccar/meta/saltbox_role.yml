@@ -5,9 +5,3 @@ instances:
 paths:
   folder: "{name}"
   location: "{appdata}/{folder}"
-sidecars:
-  postgres:
-    role: "timescaledb"
-    name: "{parent.name}-postgres"
-    folder: "{parent.name}"
-    location: "{appdata}/{folder}/postgres"

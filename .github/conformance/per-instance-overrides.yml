@@ -1,4 +1,4 @@
-# Per-instance keys, in dash and underscore form, move one instance and its sidecars only. A
+# Per-instance keys, in dash and underscore form, move one instance only. A
 # per-instance folder alone doesn't move a location.
 ---
 localhost:
@@ -14,7 +14,6 @@ localhost:
   - "wordpress"
   - "blog-two"
   blog_two_paths_folder: "ignored-for-location"
-  immich_postgres_paths_location: "/data/immich-db"
 expect:
   rutorrent:
     instances:
@@ -31,8 +30,3 @@ expect:
   immich:
     instances:
       immich: "/opt/immich"
-    sidecars:
-      postgres:
-        immich-postgres: "/data/immich-db"
-      redis:
-        immich-redis: "/opt/immich/redis"

@@ -5,8 +5,3 @@ instances:
 paths:
   folder: "{name}"
   location: "{appdata}/{folder}"
-sidecars:
-  mariadb:
-    name: "{parent.name}-mariadb"
-    folder: "{parent.name}"
-    location: "{appdata}/{folder}/mariadb"

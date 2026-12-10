@@ -5,12 +5,3 @@ instances:
 paths:
   folder: "{name}"
   location: "{appdata}/{folder}"
-sidecars:
-  postgres:
-    name: "{parent.name}-postgres"
-    folder: "{parent.name}"
-    location: "{appdata}/{folder}/postgres"
-  runners:
-    role: "n8n_runner"
-    name: "{parent.name}-runner"
-    data: false

@@ -5,11 +5,3 @@ instances:
 paths:
   folder: "{name}"
   location: "{appdata}/{folder}"
-sidecars:
-  postgres:
-    name: "{parent.name}-postgres"
-    folder: "{parent.name}"
-    location: "{appdata}/{folder}/postgres"
-  docker_socket_proxy:
-    name: "{parent.name}-docker-socket-proxy"
-    data: false

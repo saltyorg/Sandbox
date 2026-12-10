@@ -2,7 +2,3 @@
 schema: 1
 instances:
   single: "your-spotify"
-sidecars:
-  mongodb:
-    name: "your-spotify-db"
-    location: "{appdata}/{parent.name}"

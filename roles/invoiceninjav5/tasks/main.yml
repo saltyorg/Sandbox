@@ -49,13 +49,14 @@
     name: nginx
   vars:
     nginx_role_docker_image: "nginx:latest"
+    nginx_role_paths_folder: ""
     nginx_role_paths_folders_list: []
     nginx_role_web_subdomain: "{{ lookup('role_var', '_nginx_web_subdomain', role='invoiceninjav5') }}"
     nginx_role_web_domain: "{{ lookup('role_var', '_nginx_web_domain', role='invoiceninjav5') }}"
     nginx_role_dns_record: "{{ lookup('role_var', '_nginx_dns_record', role='invoiceninjav5') }}"
     nginx_role_dns_zone: "{{ lookup('role_var', '_nginx_dns_zone', role='invoiceninjav5') }}"
     nginx_role_dns_proxy: "{{ lookup('role_var', '_nginx_dns_proxy', role='invoiceninjav5') }}"
-    nginx_instances: ["{{ lookup('role_var', '_nginx_name', role='invoiceninjav5') }}"]
+    nginx_instances: ["invoiceninja-nginx"]
     nginx_role_traefik_gzip_enabled: false
     nginx_role_traefik_sso_middleware: "{{ lookup('role_var', '_nginx_traefik_sso_middleware', role='invoiceninjav5') }}"
     nginx_role_traefik_middleware_default: "{{ lookup('role_var', '_nginx_traefik_middleware_default', role='invoiceninjav5') }}"

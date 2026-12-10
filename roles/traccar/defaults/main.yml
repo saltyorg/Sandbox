@@ -17,6 +17,7 @@ traccar_role_postgres_deploy: true
 # Postgres
 ################################
 
+traccar_role_postgres_name: "{{ traccar_name }}-postgres"
 # If empty it will fallback to timescaledb role default
 traccar_role_postgres_user: ""
 # If empty it will fallback to timescaledb role default
@@ -36,6 +37,8 @@ traccar_role_postgres_docker_healthcheck:
   interval: 30s
   retries: 5
   timeout: 5s
+traccar_role_postgres_paths_folder: "{{ traccar_name }}"
+traccar_role_postgres_paths_location: "{{ server_appdata_path }}/{{ traccar_role_postgres_paths_folder }}/postgres"
 traccar_role_postgres_docker_envs:
   TIMESCALEDB_TELEMETRY: "off"
 

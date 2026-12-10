@@ -17,6 +17,7 @@ linkwarden_role_postgres_deploy: true
 # Postgres
 ################################
 
+linkwarden_role_postgres_name: "{{ linkwarden_name }}-postgres"
 linkwarden_role_postgres_user: "{{ linkwarden_name }}"
 linkwarden_role_postgres_password: "{{ linkwarden_name }}"
 linkwarden_role_postgres_docker_env_db: "{{ linkwarden_name }}"
@@ -34,6 +35,8 @@ linkwarden_role_postgres_docker_healthcheck:
   interval: 30s
   retries: 5
   timeout: 5s
+linkwarden_role_postgres_paths_folder: "{{ linkwarden_name }}"
+linkwarden_role_postgres_paths_location: "{{ server_appdata_path }}/{{ linkwarden_role_postgres_paths_folder }}/postgres"
 
 ################################
 # Paths
