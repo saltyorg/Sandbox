@@ -8,5 +8,5 @@ mount_appdata:
     roles: ["code_server"]
     reason: "edits files anywhere in appdata"
 nonstandard_roles:
-  koito_migrate: "one-time migration role; its sidecars keep their legacy-fallback defaults, which role metadata can't declare"
-  silo_migrate: "one-time migration role; its sidecars keep their legacy-fallback defaults, which role metadata can't declare"
+  koito_migrate: "one-time migration role without metadata; its defaults read koito's keys, with fallbacks for older installs"
+  silo_migrate: "one-time migration role without metadata; its defaults read silo's keys, with fallbacks for older installs"
