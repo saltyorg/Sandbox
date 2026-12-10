@@ -19,6 +19,7 @@ jellystat_emby: false
 # Postgres
 ################################
 
+jellystat_role_postgres_name: "{{ jellystat_name }}-postgres"
 # If empty it will fallback to postgres role default
 jellystat_role_postgres_user: ""
 # If empty it will fallback to postgres role default
@@ -38,6 +39,8 @@ jellystat_role_postgres_docker_healthcheck:
   interval: 30s
   retries: 5
   timeout: 5s
+jellystat_role_postgres_paths_folder: "{{ jellystat_name }}"
+jellystat_role_postgres_paths_location: "{{ server_appdata_path }}/{{ jellystat_role_postgres_paths_folder }}/postgres"
 
 ################################
 # Paths

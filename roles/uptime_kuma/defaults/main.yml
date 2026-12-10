@@ -98,6 +98,6 @@ uptime_kuma_role_docker_networks: "{{ docker_networks_common
 uptime_kuma_role_docker_restart_policy: unless-stopped
 
 # Dependencies
-uptime_kuma_role_depends_on: "{{ lookup('role_var', '_docker_socket_proxy_name', role='uptime_kuma') }}"
+uptime_kuma_role_depends_on: "{{ uptime_kuma_name }}-docker-socket-proxy"
 uptime_kuma_role_depends_on_delay: "0"
 uptime_kuma_role_depends_on_healthchecks: "false"

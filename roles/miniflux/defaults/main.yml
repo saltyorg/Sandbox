@@ -21,6 +21,7 @@ miniflux_role_run_migrations: "1"
 ################################
 
 miniflux_role_postgres_deploy: true
+miniflux_role_postgres_name: "{{ miniflux_name }}-postgres"
 # If empty it will fallback to postgres role default
 miniflux_role_postgres_user: ""
 # If empty it will fallback to postgres role default
@@ -47,6 +48,8 @@ miniflux_role_postgres_docker_healthcheck:
   interval: 30s
   retries: 5
   timeout: 5s
+miniflux_role_postgres_paths_folder: "{{ miniflux_name }}"
+miniflux_role_postgres_paths_location: "{{ server_appdata_path }}/{{ miniflux_role_postgres_paths_folder }}/postgres"
 
 ################################
 # Paths

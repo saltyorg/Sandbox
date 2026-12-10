@@ -35,6 +35,7 @@ tracearr_role_oidc_provider_name: ""
 ################################
 
 tracearr_role_postgres_deploy: true
+tracearr_role_postgres_name: "{{ tracearr_name }}-postgres"
 # If empty it will fall back to the timescaledb role default.
 tracearr_role_postgres_user: ""
 # If empty it will fall back to the timescaledb role default.
@@ -74,16 +75,21 @@ tracearr_role_postgres_docker_healthcheck:
   interval: 30s
   retries: 5
   timeout: 5s
+tracearr_role_postgres_paths_folder: "{{ tracearr_name }}"
+tracearr_role_postgres_paths_location: "{{ server_appdata_path }}/{{ tracearr_role_postgres_paths_folder }}/postgres"
 
 ################################
 # Redis
 ################################
 
+tracearr_role_redis_name: "{{ tracearr_name }}-redis"
 tracearr_role_redis_docker_image_tag: "8-alpine"
 tracearr_role_redis_docker_commands:
   - "redis-server"
   - "--appendonly"
   - "yes"
+tracearr_role_redis_paths_folder: "{{ tracearr_name }}"
+tracearr_role_redis_paths_location: "{{ server_appdata_path }}/{{ tracearr_role_redis_paths_folder }}/redis"
 
 ################################
 # Paths

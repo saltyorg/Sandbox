@@ -5,10 +5,6 @@ instances:
 paths:
   folder: "{name}"
   location: "{appdata}/{folder}"
-sidecars:
-  mongodb:
-    name: "{parent.name}-mongo"
-    location: "{parent.location}/mongo"
 renamed_from:
   rocketchat_role_mongodb_docker_image_tag:
     - {name: "rocketchat_mongodb_role_docker_image_tag"}

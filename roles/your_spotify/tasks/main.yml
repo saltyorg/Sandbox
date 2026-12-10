@@ -34,9 +34,9 @@
   ansible.builtin.include_role:
     name: mongodb
   vars:
-    mongodb_instances: ["{{ lookup('role_var', '_mongodb_name', role='your_spotify') }}"]
+    mongodb_instances: ["your-spotify-db"]
     mongodb_role_docker_image_tag: "{{ your_spotify_mongodb_role_docker_image_tag }}"
-    mongodb_role_paths_location: "{{ lookup('role_var', '_mongodb_paths_location', role='your_spotify') }}"
+    mongodb_role_paths_location: "{{ server_appdata_path }}/{{ your_spotify_name }}"
 
 - name: Create Docker container
   ansible.builtin.include_tasks: "{{ resources_tasks_path }}/docker/create_docker_container.yml"

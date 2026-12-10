@@ -1,4 +1,4 @@
-# Every Sandbox role with paths or instances, and every declared sidecar, with an empty localhost.yml.
+# Every Sandbox role with paths or instances, with an empty localhost.yml.
 ---
 localhost: {}
 expect:
@@ -80,9 +80,6 @@ expect:
   dockhand:
     instances:
       dockhand: "/opt/dockhand"
-    sidecars:
-      postgres:
-        dockhand-postgres: "/opt/dockhand/postgres"
   dockwatch:
     instances:
       dockwatch: "/opt/dockwatch"
@@ -104,9 +101,6 @@ expect:
   fireflyiii:
     instances:
       fireflyiii: "/opt/fireflyiii"
-    sidecars:
-      mariadb:
-        fireflyiii-mariadb: "/opt/fireflyiii/mariadb"
   fireflyiii_importer:
     instances:
       fireflyiii-importer: "/opt/fireflyiii"
@@ -140,9 +134,6 @@ expect:
   grimmory:
     instances:
       grimmory: "/opt/grimmory"
-    sidecars:
-      mariadb:
-        grimmory-mariadb: "/opt/grimmory/mariadb"
   grocy:
     instances:
       grocy: "/opt/grocy"
@@ -173,11 +164,6 @@ expect:
   immich:
     instances:
       immich: "/opt/immich"
-    sidecars:
-      postgres:
-        immich-postgres: "/opt/immich/postgres"
-      redis:
-        immich-redis: "/opt/immich/redis"
   influxdb:
     instances:
       influxdb: "/opt/influxdb"
@@ -193,15 +179,9 @@ expect:
   jellystat:
     instances:
       jellystat: "/opt/jellystat"
-    sidecars:
-      postgres:
-        jellystat-postgres: "/opt/jellystat/postgres"
   joplin:
     instances:
       joplin: "/opt/joplin"
-    sidecars:
-      postgres:
-        joplin-postgres: "/opt/joplin/postgres"
   kapowarr:
     instances:
       kapowarr: "/opt/kapowarr"
@@ -214,9 +194,6 @@ expect:
   koel:
     instances:
       koel: "/opt/koel"
-    sidecars:
-      mariadb:
-        koel-mariadb: "/opt/koel/db"
   koito:
     instances:
       koito: "/opt/koito"
@@ -240,9 +217,6 @@ expect:
   linkwarden:
     instances:
       linkwarden: "/opt/linkwarden"
-    sidecars:
-      postgres:
-        linkwarden-postgres: "/opt/linkwarden/postgres"
   maintainerr:
     instances:
       maintainerr: "/opt/maintainerr"
@@ -273,9 +247,6 @@ expect:
   miniflux:
     instances:
       miniflux: "/opt/miniflux"
-    sidecars:
-      postgres:
-        miniflux-postgres: "/opt/miniflux/postgres"
   mkvtoolnix:
     instances:
       mkvtoolnix: "/opt/mkvtoolnix"
@@ -288,9 +259,6 @@ expect:
   n8n:
     instances:
       n8n: "/opt/n8n"
-    sidecars:
-      postgres:
-        n8n-postgres: "/opt/n8n/postgres"
   nabarr:
     instances:
       nabarr: "/opt/nabarr"
@@ -321,11 +289,6 @@ expect:
   paperless_ngx:
     instances:
       paperless: "/opt/paperless/app"
-    sidecars:
-      postgres:
-        paperless-postgres: "/opt/paperless/postgres"
-      redis:
-        paperless-redis: "/opt/paperless/redis"
   photoprism:
     instances:
       photoprism: "/opt/photoprism"
@@ -377,9 +340,6 @@ expect:
   rocketchat:
     instances:
       rocketchat: "/opt/rocketchat"
-    sidecars:
-      mongodb:
-        rocketchat-mongo: "/opt/rocketchat/mongo"
   rutorrent:
     instances:
       rutorrent: "/opt/rtorrent-rutorrent"
@@ -389,9 +349,6 @@ expect:
   semaphoreui:
     instances:
       semaphoreui: "/opt/semaphoreui"
-    sidecars:
-      postgres:
-        semaphoreui-postgres: "/opt/semaphoreui/postgres"
   shelfmark:
     instances:
       shelfmark: "/opt/shelfmark"
@@ -416,11 +373,6 @@ expect:
   sure:
     instances:
       sure: "/opt/sure"
-    sidecars:
-      postgres:
-        sure-postgres: "/opt/sure/postgres"
-      redis:
-        sure-redis: "/opt/sure/redis"
   suwayomi:
     instances:
       suwayomi: "/opt/suwayomi"
@@ -430,9 +382,6 @@ expect:
   tandoor:
     instances:
       tandoor: "/opt/tandoor"
-    sidecars:
-      postgres:
-        tandoor-postgres: "/opt/tandoor/postgres"
   tauticord:
     instances:
       tauticord: "/opt/tauticord"
@@ -445,9 +394,6 @@ expect:
   teslamate:
     instances:
       teslamate: "/opt/teslamate"
-    sidecars:
-      postgres:
-        teslamate-postgres: "/opt/teslamate/postgres"
   thelounge:
     instances:
       thelounge: "/opt/thelounge"
@@ -463,17 +409,9 @@ expect:
   traccar:
     instances:
       traccar: "/opt/traccar"
-    sidecars:
-      timescaledb:
-        traccar-postgres: "/opt/traccar/postgres"
   tracearr:
     instances:
       tracearr: "/opt/tracearr"
-    sidecars:
-      redis:
-        tracearr-redis: "/opt/tracearr/redis"
-      timescaledb:
-        tracearr-postgres: "/opt/tracearr/postgres"
   transmission:
     instances:
       transmission: "/opt/transmission"
@@ -486,17 +424,9 @@ expect:
   tubearchivist:
     instances:
       tubearchivist: "/opt/tubearchivist/app"
-    sidecars:
-      elasticsearch:
-        tubearchivist-elasticsearch: "/opt/tubearchivist/elastiscsearch"
-      redis:
-        tubearchivist-redis: "/opt/tubearchivist/redis"
   unifi_network_application:
     instances:
       unifi: "/opt/unifi"
-    sidecars:
-      mongodb:
-        unifi-mongo: "/opt/unifi"
   unmanic:
     instances:
       unmanic: "/opt/unmanic"
@@ -512,9 +442,6 @@ expect:
   wikijs:
     instances:
       wikijs: "/opt/wikijs"
-    sidecars:
-      postgres:
-        wikijs-postgres: "/opt/wikijs/postgres"
   wireguard:
     instances:
       wireguard: "/opt/wireguard"
@@ -533,9 +460,6 @@ expect:
   your_spotify:
     instances:
       your-spotify: ""
-    sidecars:
-      mongodb:
-        your-spotify-db: "/opt/your-spotify"
   ytdl_sub:
     instances:
       ytdl-sub: "/opt/ytdl-sub"

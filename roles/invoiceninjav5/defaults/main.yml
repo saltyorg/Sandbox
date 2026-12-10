@@ -119,6 +119,6 @@ invoiceninjav5_role_docker_networks: "{{ docker_networks_common
 invoiceninjav5_role_docker_restart_policy: unless-stopped
 
 # Dependencies
-invoiceninjav5_role_depends_on: "{{ lookup('role_var', '_nginx_name', role='invoiceninjav5') }},mariadb"
+invoiceninjav5_role_depends_on: "invoiceninja-nginx,mariadb"
 invoiceninjav5_role_depends_on_delay: "0"
 invoiceninjav5_role_depends_on_healthchecks: "false"
