@@ -10,12 +10,10 @@ sidecars:
     name: "{parent.name}-postgres"
     folder: "{parent.name}"
     location: "{appdata}/{folder}/postgres"
-    shape: "existing"
   redis:
     name: "{parent.name}-redis"
     folder: "{parent.name}"
     location: "{appdata}/{folder}/redis"
-    shape: "existing"
   gotenberg:
     name: "{parent.name}-gotenberg"
     data: false

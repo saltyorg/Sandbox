@@ -10,9 +10,7 @@ sidecars:
     name: "{parent.name}-redis"
     folder: "{parent.name}"
     location: "{appdata}/{folder}/redis"
-    shape: "existing"
   postgres:
     name: "{parent.name}-postgres"
     folder: "{parent.name}"
     location: "{appdata}/{folder}/postgres"
-    shape: "existing"
