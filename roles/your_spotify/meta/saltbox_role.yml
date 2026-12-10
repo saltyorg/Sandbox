@@ -6,4 +6,3 @@ sidecars:
   mongodb:
     name: "your-spotify-db"
     location: "{appdata}/{parent.name}"
-    shape: "existing"

@@ -10,4 +10,3 @@ sidecars:
     name: "{parent.name}-mariadb"
     folder: "{parent.name}"
     location: "{appdata}/{folder}/mariadb"
-    shape: "existing"

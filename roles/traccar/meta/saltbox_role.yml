@@ -11,4 +11,3 @@ sidecars:
     name: "{parent.name}-postgres"
     folder: "{parent.name}"
     location: "{appdata}/{folder}/postgres"
-    shape: "existing"
