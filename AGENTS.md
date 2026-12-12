@@ -26,9 +26,15 @@ working in this checkout.
   URL, GPL, and YAML-document header. Preserve existing contributor attribution
   when modifying roles. Static YAML payloads under `files/` and templates are
   outside this source-header rule.
-- New active application roles contain `defaults/main.yml` and
-  `tasks/main.yml`. Add templates, files, or task subtasks only when the role
-  uses them.
+- New active application roles contain `meta/saltbox_role.yml`,
+  `defaults/main.yml` and `tasks/main.yml`. Add templates, files, or task
+  subtasks only when the role uses them.
+- A role's name, instances, appdata folder and location live in its role
+  metadata, `meta/saltbox_role.yml`, in the format of Saltbox's
+  [`schema/saltbox_role.v1.md`](https://github.com/saltyorg/Saltbox/blob/master/schema/saltbox_role.v1.md).
+  Never define `<role>_name`, `<role>_instances`, `<role>_role_paths_folder` or
+  `<role>_role_paths_location` in `defaults/`, `vars/` or tasks; the instance
+  loop alone sets `<role>_name`.
 - Add new main and independently runnable roles under `Apps Start` in
   `sandbox.yml` with their install tags by default. Use `No CI` only when a
   role cannot participate in the install matrix or is not runnable by itself;
@@ -40,8 +46,9 @@ working in this checkout.
 - Keep auxiliary tags on the application's single role entry. Exclude
   display-only tags through the CI `ignored_tags` configuration rather than
   registering the same role again under `No CI`.
-- When a role supports multiple instances, declare `<role>_instances`, keep the
-  instance loop in `tasks/main.yml`, and put per-instance work in
+- When a role supports multiple instances, list its default instances under
+  `instances.multi` in its role metadata, keep the instance loop in
+  `tasks/main.yml`, and put per-instance work in
   `tasks/main2.yml`. Set `<role>_name` from the loop item and use `instance` as
   the loop variable for new roles.
 
@@ -85,11 +92,12 @@ working in this checkout.
   Docker -> Dependencies. Keep the literal `Postgres` and `Redis` sections
   between Settings and Paths, and keep Ports immediately before Docker.
 - Paths:
-  - `<role>_role_paths_folder` defaults to `<role>_name`.
-  - `<role>_role_paths_location` uses
-    `{{ server_appdata_path }}/{{ <role>_role_paths_folder }}`.
-  - `<role>_role_paths_folders_list` includes the appdata root and any subpaths
-    the app needs.
+  - The appdata folder and location come from the role metadata
+    (`paths.folder`, `paths.location` or `paths.shared_with`), never from
+    defaults.
+  - The defaults keep the keys derived from the location, such as
+    `<role>_role_paths_folders_list`, which includes the appdata root and any
+    subpaths the app needs, and config file paths.
   - Use `<role>_role_paths_recursive: true` when a role needs its folders
     recursively owned by the configured user. Recursive handling changes owner
     and group only; `_paths_permissions` applies to explicitly declared
