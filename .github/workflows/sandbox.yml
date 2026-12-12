@@ -126,6 +126,9 @@ jobs:
           uv venv --python "$(< .python-version)" --managed-python --no-project .venv
           uv pip sync --python .venv/bin/python --require-hashes requirements/requirements-saltbox.txt
 
+      - name: Check that the defaults case lists every role with metadata
+        run: saltbox/.venv/bin/python sandbox/scripts/check_conformance_roles.py
+
       # Saltbox's conformance runner checks Sandbox's role metadata against Saltbox's schema
       # and resolves Sandbox's cases with Sandbox's roles before Saltbox's, as a Sandbox run does.
       - name: Resolve the role metadata corpus with Ansible
