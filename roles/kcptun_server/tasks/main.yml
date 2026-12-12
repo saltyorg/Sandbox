@@ -9,7 +9,7 @@
 ---
 - name: Stop and remove any existing container
   community.docker.docker_container:
-    name: kcptun-server
+    name: "{{ lookup('role_var', '_name', role='kcptun_server') }}"
     state: absent
     container_default_behavior: compatibility
     tls_hostname: localhost
@@ -42,7 +42,7 @@
 
 - name: Create and start container
   community.docker.docker_container:
-    name: kcptun-server
+    name: "{{ lookup('role_var', '_name', role='kcptun_server') }}"
     image: horjulf/kcptun:latest
     pull: true
     env:
