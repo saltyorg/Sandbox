@@ -49,8 +49,8 @@ immich_role_postgres_docker_envs_custom:
 ################################
 
 immich_role_paths_folders_list:
-  - "{{ immich_role_paths_location }}"
-  - "{{ immich_role_paths_location }}/machine-learning"
+  - "{{ lookup('role_var', '_paths_location', role='immich') }}"
+  - "{{ lookup('role_var', '_paths_location', role='immich') }}/machine-learning"
   - "{{ immich_role_photos_location }}"
 
 ################################

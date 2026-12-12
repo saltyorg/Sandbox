@@ -12,7 +12,7 @@
 ################################
 
 wordpress_role_paths_folders_list:
-  - "{{ wordpress_role_paths_location }}"
+  - "{{ lookup('role_var', '_paths_location', role='wordpress') }}"
 wordpress_role_paths_recursive: true
 
 ################################

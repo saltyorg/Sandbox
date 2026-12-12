@@ -46,9 +46,9 @@ jellystat_role_postgres_paths_location: "{{ server_appdata_path }}/{{ jellystat_
 # Paths
 ################################
 
-jellystat_role_paths_jwt_secret_file: "{{ jellystat_role_paths_location }}/jwt_secret.txt"
+jellystat_role_paths_jwt_secret_file: "{{ lookup('role_var', '_paths_location', role='jellystat') }}/jwt_secret.txt"
 jellystat_role_paths_folders_list:
-  - "{{ jellystat_role_paths_location }}"
+  - "{{ lookup('role_var', '_paths_location', role='jellystat') }}"
 
 ################################
 # Web

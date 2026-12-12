@@ -11,10 +11,10 @@
 # Paths
 ################################
 
-slskd_role_paths_config_location: "{{ slskd_role_paths_location }}/slskd.yml"
+slskd_role_paths_config_location: "{{ lookup('role_var', '_paths_location', role='slskd') }}/slskd.yml"
 slskd_role_paths_downloads_location: "{{ downloads_root_path }}/{{ slskd_role_paths_folder }}"
 slskd_role_paths_folders_list:
-  - "{{ slskd_role_paths_location }}"
+  - "{{ lookup('role_var', '_paths_location', role='slskd') }}"
   - "{{ slskd_role_paths_downloads_location }}"
   - "{{ slskd_role_paths_downloads_location }}/completed"
   - "{{ slskd_role_paths_downloads_location }}/incomplete"

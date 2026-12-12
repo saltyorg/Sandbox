@@ -18,7 +18,7 @@ kometa_role_time: "03:00"
 ################################
 
 kometa_role_paths_folders_list:
-  - "{{ kometa_role_paths_location }}"
+  - "{{ lookup('role_var', '_paths_location', role='kometa') }}"
 kometa_role_paths_recursive: true
 
 ################################

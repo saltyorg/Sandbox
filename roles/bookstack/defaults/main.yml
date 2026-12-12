@@ -12,7 +12,7 @@
 ################################
 
 bookstack_role_paths_folders_list:
-  - "{{ bookstack_role_paths_location }}"
+  - "{{ lookup('role_var', '_paths_location', role='bookstack') }}"
 
 ################################
 # Web

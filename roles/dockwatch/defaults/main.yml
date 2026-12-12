@@ -44,8 +44,8 @@ dockwatch_role_docker_socket_proxy_envs:
 ################################
 
 dockwatch_role_paths_folders_list:
-  - "{{ dockwatch_role_paths_location }}"
-  - "{{ dockwatch_role_paths_location }}/icons"
+  - "{{ lookup('role_var', '_paths_location', role='dockwatch') }}"
+  - "{{ lookup('role_var', '_paths_location', role='dockwatch') }}/icons"
 
 ################################
 # Web

@@ -12,10 +12,10 @@
 ################################
 
 koel_role_paths_folders_list:
-  - "{{ koel_role_paths_location }}"
-  - "{{ koel_role_paths_location }}/app"
-  - "{{ koel_role_paths_location }}/app/covers"
-  - "{{ koel_role_paths_location }}/app/search-indexes"
+  - "{{ lookup('role_var', '_paths_location', role='koel') }}"
+  - "{{ lookup('role_var', '_paths_location', role='koel') }}/app"
+  - "{{ lookup('role_var', '_paths_location', role='koel') }}/app/covers"
+  - "{{ lookup('role_var', '_paths_location', role='koel') }}/app/search-indexes"
   - "/mnt/unionfs/Media/Music"
 
 ################################

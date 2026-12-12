@@ -13,7 +13,7 @@
 
 transmission_role_paths_downloads_location: "{{ downloads_torrents_path }}/{{ transmission_role_paths_folder }}"
 transmission_role_paths_folders_list:
-  - "{{ transmission_role_paths_location }}"
+  - "{{ lookup('role_var', '_paths_location', role='transmission') }}"
   - "{{ transmission_role_paths_downloads_location }}"
   - "{{ transmission_role_paths_downloads_location }}/completed"
   - "{{ transmission_role_paths_downloads_location }}/incoming"

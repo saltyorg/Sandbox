@@ -12,7 +12,7 @@
 ################################
 
 makemkv_role_paths_folders_list:
-  - "{{ makemkv_role_paths_location }}"
+  - "{{ lookup('role_var', '_paths_location', role='makemkv') }}"
   - "/mnt/unionfs/makemkv"
 
 ################################

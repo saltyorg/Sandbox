@@ -45,12 +45,12 @@ paperless_ngx_role_postgres_paths_location: "{{ server_appdata_path }}/{{ paperl
 ################################
 
 paperless_ngx_role_paths_folders_list:
-  - "{{ paperless_ngx_role_paths_location }}"
-  - "{{ paperless_ngx_role_paths_location }}/data"
-  - "{{ paperless_ngx_role_paths_location }}/config"
-  - "{{ paperless_ngx_role_paths_location }}/consume"
-  - "{{ paperless_ngx_role_paths_location }}/media"
-  - "{{ paperless_ngx_role_paths_location }}/trash"
+  - "{{ lookup('role_var', '_paths_location', role='paperless_ngx') }}"
+  - "{{ lookup('role_var', '_paths_location', role='paperless_ngx') }}/data"
+  - "{{ lookup('role_var', '_paths_location', role='paperless_ngx') }}/config"
+  - "{{ lookup('role_var', '_paths_location', role='paperless_ngx') }}/consume"
+  - "{{ lookup('role_var', '_paths_location', role='paperless_ngx') }}/media"
+  - "{{ lookup('role_var', '_paths_location', role='paperless_ngx') }}/trash"
 
 ################################
 # Web

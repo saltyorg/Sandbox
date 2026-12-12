@@ -32,7 +32,7 @@ grimmory_role_mariadb_docker_env_db: "{{ grimmory_name }}-mariadb"
 grimmory_role_paths_media_location: "{{ server_local_folder_path }}/Media/{{ grimmory_role_media_subfolder }}"
 grimmory_role_paths_bookdrop_location: "{{ downloads_root_path }}/{{ grimmory_role_bookdrop_subfolder }}"
 grimmory_role_paths_folders_list:
-  - "{{ grimmory_role_paths_location }}/data"
+  - "{{ lookup('role_var', '_paths_location', role='grimmory') }}/data"
   - "{{ grimmory_role_paths_media_location }}"
   - "{{ grimmory_role_paths_bookdrop_location }}"
 

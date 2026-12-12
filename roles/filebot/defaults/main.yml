@@ -12,8 +12,8 @@
 ################################
 
 filebot_role_paths_folders_list:
-  - "{{ filebot_role_paths_location }}"
-filebot_role_paths_config_location: "{{ filebot_role_paths_location }}/config.yml"
+  - "{{ lookup('role_var', '_paths_location', role='filebot') }}"
+filebot_role_paths_config_location: "{{ lookup('role_var', '_paths_location', role='filebot') }}/config.yml"
 
 ################################
 # Web

@@ -12,7 +12,7 @@
 ################################
 
 airdcpp_role_paths_folders_list:
-  - "{{ airdcpp_role_paths_location }}"
+  - "{{ lookup('role_var', '_paths_location', role='airdcpp') }}"
   - "{{ server_local_folder_path }}/downloads/airdcpp"
   - "{{ server_local_folder_path }}/downloads/airdcpp/Movies"
   - "{{ server_local_folder_path }}/downloads/airdcpp/TV"

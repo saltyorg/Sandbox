@@ -32,10 +32,10 @@ silo_role_database_url: ""
 
 silo_role_paths_transcodes_location: "{{ transcodes_path }}/{{ silo_role_paths_folder }}"
 silo_role_paths_folders_list:
-  - "{{ silo_role_paths_location }}"
+  - "{{ lookup('role_var', '_paths_location', role='silo') }}"
   - "{{ silo_role_paths_transcodes_location }}"
-  - "{{ silo_role_paths_location }}/download-artifacts"
-  - "{{ silo_role_paths_location }}/catalog-seeds"
+  - "{{ lookup('role_var', '_paths_location', role='silo') }}/download-artifacts"
+  - "{{ lookup('role_var', '_paths_location', role='silo') }}/catalog-seeds"
 
 ################################
 # Web

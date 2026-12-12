@@ -11,9 +11,9 @@
 # Paths
 ################################
 
-homeassistant_role_paths_conf: "{{ homeassistant_role_paths_location }}/configuration.yaml"
+homeassistant_role_paths_conf: "{{ lookup('role_var', '_paths_location', role='homeassistant') }}/configuration.yaml"
 homeassistant_role_paths_folders_list:
-  - "{{ homeassistant_role_paths_location }}"
+  - "{{ lookup('role_var', '_paths_location', role='homeassistant') }}"
 
 ################################
 # Web

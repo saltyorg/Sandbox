@@ -11,9 +11,9 @@
 # Paths
 ################################
 
-olivetin_role_paths_config_location: "{{ olivetin_role_paths_location }}/config.yaml"
+olivetin_role_paths_config_location: "{{ lookup('role_var', '_paths_location', role='olivetin') }}/config.yaml"
 olivetin_role_paths_folders_list:
-  - "{{ olivetin_role_paths_location }}"
+  - "{{ lookup('role_var', '_paths_location', role='olivetin') }}"
 
 ################################
 # Web

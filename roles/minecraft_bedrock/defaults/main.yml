@@ -18,7 +18,7 @@ minecraft_bedrock_role_version: "LATEST"
 ################################
 
 minecraft_bedrock_role_paths_folders_list:
-  - "{{ minecraft_bedrock_role_paths_location }}"
+  - "{{ lookup('role_var', '_paths_location', role='minecraft_bedrock') }}"
 
 ################################
 # Web

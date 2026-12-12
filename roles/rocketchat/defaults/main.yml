@@ -24,8 +24,8 @@ rocketchat_role_mongodb_paths_location: "{{ lookup('role_var', '_paths_location'
 ################################
 
 rocketchat_role_paths_folders_list:
-  - "{{ rocketchat_role_paths_location }}"
-rocketchat_role_paths_config_location: "{{ rocketchat_role_paths_location }}/env"
+  - "{{ lookup('role_var', '_paths_location', role='rocketchat') }}"
+rocketchat_role_paths_config_location: "{{ lookup('role_var', '_paths_location', role='rocketchat') }}/env"
 
 ################################
 # Web

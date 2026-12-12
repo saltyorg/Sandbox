@@ -12,8 +12,8 @@
 ################################
 
 calibre_web_role_paths_folders_list:
-  - "{{ calibre_web_role_paths_location }}"
-  - "{{ calibre_web_role_paths_location }}/cache"
+  - "{{ lookup('role_var', '_paths_location', role='calibre_web') }}"
+  - "{{ lookup('role_var', '_paths_location', role='calibre_web') }}/cache"
 
 ################################
 # Web

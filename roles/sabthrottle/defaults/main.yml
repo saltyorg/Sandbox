@@ -12,8 +12,8 @@
 ################################
 
 sabthrottle_role_paths_folders_list:
-  - "{{ sabthrottle_role_paths_location }}"
-sabthrottle_role_paths_config_location: "{{ sabthrottle_role_paths_location }}/config.json"
+  - "{{ lookup('role_var', '_paths_location', role='sabthrottle') }}"
+sabthrottle_role_paths_config_location: "{{ lookup('role_var', '_paths_location', role='sabthrottle') }}/config.json"
 
 ################################
 # Docker

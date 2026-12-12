@@ -174,7 +174,7 @@ dockhand_role_oidc_redirect_uri: "{{ lookup('role_var', '_web_url', role='dockha
 ################################
 
 dockhand_role_paths_folders_list:
-  - "{{ dockhand_role_paths_location }}"
+  - "{{ lookup('role_var', '_paths_location', role='dockhand') }}"
 dockhand_role_paths_template_dest: "/tmp/{{ dockhand_name }}_oidc_client.yml"
 
 ################################
@@ -264,7 +264,7 @@ dockhand_role_docker_envs: "{{ lookup('role_var', '_docker_envs_default', role='
 
 # Volumes
 dockhand_role_docker_volumes_default:
-  - "{{ dockhand_role_paths_location }}:/app/data"
+  - "{{ lookup('role_var', '_paths_location', role='dockhand') }}:/app/data"
 dockhand_role_docker_volumes_custom: []
 dockhand_role_docker_volumes: "{{ lookup('role_var', '_docker_volumes_default', role='dockhand')
                                   + lookup('role_var', '_docker_volumes_custom', role='dockhand') }}"

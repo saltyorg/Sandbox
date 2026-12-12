@@ -20,7 +20,7 @@ watchstate_role_secure_api_endpoints: true
 ################################
 
 watchstate_role_paths_folders_list:
-  - "{{ watchstate_role_paths_location }}"
+  - "{{ lookup('role_var', '_paths_location', role='watchstate') }}"
 
 ################################
 # Web

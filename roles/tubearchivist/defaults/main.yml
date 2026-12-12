@@ -20,9 +20,9 @@ tubearchivist_role_enable_cast: "false"
 
 tubearchivist_role_paths_downloads_location: "{{ downloads_root_path }}/{{ tubearchivist_role_paths_folder }}"
 tubearchivist_role_paths_folders_list:
-  - "{{ tubearchivist_role_paths_location }}"
+  - "{{ lookup('role_var', '_paths_location', role='tubearchivist') }}"
   - "{{ tubearchivist_role_paths_downloads_location }}"
-  - "{{ tubearchivist_role_paths_location }}/cache"
+  - "{{ lookup('role_var', '_paths_location', role='tubearchivist') }}/cache"
 
 ################################
 # Web

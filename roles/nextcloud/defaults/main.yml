@@ -20,7 +20,7 @@ nextcloud_role_php_upload_limit: "512M"
 ################################
 
 nextcloud_role_paths_folders_list:
-  - "{{ nextcloud_role_paths_location }}"
+  - "{{ lookup('role_var', '_paths_location', role='nextcloud') }}"
 
 ################################
 # Web

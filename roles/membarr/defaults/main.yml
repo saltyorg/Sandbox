@@ -18,9 +18,9 @@ membarr_role_discord_token: "your_discord_bot_token"
 ################################
 
 membarr_role_paths_recursive: true
-membarr_role_paths_config_location: "{{ membarr_role_paths_location }}/config.ini"
+membarr_role_paths_config_location: "{{ lookup('role_var', '_paths_location', role='membarr') }}/config.ini"
 membarr_role_paths_folders_list:
-  - "{{ membarr_role_paths_location }}"
+  - "{{ lookup('role_var', '_paths_location', role='membarr') }}"
 
 ################################
 # Docker

@@ -18,7 +18,7 @@ resiliosync_role_data_port: "55555"
 ################################
 
 resiliosync_role_paths_folders_list:
-  - "{{ resiliosync_role_paths_location }}"
+  - "{{ lookup('role_var', '_paths_location', role='resiliosync') }}"
 
 ################################
 # Web

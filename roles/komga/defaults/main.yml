@@ -12,7 +12,7 @@
 ################################
 
 komga_role_paths_folders_list:
-  - "{{ komga_role_paths_location }}"
+  - "{{ lookup('role_var', '_paths_location', role='komga') }}"
   - "{{ server_local_folder_path }}/Media/Comics"
 
 ################################

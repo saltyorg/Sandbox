@@ -43,7 +43,7 @@ linkwarden_role_postgres_paths_location: "{{ server_appdata_path }}/{{ linkwarde
 ################################
 
 linkwarden_role_paths_folders_list:
-  - "{{ linkwarden_role_paths_location }}"
+  - "{{ lookup('role_var', '_paths_location', role='linkwarden') }}"
 
 ################################
 # Web

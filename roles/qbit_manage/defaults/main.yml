@@ -35,7 +35,7 @@ qbit_manage_role_qbt_trace: "false"
 ################################
 
 qbit_manage_role_paths_folders_list:
-  - "{{ qbit_manage_role_paths_location }}"
+  - "{{ lookup('role_var', '_paths_location', role='qbit_manage') }}"
 
 ################################
 # Web

@@ -20,8 +20,8 @@ homarr_legacy_role_docker_socket_proxy_envs:
 ################################
 
 homarr_legacy_role_paths_folders_list:
-  - "{{ homarr_legacy_role_paths_location }}"
-  - "{{ homarr_legacy_role_paths_location }}/icons"
+  - "{{ lookup('role_var', '_paths_location', role='homarr_legacy') }}"
+  - "{{ lookup('role_var', '_paths_location', role='homarr_legacy') }}/icons"
 
 ################################
 # Web

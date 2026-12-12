@@ -56,7 +56,7 @@ miniflux_role_postgres_paths_location: "{{ server_appdata_path }}/{{ miniflux_ro
 ################################
 
 miniflux_role_paths_folders_list:
-  - "{{ miniflux_role_paths_location }}"
+  - "{{ lookup('role_var', '_paths_location', role='miniflux') }}"
 
 ################################
 # Web

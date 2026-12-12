@@ -13,9 +13,9 @@
 
 firefox_role_paths_downloads_location: "{{ downloads_root_path }}/{{ firefox_role_paths_folder }}"
 firefox_role_paths_folders_list:
-  - "{{ firefox_role_paths_location }}"
+  - "{{ lookup('role_var', '_paths_location', role='firefox') }}"
   - "{{ firefox_role_paths_downloads_location }}"
-firefox_role_paths_env_file_location: "{{ firefox_role_paths_location }}/.env"
+firefox_role_paths_env_file_location: "{{ lookup('role_var', '_paths_location', role='firefox') }}/.env"
 
 ################################
 # Web

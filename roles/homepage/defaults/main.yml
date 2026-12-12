@@ -21,10 +21,10 @@ homepage_role_docker_socket_proxy_envs:
 ################################
 
 homepage_role_paths_folders_list:
-  - "{{ homepage_role_paths_location }}"
-  - "{{ homepage_role_paths_location }}/config"
-  - "{{ homepage_role_paths_location }}/images"
-  - "{{ homepage_role_paths_location }}/icons"
+  - "{{ lookup('role_var', '_paths_location', role='homepage') }}"
+  - "{{ lookup('role_var', '_paths_location', role='homepage') }}/config"
+  - "{{ lookup('role_var', '_paths_location', role='homepage') }}/images"
+  - "{{ lookup('role_var', '_paths_location', role='homepage') }}/icons"
 
 ################################
 # Web

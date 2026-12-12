@@ -12,7 +12,7 @@
 ################################
 
 paperless_ai_role_paths_folders_list:
-  - "{{ paperless_ai_role_paths_location }}"
+  - "{{ lookup('role_var', '_paths_location', role='paperless_ai') }}"
 
 ################################
 # Web

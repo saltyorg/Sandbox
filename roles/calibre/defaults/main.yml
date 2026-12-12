@@ -12,7 +12,7 @@
 ################################
 
 calibre_role_paths_folders_list:
-  - "{{ calibre_role_paths_location }}"
+  - "{{ lookup('role_var', '_paths_location', role='calibre') }}"
   - "{{ server_local_folder_path }}/Media/Books"
 
 ################################

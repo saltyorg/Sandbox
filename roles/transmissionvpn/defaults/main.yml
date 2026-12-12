@@ -24,7 +24,7 @@ transmissionvpn_role_vpn_prov: ""
 
 transmissionvpn_role_paths_downloads_location: "{{ downloads_torrents_path }}/{{ transmissionvpn_role_paths_folder }}"
 transmissionvpn_role_paths_folders_list:
-  - "{{ transmissionvpn_role_paths_location }}"
+  - "{{ lookup('role_var', '_paths_location', role='transmissionvpn') }}"
   - "{{ transmissionvpn_role_paths_downloads_location }}"
   - "{{ transmissionvpn_role_paths_downloads_location }}/completed"
   - "{{ transmissionvpn_role_paths_downloads_location }}/incoming"

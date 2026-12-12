@@ -12,10 +12,10 @@
 ################################
 
 code_server_role_paths_folders_list:
-  - "{{ code_server_role_paths_location }}"
-  - "{{ code_server_role_paths_location }}/project"
-  - "{{ code_server_role_paths_location }}/.config"
-  - "{{ code_server_role_paths_location }}/.local"
+  - "{{ lookup('role_var', '_paths_location', role='code_server') }}"
+  - "{{ lookup('role_var', '_paths_location', role='code_server') }}/project"
+  - "{{ lookup('role_var', '_paths_location', role='code_server') }}/.config"
+  - "{{ lookup('role_var', '_paths_location', role='code_server') }}/.local"
 
 ################################
 # Web

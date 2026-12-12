@@ -22,7 +22,7 @@ unifi_network_application_mongodb_role_docker_image_tag: "8.0"
 ################################
 
 unifi_network_application_role_paths_folders_list:
-  - "{{ unifi_network_application_role_paths_location }}"
+  - "{{ lookup('role_var', '_paths_location', role='unifi_network_application') }}"
 
 ################################
 # Web

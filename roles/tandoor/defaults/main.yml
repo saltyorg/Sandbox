@@ -45,9 +45,9 @@ tandoor_role_postgres_paths_location: "{{ server_appdata_path }}/{{ tandoor_role
 ################################
 
 tandoor_role_paths_folders_list:
-  - "{{ tandoor_role_paths_location }}"
-  - "{{ tandoor_role_paths_location }}/staticfiles"
-  - "{{ tandoor_role_paths_location }}/mediafiles"
+  - "{{ lookup('role_var', '_paths_location', role='tandoor') }}"
+  - "{{ lookup('role_var', '_paths_location', role='tandoor') }}/staticfiles"
+  - "{{ lookup('role_var', '_paths_location', role='tandoor') }}/mediafiles"
 
 ################################
 # Web

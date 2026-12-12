@@ -12,9 +12,9 @@
 ################################
 
 influxdb2_role_paths_folders_list:
-  - "{{ influxdb2_role_paths_location }}"
-  - "{{ influxdb2_role_paths_location }}/config"
-  - "{{ influxdb2_role_paths_location }}/data"
+  - "{{ lookup('role_var', '_paths_location', role='influxdb2') }}"
+  - "{{ lookup('role_var', '_paths_location', role='influxdb2') }}/config"
+  - "{{ lookup('role_var', '_paths_location', role='influxdb2') }}/data"
 
 ################################
 # Web

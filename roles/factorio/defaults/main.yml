@@ -12,7 +12,7 @@
 ################################
 
 factorio_role_paths_folders_list:
-  - "{{ factorio_role_paths_location }}"
+  - "{{ lookup('role_var', '_paths_location', role='factorio') }}"
 
 ################################
 # Web

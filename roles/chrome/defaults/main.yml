@@ -12,7 +12,7 @@
 ################################
 
 chrome_role_paths_folders_list:
-  - "{{ chrome_role_paths_location }}"
+  - "{{ lookup('role_var', '_paths_location', role='chrome') }}"
 
 ################################
 # Docker

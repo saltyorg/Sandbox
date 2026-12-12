@@ -12,8 +12,8 @@
 ################################
 
 vaultwarden_role_paths_folders_list:
-  - "{{ vaultwarden_role_paths_location }}"
-vaultwarden_role_paths_config_location: "{{ vaultwarden_role_paths_location }}/env"
+  - "{{ lookup('role_var', '_paths_location', role='vaultwarden') }}"
+vaultwarden_role_paths_config_location: "{{ lookup('role_var', '_paths_location', role='vaultwarden') }}/env"
 
 ################################
 # Web

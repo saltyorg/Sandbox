@@ -17,9 +17,9 @@ minecraft_role_dynmap_router_enabled: false
 ################################
 
 minecraft_role_paths_folders_list:
-  - "{{ minecraft_role_paths_location }}/"
-  - "{{ minecraft_role_paths_location }}/{{ minecraft_name }}"
-  - "{{ minecraft_role_paths_location }}/{{ minecraft_name }}/data"
+  - "{{ lookup('role_var', '_paths_location', role='minecraft') }}/"
+  - "{{ lookup('role_var', '_paths_location', role='minecraft') }}/{{ minecraft_name }}"
+  - "{{ lookup('role_var', '_paths_location', role='minecraft') }}/{{ minecraft_name }}/data"
 minecraft_role_paths_recursive: true
 
 ################################

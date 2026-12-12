@@ -12,9 +12,9 @@
 ################################
 
 actualbudget_role_paths_folders_list:
-  - "{{ actualbudget_role_paths_location }}"
-  - "{{ actualbudget_role_paths_location }}/server-files"
-  - "{{ actualbudget_role_paths_location }}/user-files"
+  - "{{ lookup('role_var', '_paths_location', role='actualbudget') }}"
+  - "{{ lookup('role_var', '_paths_location', role='actualbudget') }}/server-files"
+  - "{{ lookup('role_var', '_paths_location', role='actualbudget') }}/user-files"
 
 ################################
 # Web

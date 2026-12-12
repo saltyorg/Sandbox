@@ -21,7 +21,7 @@ karakeep_chrome_port: "9222"
 ################################
 
 karakeep_role_paths_folders_list:
-  - "{{ karakeep_role_paths_location }}"
+  - "{{ lookup('role_var', '_paths_location', role='karakeep') }}"
 
 ################################
 # Web

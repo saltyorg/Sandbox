@@ -13,7 +13,7 @@
 ################################
 
 comixed_role_paths_folders_list:
-  - "{{ comixed_role_paths_location }}"
+  - "{{ lookup('role_var', '_paths_location', role='comixed') }}"
   - "{{ server_local_folder_path }}/Media/Comics"
 
 ################################

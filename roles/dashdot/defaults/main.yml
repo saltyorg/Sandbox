@@ -29,7 +29,7 @@ dashdot_role_gpu_label_list: "brand,model,memory"
 ################################
 
 dashdot_role_paths_folders_list:
-  - "{{ dashdot_role_paths_location }}"
+  - "{{ lookup('role_var', '_paths_location', role='dashdot') }}"
 
 ################################
 # Web

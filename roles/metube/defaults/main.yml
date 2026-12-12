@@ -13,7 +13,7 @@
 
 metube_role_paths_downloads_location: "{{ downloads_root_path }}/{{ metube_name }}"
 metube_role_paths_folders_list:
-  - "{{ metube_role_paths_location }}"
+  - "{{ lookup('role_var', '_paths_location', role='metube') }}"
   - "{{ metube_role_paths_downloads_location }}"
 
 ################################

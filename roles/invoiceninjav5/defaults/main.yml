@@ -19,9 +19,9 @@ invoiceninjav5_role_app_key: "base64:O1S3kAJEDgo92gPkXtxfdCJpoGShgKloUSdcaHMXmoY
 ################################
 
 invoiceninjav5_role_paths_folders_list:
-  - "{{ invoiceninjav5_role_paths_location }}"
-  - "{{ invoiceninjav5_role_paths_location }}/public"
-  - "{{ invoiceninjav5_role_paths_location }}/storage"
+  - "{{ lookup('role_var', '_paths_location', role='invoiceninjav5') }}"
+  - "{{ lookup('role_var', '_paths_location', role='invoiceninjav5') }}/public"
+  - "{{ lookup('role_var', '_paths_location', role='invoiceninjav5') }}/storage"
 invoiceninjav5_role_paths_recursive: true
 invoiceninjav5_role_paths_owner: "1500"
 invoiceninjav5_role_paths_group: "1500"

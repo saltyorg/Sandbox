@@ -13,7 +13,7 @@
 
 unmanic_role_paths_transcodes_location: "{{ transcodes_path }}/{{ unmanic_role_paths_folder }}"
 unmanic_role_paths_folders_list:
-  - "{{ unmanic_role_paths_location }}"
+  - "{{ lookup('role_var', '_paths_location', role='unmanic') }}"
   - "{{ unmanic_role_paths_transcodes_location }}"
 
 ################################

@@ -12,9 +12,9 @@
 ################################
 
 pufferpanel_role_paths_folders_list:
-  - "{{ pufferpanel_role_paths_location }}/config"
-  - "{{ pufferpanel_role_paths_location }}/data"
-  - "{{ pufferpanel_role_paths_location }}/logs"
+  - "{{ lookup('role_var', '_paths_location', role='pufferpanel') }}/config"
+  - "{{ lookup('role_var', '_paths_location', role='pufferpanel') }}/data"
+  - "{{ lookup('role_var', '_paths_location', role='pufferpanel') }}/logs"
 
 ################################
 # Web

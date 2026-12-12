@@ -18,7 +18,7 @@ handbrake_role_handbrake_pass: "saltbox"
 ################################
 
 handbrake_role_paths_folders_list:
-  - "{{ handbrake_role_paths_location }}"
+  - "{{ lookup('role_var', '_paths_location', role='handbrake') }}"
   - "{{ server_local_folder_path }}/downloads/handbrake/watch"
   - "{{ server_local_folder_path }}/downloads/handbrake/output"
 

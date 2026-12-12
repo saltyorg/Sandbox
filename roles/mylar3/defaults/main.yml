@@ -12,7 +12,7 @@
 ################################
 
 mylar3_role_paths_folders_list:
-  - "{{ mylar3_role_paths_location }}"
+  - "{{ lookup('role_var', '_paths_location', role='mylar3') }}"
   - "{{ server_local_folder_path }}/Media/Comics"
 
 ################################

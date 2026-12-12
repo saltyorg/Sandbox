@@ -12,9 +12,9 @@
 ################################
 
 sshwifty_role_paths_folders_list:
-  - "{{ sshwifty_role_paths_location }}"
-  - "{{ sshwifty_role_paths_location }}/config"
-sshwifty_role_paths_config_location: "{{ sshwifty_role_paths_location }}/config/sshwifty.conf.json"
+  - "{{ lookup('role_var', '_paths_location', role='sshwifty') }}"
+  - "{{ lookup('role_var', '_paths_location', role='sshwifty') }}/config"
+sshwifty_role_paths_config_location: "{{ lookup('role_var', '_paths_location', role='sshwifty') }}/config/sshwifty.conf.json"
 
 ################################
 # Web

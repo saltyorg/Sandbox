@@ -13,7 +13,7 @@
 
 shelfmark_role_paths_downloads_location: "{{ downloads_root_path }}/{{ shelfmark_role_paths_folder }}"
 shelfmark_role_paths_folders_list:
-  - "{{ shelfmark_role_paths_location }}"
+  - "{{ lookup('role_var', '_paths_location', role='shelfmark') }}"
   - "{{ shelfmark_role_paths_downloads_location }}"
 
 ################################

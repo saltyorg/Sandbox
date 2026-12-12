@@ -11,8 +11,8 @@
 ################################
 
 telegraf_role_paths_folders_list:
-  - "{{ telegraf_role_paths_location }}/"
-  - "{{ telegraf_role_paths_location }}/{{ telegraf_name }}"
+  - "{{ lookup('role_var', '_paths_location', role='telegraf') }}/"
+  - "{{ lookup('role_var', '_paths_location', role='telegraf') }}/{{ telegraf_name }}"
 telegraf_role_paths_recursive: true
 
 ################################

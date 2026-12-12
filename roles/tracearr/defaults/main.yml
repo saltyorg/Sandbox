@@ -96,9 +96,9 @@ tracearr_role_redis_paths_location: "{{ server_appdata_path }}/{{ tracearr_role_
 ################################
 
 tracearr_role_paths_folders_list:
-  - "{{ tracearr_role_paths_location }}"
-  - "{{ tracearr_role_paths_location }}/backup"
-  - "{{ tracearr_role_paths_location }}/image-cache"
+  - "{{ lookup('role_var', '_paths_location', role='tracearr') }}"
+  - "{{ lookup('role_var', '_paths_location', role='tracearr') }}/backup"
+  - "{{ lookup('role_var', '_paths_location', role='tracearr') }}/image-cache"
 
 ################################
 # Web

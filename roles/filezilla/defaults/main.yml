@@ -12,8 +12,8 @@
 ################################
 
 filezilla_role_paths_folders_list:
-  - "{{ filezilla_role_paths_location }}"
-  - "{{ filezilla_role_paths_location }}/config"
+  - "{{ lookup('role_var', '_paths_location', role='filezilla') }}"
+  - "{{ lookup('role_var', '_paths_location', role='filezilla') }}/config"
 
 ################################
 # Web

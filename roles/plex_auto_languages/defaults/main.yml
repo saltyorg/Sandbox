@@ -11,9 +11,9 @@
 # Paths
 ################################
 
-plex_auto_languages_role_paths_config_location: "{{ plex_auto_languages_role_paths_location }}/config.yaml"
+plex_auto_languages_role_paths_config_location: "{{ lookup('role_var', '_paths_location', role='plex_auto_languages') }}/config.yaml"
 plex_auto_languages_role_paths_folders_list:
-  - "{{ plex_auto_languages_role_paths_location }}"
+  - "{{ lookup('role_var', '_paths_location', role='plex_auto_languages') }}"
 
 ################################
 # Docker

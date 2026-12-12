@@ -47,8 +47,8 @@ traccar_role_postgres_docker_envs:
 ################################
 
 traccar_role_paths_folders_list:
-  - "{{ traccar_role_paths_location }}"
-  - "{{ traccar_role_paths_location }}/logs"
+  - "{{ lookup('role_var', '_paths_location', role='traccar') }}"
+  - "{{ lookup('role_var', '_paths_location', role='traccar') }}/logs"
 
 ################################
 # Web

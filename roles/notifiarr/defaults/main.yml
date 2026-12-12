@@ -34,9 +34,9 @@ notifiarr_role_tautulli_api_key: "{{ lookup('ini', 'api_key section=General file
 ################################
 
 notifiarr_role_paths_folders_list:
-  - "{{ notifiarr_role_paths_location }}"
+  - "{{ lookup('role_var', '_paths_location', role='notifiarr') }}"
 notifiarr_role_paths_recursive: true
-notifiarr_role_paths_config_location: "{{ notifiarr_role_paths_location }}/notifiarr.conf"
+notifiarr_role_paths_config_location: "{{ lookup('role_var', '_paths_location', role='notifiarr') }}/notifiarr.conf"
 
 ################################
 # Web

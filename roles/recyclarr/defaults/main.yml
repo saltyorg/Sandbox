@@ -28,7 +28,7 @@ recyclarr_role_auth_password: "{{ user.pass }}"
 ################################
 
 recyclarr_role_paths_folders_list:
-  - "{{ recyclarr_role_paths_location }}"
+  - "{{ lookup('role_var', '_paths_location', role='recyclarr') }}"
 
 ################################
 # Web

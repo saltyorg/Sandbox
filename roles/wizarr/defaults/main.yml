@@ -25,7 +25,7 @@ wizarr_role_migration_health_timeout: 300
 ################################
 
 wizarr_role_paths_folders_list:
-  - "{{ wizarr_role_paths_location }}"
+  - "{{ lookup('role_var', '_paths_location', role='wizarr') }}"
 
 ################################
 # Web

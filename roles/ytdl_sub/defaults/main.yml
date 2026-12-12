@@ -21,7 +21,7 @@ ytdl_sub_role_image_type: "headless"
 
 ytdl_sub_role_paths_download_folder: "/mnt/unionfs/Media/Youtube/{{ ytdl_sub_name }}"
 ytdl_sub_role_paths_folders_list:
-  - "{{ ytdl_sub_role_paths_location }}"
+  - "{{ lookup('role_var', '_paths_location', role='ytdl_sub') }}"
   - "{{ ytdl_sub_role_paths_download_folder }}"
   - "{{ ytdl_sub_role_paths_download_folder }}/tv_shows"
   - "{{ ytdl_sub_role_paths_download_folder }}/movies"

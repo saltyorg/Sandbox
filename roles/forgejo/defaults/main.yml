@@ -13,10 +13,10 @@
 
 forgejo_role_paths_recursive: true
 forgejo_role_paths_folders_list:
-  - "{{ forgejo_role_paths_location }}"
-  - "{{ forgejo_role_paths_location }}/git"
-  - "{{ forgejo_role_paths_location }}/gitea"
-  - "{{ forgejo_role_paths_location }}/ssh"
+  - "{{ lookup('role_var', '_paths_location', role='forgejo') }}"
+  - "{{ lookup('role_var', '_paths_location', role='forgejo') }}/git"
+  - "{{ lookup('role_var', '_paths_location', role='forgejo') }}/gitea"
+  - "{{ lookup('role_var', '_paths_location', role='forgejo') }}/ssh"
 
 ################################
 # Web

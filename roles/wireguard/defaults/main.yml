@@ -28,7 +28,7 @@ wireguard_role_docker_ipam_config:
 ################################
 
 wireguard_role_paths_folders_list:
-  - "{{ wireguard_role_paths_location }}"
+  - "{{ lookup('role_var', '_paths_location', role='wireguard') }}"
 
 ################################
 # Web

@@ -26,8 +26,8 @@ delugevpn_role_vpn_client: "wireguard"
 ################################
 
 delugevpn_role_paths_folders_list:
-  - "{{ delugevpn_role_paths_location }}"
-  - "{{ delugevpn_role_paths_location }}/wireguard"
+  - "{{ lookup('role_var', '_paths_location', role='delugevpn') }}"
+  - "{{ lookup('role_var', '_paths_location', role='delugevpn') }}/wireguard"
   - "{{ downloads_torrents_path }}"
   - "{{ downloads_torrents_path }}/delugevpn"
   - "{{ downloads_torrents_path }}/delugevpn/completed"

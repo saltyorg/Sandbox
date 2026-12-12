@@ -80,8 +80,8 @@ sure_role_postgres_paths_location: "{{ server_appdata_path }}/{{ sure_role_postg
 ################################
 
 sure_role_paths_folders_list:
-  - "{{ sure_role_paths_location }}"
-  - "{{ sure_role_paths_location }}/storage"
+  - "{{ lookup('role_var', '_paths_location', role='sure') }}"
+  - "{{ lookup('role_var', '_paths_location', role='sure') }}/storage"
 
 ################################
 # Web

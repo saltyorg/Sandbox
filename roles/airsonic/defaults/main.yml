@@ -12,7 +12,7 @@
 ################################
 
 airsonic_role_paths_folders_list:
-  - "{{ airsonic_role_paths_location }}"
+  - "{{ lookup('role_var', '_paths_location', role='airsonic') }}"
 
 ################################
 # Web

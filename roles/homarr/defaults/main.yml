@@ -21,7 +21,7 @@ homarr_role_docker_socket_proxy_envs:
 ################################
 
 homarr_role_paths_folders_list:
-  - "{{ homarr_role_paths_location }}"
+  - "{{ lookup('role_var', '_paths_location', role='homarr') }}"
 
 ################################
 # Web

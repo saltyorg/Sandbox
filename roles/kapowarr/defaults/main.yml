@@ -13,7 +13,7 @@
 
 kapowarr_role_paths_downloads_location: "{{ downloads_root_path }}/{{ kapowarr_name }}"
 kapowarr_role_paths_folders_list:
-  - "{{ kapowarr_role_paths_location }}"
+  - "{{ lookup('role_var', '_paths_location', role='kapowarr') }}"
   - "{{ kapowarr_role_paths_downloads_location }}"
 
 ################################

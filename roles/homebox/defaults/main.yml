@@ -18,7 +18,7 @@ homebox_role_auth_api_key_pepper: "{{ homebox_saltbox_facts.facts.api_key_pepper
 ################################
 
 homebox_role_paths_folders_list:
-  - "{{ homebox_role_paths_location }}"
+  - "{{ lookup('role_var', '_paths_location', role='homebox') }}"
 
 ################################
 # Web
