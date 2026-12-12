@@ -8,6 +8,9 @@ expect:
   adguardhome:
     instances:
       adguardhome: "/opt/adguardhome"
+  adminer:
+    instances:
+      adminer: ""
   airdcpp:
     instances:
       airdcpp: "/opt/airdcpp"
@@ -50,6 +53,9 @@ expect:
   cleanuparr:
     instances:
       cleanuparr: "/opt/cleanuparr"
+  cockpit:
+    instances:
+      cockpit: ""
   code_server:
     instances:
       code-server: "/opt/code-server"
@@ -83,6 +89,9 @@ expect:
   dockwatch:
     instances:
       dockwatch: "/opt/dockwatch"
+  doplarr:
+    instances:
+      doplarr: ""
   duplicati:
     instances:
       duplicati: "/opt/duplicati"
@@ -128,6 +137,9 @@ expect:
   goaccess:
     instances:
       goaccess: "/opt/goaccess"
+  gotenberg:
+    instances:
+      gotenberg: ""
   gotify:
     instances:
       gotify: "/opt/gotify"
@@ -173,6 +185,9 @@ expect:
   invoiceninjav5:
     instances:
       invoiceninja: "/opt/invoiceninja"
+  it_tools:
+    instances:
+      it-tools: ""
   jdownloader2:
     instances:
       jdownloader2: "/opt/jdownloader2"
@@ -191,6 +206,12 @@ expect:
   kavita:
     instances:
       kavita: "/opt/kavita"
+  kcptun_client:
+    instances:
+      kcptun-client: "/opt/kcptun-client"
+  kcptun_server:
+    instances:
+      kcptun-server: "/opt/kcptun-server"
   koel:
     instances:
       koel: "/opt/koel"
@@ -259,6 +280,9 @@ expect:
   n8n:
     instances:
       n8n: "/opt/n8n"
+  n8n_runner:
+    instances:
+      n8n-runner: ""
   nabarr:
     instances:
       nabarr: "/opt/nabarr"
@@ -289,9 +313,15 @@ expect:
   paperless_ngx:
     instances:
       paperless: "/opt/paperless/app"
+  pgadmin:
+    instances:
+      pgadmin: ""
   photoprism:
     instances:
       photoprism: "/opt/photoprism"
+  phpmyadmin:
+    instances:
+      phpmyadmin: ""
   plex_auto_languages:
     instances:
       plex-auto-languages: "/opt/plex-auto-languages"
@@ -373,6 +403,9 @@ expect:
   sure:
     instances:
       sure: "/opt/sure"
+  sure_worker:
+    instances:
+      sure-worker: ""
   suwayomi:
     instances:
       suwayomi: "/opt/suwayomi"
@@ -388,6 +421,9 @@ expect:
   tdarr:
     instances:
       tdarr: "/opt/tdarr"
+  tdarr_node:
+    instances:
+      tdarr-node: ""
   telegraf:
     instances:
       telegraf: "/opt/telegraf"
@@ -400,6 +436,9 @@ expect:
   threadfin:
     instances:
       threadfin: "/opt/threadfin"
+  tika:
+    instances:
+      tika: ""
   tofa:
     instances:
       tofa: "/opt/tofa"
@@ -412,6 +451,9 @@ expect:
   tracearr:
     instances:
       tracearr: "/opt/tracearr"
+  traefik_robotstxt:
+    instances:
+      traefik-robotstxt: ""
   transmission:
     instances:
       transmission: "/opt/transmission"
@@ -433,9 +475,15 @@ expect:
   uptime_kuma:
     instances:
       uptime: "/opt/uptime"
+  varken:
+    instances:
+      varken: "/opt/varken"
   vaultwarden:
     instances:
       vaultwarden: "/opt/vaultwarden"
+  vnstat:
+    instances:
+      vnstat: ""
   watchstate:
     instances:
       watchstate: "/opt/watchstate"
