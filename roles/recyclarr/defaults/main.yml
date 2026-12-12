@@ -15,12 +15,51 @@
 # uses to send commands to it. Must be at least 32 characters.
 recyclarr_role_api_key: "{{ recyclarr_saltbox_facts.facts.api_key }}"
 
+# Sign-in for the web UI. The password must be 12 to 128 characters and the
+# username at most 64. Set the password to "" to turn this sign-in off, for
+# example when signing in through an OpenID Connect provider instead, which is
+# set up with the RECYCLARR_AUTH_OIDC_ variables in
+# recyclarr_role_docker_envs_custom.
+recyclarr_role_auth_username: "{{ user.name }}"
+recyclarr_role_auth_password: "{{ user.pass }}"
+
 ################################
 # Paths
 ################################
 
 recyclarr_role_paths_folders_list:
   - "{{ recyclarr_role_paths_location }}"
+
+################################
+# Web
+################################
+
+recyclarr_role_web_subdomain: "{{ recyclarr_name }}"
+recyclarr_role_web_domain: "{{ user.domain }}"
+recyclarr_role_web_port: "7982"
+recyclarr_role_web_url: "{{ lookup('role_web', role='recyclarr', scheme='https') }}"
+
+################################
+# DNS
+################################
+
+recyclarr_role_dns_record: "{{ lookup('role_var', '_web_subdomain', role='recyclarr') }}"
+recyclarr_role_dns_zone: "{{ lookup('role_var', '_web_domain', role='recyclarr') }}"
+recyclarr_role_dns_proxy: "{{ dns_proxied }}"
+
+################################
+# Traefik
+################################
+
+recyclarr_role_traefik_sso_middleware: "{{ traefik_default_sso_middleware }}"
+recyclarr_role_traefik_middleware_default: "{{ traefik_default_middleware }}"
+recyclarr_role_traefik_middleware_custom: ""
+recyclarr_role_traefik_middleware_default_api: "{{ traefik_default_middleware_api }}"
+recyclarr_role_traefik_middleware_custom_api: ""
+recyclarr_role_traefik_certresolver: "{{ traefik_default_certresolver }}"
+recyclarr_role_traefik_enabled: true
+recyclarr_role_traefik_api_enabled: true
+recyclarr_role_traefik_api_endpoint: "PathPrefix(`/api`)"
 
 ################################
 # Docker
@@ -39,6 +78,10 @@ recyclarr_role_docker_image: "{{ lookup('role_var', '_docker_image_repo', role='
 recyclarr_role_docker_envs_default:
   TZ: "{{ tz }}"
   RECYCLARR_API_KEY: "{{ lookup('role_var', '_api_key', role='recyclarr') }}"
+  RECYCLARR_AUTH_USERNAME: "{{ lookup('role_var', '_auth_username', role='recyclarr')
+                            if (lookup('role_var', '_auth_password', role='recyclarr') | length > 0)
+                            else omit }}"
+  RECYCLARR_AUTH_PASSWORD: "{{ lookup('role_var', '_auth_password', role='recyclarr', default=omit, default_if_empty=true) }}"
 recyclarr_role_docker_envs_custom: {}
 recyclarr_role_docker_envs: "{{ lookup('role_var', '_docker_envs_default', role='recyclarr')
                                 | combine(lookup('role_var', '_docker_envs_custom', role='recyclarr')) }}"
