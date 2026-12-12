@@ -1,8 +1,0 @@
-echo "**************************************************"
-echo "*                                                *"
-echo "*    Please use `sb update` instead of git to    *"
-echo "*    update Sandbox. The update script does      *"
-echo "*    other actions such as updating settings     *"
-echo "*    that may cause problems if skipped.         *"
-echo "*                                                *"
-echo "**************************************************"
