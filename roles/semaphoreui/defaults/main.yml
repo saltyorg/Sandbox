@@ -43,7 +43,7 @@ semaphoreui_role_postgres_paths_location: "{{ server_appdata_path }}/{{ semaphor
 ################################
 
 semaphoreui_role_paths_folders_list:
-  - "{{ server_appdata_path }}/{{ semaphoreui_role_paths_folder }}/playbooks"
+  - "{{ lookup('role_var', '_paths_location', role='semaphoreui') }}/playbooks"
 
 ################################
 # Web
