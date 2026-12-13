@@ -78,7 +78,7 @@ jobs:
       - name: Run Saltbox Linter
         uses: saltyorg/github-actions/saltbox-lint@v1.5.4
         with:
-          version: v0.3.1
+          version: v0.4.0
           working-directory: sandbox
         env:
           SALTBOX_LINT_SALTBOX_ROOT: ${{ github.workspace }}/saltbox
