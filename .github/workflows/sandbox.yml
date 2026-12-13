@@ -120,6 +120,7 @@ jobs:
       - uses: ./saltbox/.github/actions/setup-saltbox-uv
 
       - name: Install packages
+        id: packages
         working-directory: saltbox
         run: |
           uv python install --managed-python --no-bin "$(< .python-version)"
@@ -129,14 +130,39 @@ jobs:
       - name: Check that the defaults case lists every role with metadata
         run: saltbox/.venv/bin/python sandbox/scripts/check_conformance_roles.py
 
+      - name: Install sb
+        id: sb
+        uses: ./sandbox/.github/actions/install-sb
+
       # Saltbox's conformance runner checks Sandbox's role metadata against Saltbox's schema
       # and resolves Sandbox's cases with Sandbox's roles before Saltbox's, as a Sandbox run does.
-      - name: Resolve the role metadata corpus with Ansible
-        run: >-
-          saltbox/.venv/bin/python saltbox/schema/conformance/run.py
-          --saltbox saltbox --roles sandbox/roles
-          --ansible-playbook saltbox/.venv/bin/ansible-playbook
-          sandbox/.github/conformance/*.yml
+      # sb's half runs as root: as another user, sb relaunches itself through sudo, which keeps
+      # none of the SB_ variables the runners set. A skipped sb case fails the step.
+      - name: Resolve the role metadata corpus with Ansible and sb
+        run: |
+          set -o pipefail
+          sudo saltbox/.venv/bin/python saltbox/schema/conformance/run.py \
+            --saltbox saltbox --roles sandbox/roles \
+            --ansible-playbook saltbox/.venv/bin/ansible-playbook \
+            --sb --sb-binary /usr/local/bin/sb \
+            sandbox/.github/conformance/*.yml \
+            | tee "$RUNNER_TEMP/roles.log"
+          if grep -E "^SKIP .*\(sb\)|^sb's half skipped " "$RUNNER_TEMP/roles.log"; then
+            echo "::error::sb's half of the role metadata corpus skipped"
+            exit 1
+          fi
+
+      - name: Check the announcements corpus against the schema and sb
+        if: ${{ !cancelled() && steps.packages.outcome == 'success' && steps.sb.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          sudo saltbox/.venv/bin/python saltbox/schema/conformance/run_announcements.py \
+            --sb --sb-binary /usr/local/bin/sb \
+            | tee "$RUNNER_TEMP/announcements.log"
+          if grep -E "^SKIP .*\(sb\)|^sb's half skipped " "$RUNNER_TEMP/announcements.log"; then
+            echo "::error::sb's half of the announcements corpus skipped"
+            exit 1
+          fi
 
   check-entries:
     if: github.event_name == 'pull_request' || !(github.event_name == 'push' && github.actor == 'renovate[bot]')
@@ -184,6 +210,45 @@ jobs:
         run: |
           matrix=$(saltbox/.venv/bin/python .github/scripts/ci-role-matrix.py)
           echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
+
+  announcements-check:
+    if: github.event_name == 'pull_request' || !(github.event_name == 'push' && github.actor == 'renovate[bot]')
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install sb
+        uses: ./.github/actions/install-sb
+
+      - *resolve-saltbox-branch
+
+      - name: Install Dependencies
+        run: /usr/local/bin/sb setup -v -b "$SALTBOX_BRANCH" && /srv/ansible/venv/bin/ansible --version
+
+      # sb reads Sandbox at <server_appdata_path>/sandbox, /opt/sandbox by default.
+      - name: Symlink cloned repository to /opt/sandbox
+        run: sudo ln -s "$GITHUB_WORKSPACE" /opt/sandbox
+
+      # sb's commands run as root, and sudo keeps only the variables given on its command line.
+      - name: Refresh the tags cache
+        run: sudo SB_LOG_DIR="$RUNNER_TEMP/sb-log" /usr/local/bin/sb list --refresh
+
+      - name: Check announcements.yml with sb
+        run: |
+          set -o pipefail
+          sudo SB_LOG_DIR="$RUNNER_TEMP/sb-log" /usr/local/bin/sb announcements check \
+            /opt/sandbox/announcements.yml --repo sandbox --color never \
+            | tee "$RUNNER_TEMP/announcements-check.log"
+          if grep -F "migration tags not checked" "$RUNNER_TEMP/announcements-check.log"; then
+            echo "::error::sb checked no migration tags"
+            exit 1
+          fi
+
+      - name: Print sb's log
+        if: ${{ failure() }}
+        run: sudo cat "$RUNNER_TEMP/sb-log/sb.log"
 
   install:
     name: '${{ matrix.roles }}'
