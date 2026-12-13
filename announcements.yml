@@ -70,3 +70,36 @@ announcements:
       If Silo used an external PostgreSQL database through `silo_role_database_url`, keep that setting. The migration then moves only the application folders, and Silo keeps using that database. If `silo_role_database_url` points at the old `silo-postgres` container, remove it before migrating.
 
       For further assistance, join us in Discord.
+
+  - date: "2026-12-13"
+    title: "Breaking Changes: Renamed Rocket.Chat settings"
+    conditions:
+      - any:
+          - variable: rocketchat_mongodb_role_docker_image_tag
+          - variable: rocketchat_mongodb_role_docker_commands
+          - variable: rocketchat_mongodb_role_docker_volumes_custom
+          - variable: rocketchat_mongodb_role_paths_location
+    message: |
+      ## Renamed Rocket.Chat settings
+
+      The settings for Rocket.Chat's database have new names, and the old names no longer have any effect:
+
+      - `rocketchat_mongodb_role_docker_image_tag` is now `rocketchat_role_mongodb_docker_image_tag`
+      - `rocketchat_mongodb_role_docker_commands` is now `rocketchat_role_mongodb_docker_commands`
+      - `rocketchat_mongodb_role_docker_volumes_custom` is now `rocketchat_role_mongodb_docker_volumes_custom`
+      - `rocketchat_mongodb_role_paths_location` is now `rocketchat_role_mongodb_paths_location`
+
+      Rename the ones you use in `inventories/host_vars/localhost.yml`. Until you do, Sandbox stops at the start of each run and names the setting to rename.
+
+  - date: "2026-12-13"
+    title: "Recyclarr web interface"
+    conditions:
+      - role: recyclarr
+    message: |
+      ## Recyclarr web interface
+
+      The next time you run the Recyclarr role, Recyclarr gets a web interface at `recyclarr.` followed by your domain. Sign in with the user name and password from `accounts.yml`.
+
+      Recyclarr only accepts a password of 12 to 128 characters and a user name of at most 64. If yours don't fit, the role stops and says what to change. You can give Recyclarr its own with `recyclarr_role_auth_username` and `recyclarr_role_auth_password` in `inventories/host_vars/localhost.yml`.
+
+      Setting `recyclarr_role_auth_password: ""` turns off the password sign-in, for example when you sign in through an OpenID Connect provider instead. Without such a provider, nobody can then sign in to the web interface.
