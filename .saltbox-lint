@@ -8,5 +8,5 @@ mount_appdata:
     roles: ["code_server"]
     reason: "edits files anywhere in appdata"
 nonstandard_roles:
-  koito_migrate: "one-time migration role without metadata; its defaults read koito's keys, with fallbacks for older installs"
+  plex_meta_manager: "one-time migration role without metadata or defaults; reads the old user-set plex_meta_manager_name to move its folder to kometa"
   silo_migrate: "one-time migration role without metadata; its defaults read silo's keys, with fallbacks for older installs"
