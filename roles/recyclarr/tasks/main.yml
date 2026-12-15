@@ -29,9 +29,9 @@
 - name: Validate Recyclarr sign-in
   ansible.builtin.assert:
     that:
-      - (lookup('role_var', '_auth_password', role='recyclarr') | length == 0)
-        or ((lookup('role_var', '_auth_password', role='recyclarr') | length >= 12)
-        and (lookup('role_var', '_auth_password', role='recyclarr') | length <= 128)
+      - (lookup('role_var', '_auth_password', role='recyclarr') | string | length == 0)
+        or ((lookup('role_var', '_auth_password', role='recyclarr') | string | length >= 12)
+        and (lookup('role_var', '_auth_password', role='recyclarr') | string | length <= 128)
         and (lookup('role_var', '_auth_username', role='recyclarr') | length >= 1)
         and (lookup('role_var', '_auth_username', role='recyclarr') | length <= 64))
     fail_msg: >-
