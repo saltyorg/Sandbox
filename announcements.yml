@@ -89,7 +89,7 @@ announcements:
       - `rocketchat_mongodb_role_docker_volumes_custom` is now `rocketchat_role_mongodb_docker_volumes_custom`
       - `rocketchat_mongodb_role_paths_location` is now `rocketchat_role_mongodb_paths_location`
 
-      Rename the ones you use in `inventories/host_vars/localhost.yml`. Until you do, Sandbox stops at the start of each run and names the setting to rename.
+      Rename the ones you use in `inventories/host_vars/localhost.yml`. To see which ones you still use, run `sb validate-config`.
 
   - date: "2026-12-13"
     title: "Recyclarr web interface"
