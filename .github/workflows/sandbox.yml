@@ -27,15 +27,16 @@ jobs:
 
       # The SALTBOX_BRANCH_MAP repository variable holds a JSON object mapping
       # Sandbox branches to the Saltbox branch to test against, for example
-      # {"develop": "develop"}. Pull requests use their target branch, and
-      # unmapped branches use master.
+      # {"develop": "develop"}. Pull requests use their own branch's entry first,
+      # then their target branch's, and unmapped branches use master.
       - &resolve-saltbox-branch
         name: Resolve Saltbox branch
         env:
           SALTBOX_BRANCH_MAP: ${{ vars.SALTBOX_BRANCH_MAP || '{}' }}
+          HEAD_BRANCH: ${{ github.head_ref }}
           SANDBOX_BRANCH: ${{ github.base_ref || github.ref_name }}
         run: |
-          saltbox_branch=$(jq -r --arg branch "$SANDBOX_BRANCH" '.[$branch] // "master"' <<< "$SALTBOX_BRANCH_MAP")
+          saltbox_branch=$(jq -r --arg head "$HEAD_BRANCH" --arg branch "$SANDBOX_BRANCH" '(if $head == "" then null else .[$head] end) // .[$branch] // "master"' <<< "$SALTBOX_BRANCH_MAP")
           echo "SALTBOX_BRANCH=$saltbox_branch" >> "$GITHUB_ENV"
 
       - name: Checkout Saltbox repository
