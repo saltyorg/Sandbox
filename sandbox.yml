@@ -136,6 +136,7 @@
     - { role: rocketchat, tags: ['rocketchat'] }
     - { role: rutorrent, tags: ['rutorrent'] }
     - { role: sabthrottle, tags: ['sabthrottle'] }
+    - { role: scryer, tags: ['scryer'] }
     - { role: semaphoreui, tags: ['semaphoreui'] }
     - { role: shelfmark, tags: ['shelfmark'] }
     - { role: silo, tags: ['silo'] }
