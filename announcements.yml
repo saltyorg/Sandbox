@@ -103,3 +103,15 @@ announcements:
       Recyclarr only accepts a password of 12 to 128 characters and a user name of at most 64. If yours don't fit, the role stops and says what to change. You can give Recyclarr its own with `recyclarr_role_auth_username` and `recyclarr_role_auth_password` in `inventories/host_vars/localhost.yml`.
 
       Setting `recyclarr_role_auth_password: ""` turns off the password sign-in, for example when you sign in through an OpenID Connect provider instead. Without such a provider, nobody can then sign in to the web interface.
+
+  - date: "2026-12-15"
+    title: "ruTorrent: its own login"
+    conditions:
+      - file: "{appdata}/traefik/auth"
+      - role: "rutorrent"
+    message: |
+      ## ruTorrent login
+
+      ruTorrent's `/RPC` and WebDAV addresses now have their own login, instead of using the shared `/opt/traefik/auth` file. It still starts as your Saltbox username and password. The change takes effect the next time you run `sb install sandbox-rutorrent`.
+
+      If you added extra users to `/opt/traefik/auth` yourself, they no longer work for ruTorrent. To use a different login, set `rutorrent_role_traefik_basicauth_username` and `rutorrent_role_traefik_basicauth_password` in `inventories/host_vars/localhost.yml`.

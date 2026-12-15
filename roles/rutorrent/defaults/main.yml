@@ -175,7 +175,14 @@ rutorrent_role_webdav_dns_proxy: "{{ dns_proxied }}"
 rutorrent_role_traefik_sso_middleware: "{{ traefik_default_sso_middleware }}"
 rutorrent_role_traefik_middleware_default: "{{ traefik_default_middleware }}"
 rutorrent_role_traefik_middleware_custom: ""
-rutorrent_role_traefik_middleware_basicauth: "{{ rutorrent_name }}-auth,{{ traefik_default_middleware_api }}"
+# Asks for a login on ruTorrent's /RPC API and its WebDAV address, which skip
+# SSO.
+rutorrent_role_traefik_basicauth_api_enabled: true
+# Login for ruTorrent's /RPC API and WebDAV address. Changes take effect the
+# next time ruTorrent is installed.
+rutorrent_role_traefik_basicauth_username: "{{ user.name }}"
+rutorrent_role_traefik_basicauth_password: "{{ user.pass }}"
+rutorrent_role_traefik_middleware_basicauth: "{{ traefik_default_middleware_api }}"
 rutorrent_role_traefik_middleware_default_api: "{{ lookup('role_var', '_traefik_middleware_basicauth', role='rutorrent') }}"
 rutorrent_role_traefik_middleware_custom_api: ""
 rutorrent_role_traefik_certresolver: "{{ traefik_default_certresolver }}"
@@ -291,8 +298,7 @@ rutorrent_role_docker_volumes: "{{ lookup('role_var', '_docker_volumes_default',
                                    + lookup('role_var', '_docker_volumes_custom', role='rutorrent') }}"
 
 # Labels
-rutorrent_role_docker_labels_default:
-  - '{ "traefik.http.middlewares.{{ rutorrent_name }}-auth.basicauth.usersfile": "/etc/traefik/auth" }'
+rutorrent_role_docker_labels_default: {}
 rutorrent_role_docker_labels_webdav_template:
   - '{ "traefik.http.routers.{{ rutorrent_name }}-webdav-http.entrypoints": "{{ traefik_entrypoint_web }}" }'
   - '{ "traefik.http.routers.{{ rutorrent_name }}-webdav-http.service": "{{ rutorrent_name }}-webdav" }'
