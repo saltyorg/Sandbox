@@ -42,7 +42,7 @@
     tls_hostname: localhost
     state: absent
   loop:
-    - varken
+    - "{{ lookup('role_var', '_name', role='varken') }}"
     - telegraf
 
 - name: InfluxDB Role
@@ -84,7 +84,7 @@
 
 - name: Create and start varken container
   community.docker.docker_container:
-    name: varken
+    name: "{{ lookup('role_var', '_name', role='varken') }}"
     image: "ghcr.io/thezak48/varken:develop"
     pull: true
     command_handling: compatibility
@@ -100,7 +100,7 @@
     networks:
       - name: saltbox
         aliases:
-          - varken
+          - "{{ lookup('role_var', '_name', role='varken') }}"
     network_mode: "saltbox"
     networks_cli_compatible: true
     comparisons:
