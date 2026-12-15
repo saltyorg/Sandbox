@@ -77,10 +77,8 @@ scryer_role_docker_envs: "{{ lookup('role_var', '_docker_envs_default', role='sc
                              | combine(lookup('role_var', '_docker_envs_custom', role='scryer')) }}"
 
 # Volumes
-# /mnt is mounted as a whole so imports can hardlink from the download folders.
 scryer_role_docker_volumes_default:
   - "{{ lookup('role_var', '_paths_location', role='scryer') }}:/config"
-  - "/mnt:/mnt"
 scryer_role_docker_volumes_custom: []
 scryer_role_docker_volumes: "{{ lookup('role_var', '_docker_volumes_default', role='scryer')
                                 + lookup('role_var', '_docker_volumes_custom', role='scryer') }}"
