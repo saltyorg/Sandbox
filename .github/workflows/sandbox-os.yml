@@ -130,135 +130,20 @@ jobs:
           matrix=$(saltbox/.venv/bin/python .github/scripts/ci-role-matrix.py)
           echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
 
-  # Keep one matrix per OS: crossing all roles with both releases exceeds
-  # GitHub Actions' 256-job limit for a single matrix.
-  install-24:
-    name: '${{ matrix.roles }}-24.04'
-    runs-on: ubuntu-26.04
+  # Each OS calls the install workflow with its own role matrix: crossing all
+  # roles with every release in one matrix exceeds GitHub Actions' 256-job
+  # limit for a single matrix.
+  install:
+    name: install (${{ matrix.os }})
     needs: [ansible-lint, saltbox-lint, find-roles]
-    strategy: &install-strategy
-      matrix: ${{ fromJson(needs.find-roles.outputs.matrix) }}
+    strategy:
+      matrix:
+        os: ['24.04', '26.04']
       fail-fast: false
-    steps: &install-steps
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
-      - name: Check that port 443 is free (actions/runner-images#15496)
-        run: |
-          listeners="$(sudo ss -Hltnp 'sport = :443')"
-          if [ -n "$listeners" ]; then
-            printf '%s\n' "$listeners"
-            echo "::error title=Port 443 is taken::This runner already listens on port 443 (https://github.com/actions/runner-images/issues/15496), so Traefik can't start. Failing now so the job is retried."
-            exit 1
-          fi
-
-      - name: Install sb
-        uses: ./.github/actions/install-sb
-
-      - *resolve-saltbox-branch
-
-      - name: Install Dependencies
-        run: /usr/local/bin/sb setup -v -b "$SALTBOX_BRANCH" && /srv/ansible/venv/bin/ansible --version
-
-      - name: Chown /srv/git
-        run: sudo chown -R runner:runner /srv/git
-
-      - name: Print pip dependencies
-        run: cat /srv/git/saltbox/requirements/requirements-saltbox.txt
-
-      - name: Edit accounts.yml
-        run: cd /srv/git/saltbox && sed -i 's/seed/runner/g' accounts.yml
-
-      - name: Syntax Check
-        run: cd /srv/git/saltbox && sudo ansible-playbook saltbox.yml --syntax-check
-
-      - name: Create basic vars file
-        run: |
-          echo "continuous_integration: true" > /tmp/vars.yml
-          echo "server_appdata_path: /opt2" >> /tmp/vars.yml
-          sudo mkdir -p /opt2
-
-      - name: Create CI vars file
-        if: github.repository == 'saltyorg/Sandbox' && github.event.repository.fork == false
-        run: |
-          echo "dockerhub:" >> /tmp/vars.yml
-          echo "  token: ${{ secrets.DOCKERHUB_TOKEN }}" >> /tmp/vars.yml
-          echo "  user: ${{ secrets.DOCKERHUB_USERNAME }}" >> /tmp/vars.yml
-
-      - name: Install Saltbox Preinstall
-        run: cd /srv/git/saltbox && sudo /srv/ansible/venv/bin/ansible-playbook saltbox.yml --tags "preinstall" --skip-tags "settings" --extra-vars "@/tmp/vars.yml"
-
-      - name: Install Saltbox Core
-        run: cd /srv/git/saltbox && sudo ansible-playbook saltbox.yml --tags "core" --skip-tags "settings" --extra-vars "@/tmp/vars.yml"
-
-      - name: Install ${{ matrix.roles }}
-        run: sudo ansible-playbook sandbox.yml --tags "${{ matrix.roles }}" --skip-tags "settings" --extra-vars "@/tmp/vars.yml"
-
-      - name: Run Tree on app data folder
-        run: sudo tree -aug /opt2
-
-      - name: Inspect all Docker containers
-        run: |
-          echo "=== Inspecting all Docker containers ==="
-
-          # Get list of all containers (running and stopped)
-          ALL_CONTAINERS=$(docker ps -a -q)
-
-          if [ -z "$ALL_CONTAINERS" ]; then
-            echo "No containers found on this system"
-            exit 0
-          fi
-
-          echo "Found containers: $ALL_CONTAINERS"
-          echo ""
-
-          # Loop through each container and inspect it
-          for container_id in $ALL_CONTAINERS; do
-            echo "========================================="
-            echo "Inspecting container: $container_id"
-            echo "========================================="
-
-            # Get container name and status for better readability
-            CONTAINER_NAME=$(docker inspect --format='{{.Name}}' $container_id | sed 's/^\///')
-            CONTAINER_STATUS=$(docker inspect --format='{{.State.Status}}' $container_id)
-
-            echo "Container Name: $CONTAINER_NAME"
-            echo "Container Status: $CONTAINER_STATUS"
-            echo ""
-            echo "Full inspection details:"
-            echo "----------------------------------------"
-
-            # Print full inspection details
-            docker inspect $container_id
-
-            echo ""
-            echo "========================================="
-            echo ""
-          done
-
-          echo "=== Container inspection completed ==="
-
-      - name: Print all Docker container logs
-        if: always()
-        run: |
-          ALL_CONTAINERS=$(docker ps -a -q 2>/dev/null || true)
-
-          if [ -z "$ALL_CONTAINERS" ]; then
-            echo "No containers found on this system"
-            exit 0
-          fi
-
-          for container_id in $ALL_CONTAINERS; do
-            CONTAINER_NAME=$(docker inspect --format='{{.Name}}' "$container_id" 2>/dev/null | sed 's/^\///' || true)
-            CONTAINER_NAME=${CONTAINER_NAME:-$container_id}
-
-            echo "::group::Container logs: $CONTAINER_NAME ($container_id)"
-            docker logs --timestamps "$container_id" 2>&1 || true
-            echo "::endgroup::"
-          done
-
-  install-26:
-    name: '${{ matrix.roles }}-26.04'
-    runs-on: ubuntu-26.04
-    needs: [ansible-lint, saltbox-lint, find-roles]
-    strategy: *install-strategy
-    steps: *install-steps
+    uses: ./.github/workflows/sandbox-os-install.yml
+    with:
+      os: ${{ matrix.os }}
+      roles: ${{ needs.find-roles.outputs.matrix }}
+    secrets:
+      DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+      DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
