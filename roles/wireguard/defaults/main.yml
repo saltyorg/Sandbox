@@ -90,7 +90,7 @@ wireguard_role_docker_envs_default:
 wireguard_role_docker_envs_setup:
   INIT_ENABLED: "true"
   INIT_USERNAME: "{{ user.name }}"
-  INIT_PASSWORD: "{{ user.pass }}"
+  INIT_PASSWORD: "{{ user.pass | string }}"
   INIT_HOST: "{{ lookup('role_var', '_web_host', role='wireguard') }}"
   INIT_PORT: "{{ lookup('role_var', '_listen_port', role='wireguard') }}"
   INIT_DNS: "{{ lookup('role_var', '_dns', role='wireguard') }}"
