@@ -75,10 +75,10 @@ announcements:
     title: "Breaking Changes: Renamed Rocket.Chat settings"
     conditions:
       - any:
-          - variable: rocketchat_mongodb_role_docker_image_tag
-          - variable: rocketchat_mongodb_role_docker_commands
-          - variable: rocketchat_mongodb_role_docker_volumes_custom
-          - variable: rocketchat_mongodb_role_paths_location
+          - variable: "rocketchat_mongodb_role_docker_image_tag"
+          - variable: "rocketchat_mongodb_role_docker_commands"
+          - variable: "rocketchat_mongodb_role_docker_volumes_custom"
+          - variable: "rocketchat_mongodb_role_paths_location"
     message: |
       ## Renamed Rocket.Chat settings
 
@@ -94,7 +94,7 @@ announcements:
   - date: "2026-12-13"
     title: "Recyclarr web interface"
     conditions:
-      - role: recyclarr
+      - role: "recyclarr"
     message: |
       ## Recyclarr web interface
 
