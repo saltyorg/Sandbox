@@ -8,6 +8,13 @@
 #########################################################################
 ---
 ################################
+# Settings
+################################
+
+# Password for the code-server web page.
+code_server_role_web_password: "{{ user.pass }}"
+
+################################
 # Paths
 ################################
 
@@ -65,7 +72,7 @@ code_server_role_docker_image: "{{ lookup('role_var', '_docker_image_repo', role
 code_server_role_docker_envs_default:
   UMASK: "002"
   TZ: "{{ tz }}"
-  PASSWORD: "{{ user.pass }}"
+  PASSWORD: "{{ lookup('role_var', '_web_password', role='code_server') | string }}"
   DOCKER_USER: "{{ user.name }}"
 code_server_role_docker_envs_custom: {}
 code_server_role_docker_envs: "{{ lookup('role_var', '_docker_envs_default', role='code_server')

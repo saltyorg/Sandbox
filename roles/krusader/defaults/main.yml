@@ -8,6 +8,14 @@
 ##########################################################################
 ---
 ################################
+# Settings
+################################
+
+# Password for Krusader's web desktop. It must be at least 6 characters;
+# a shorter one leaves the desktop without a password.
+krusader_role_vnc_password: "{{ user.pass }}"
+
+################################
 # Docker Socket Proxy
 ################################
 
@@ -71,7 +79,7 @@ krusader_role_docker_envs_default:
   TZ: "{{ tz }}"
   PUID: "{{ uid }}"
   PGID: "{{ gid }}"
-  VNC_PASSWORD: "{{ user.pass }}"
+  VNC_PASSWORD: "{{ lookup('role_var', '_vnc_password', role='krusader') | string }}"
   DOCKER_HOST: "tcp://{{ krusader_name }}-docker-socket-proxy:2375"
   WEBPAGE_TITLE: "Krusader File Manager Web"
   TEMP_FOLDER: "/tmp"

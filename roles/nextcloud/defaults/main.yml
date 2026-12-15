@@ -11,6 +11,11 @@
 # Settings
 ################################
 
+# Login for the administrator created when Nextcloud is first installed.
+# Changing these later doesn't change the existing account.
+nextcloud_role_admin_username: "{{ user.name }}"
+nextcloud_role_admin_password: "{{ user.pass }}"
+
 nextcloud_role_data_directory: "/var/www/html/data"
 nextcloud_role_php_memory_limit: "512M"
 nextcloud_role_php_upload_limit: "512M"
@@ -69,8 +74,8 @@ nextcloud_role_docker_image: "{{ lookup('role_var', '_docker_image_repo', role='
 # Envs
 nextcloud_role_docker_envs_default:
   TZ: "{{ tz }}"
-  NEXTCLOUD_ADMIN_USER: "{{ user.name }}"
-  NEXTCLOUD_ADMIN_PASSWORD: "{{ user.pass }}"
+  NEXTCLOUD_ADMIN_USER: "{{ lookup('role_var', '_admin_username', role='nextcloud') | string }}"
+  NEXTCLOUD_ADMIN_PASSWORD: "{{ lookup('role_var', '_admin_password', role='nextcloud') | string }}"
   NEXTCLOUD_TRUSTED_DOMAINS: "{{ lookup('role_web', role='nextcloud') }}"
   NEXTCLOUD_DATA_DIR: "{{ lookup('role_var', '_data_directory', role='nextcloud') }}"
   MYSQL_DATABASE: "nextcloud"

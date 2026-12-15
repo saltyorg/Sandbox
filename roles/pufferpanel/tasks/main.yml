@@ -71,7 +71,7 @@
 - name: Create admin user
   community.docker.docker_container_exec:
     container: "{{ pufferpanel_name }}"
-    command: "/pufferpanel/bin/pufferpanel user add --admin --name {{ user.name }} --email {{ user.email }} --password {{ user.pass }}"
+    command: "/pufferpanel/bin/pufferpanel user add --admin --name {{ lookup('role_var', '_admin_username', role='pufferpanel') }} --email {{ lookup('role_var', '_admin_email', role='pufferpanel') }} --password {{ lookup('role_var', '_admin_password', role='pufferpanel') }}"
   register: pufferpanel_admin
   failed_when: (pufferpanel_admin.rc | default(1) != 0) or ('User added' not in (pufferpanel_admin.stdout | default('')))
   when: (not pufferpanel_config.stat.exists)

@@ -8,6 +8,13 @@
 ##########################################################################
 ---
 ################################
+# Settings
+################################
+
+# Password for LibreSpeed's statistics page.
+speedtest_role_stats_password: "{{ user.pass }}"
+
+################################
 # Paths
 ################################
 
@@ -72,7 +79,7 @@ speedtest_role_docker_envs_default:
   PUID: "{{ uid }}"
   PGID: "{{ gid }}"
   TZ: "{{ tz }}"
-  PASSWORD: "{{ user.pass }}"
+  PASSWORD: "{{ lookup('role_var', '_stats_password', role='speedtest') | string }}"
   DB_TYPE: "sqlite"
   DOCKER_MODS: "{{ 'ghcr.io/themepark-dev/theme.park:librespeed' if lookup('role_var', '_themepark_enabled', role='speedtest') else omit }}"
   TP_DOMAIN: "{{ lookup('role_var', '_themepark_domain', role='speedtest') }}"

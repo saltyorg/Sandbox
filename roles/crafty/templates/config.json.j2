@@ -1,4 +1,4 @@
 {
-	"username": "{{ user.name }}",
-	"password": "{{ user.pass }}"
+	"username": "{{ lookup('role_var', '_admin_username', role='crafty') }}",
+	"password": "{{ lookup('role_var', '_admin_password', role='crafty') }}"
 }

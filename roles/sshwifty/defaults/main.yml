@@ -8,6 +8,14 @@
 #########################################################################
 ---
 ################################
+# Settings
+################################
+
+# Shared key that unlocks the Sshwifty web page. Written to Sshwifty's
+# config only when it is first created; changing it later has no effect.
+sshwifty_role_shared_key: "{{ user.pass }}"
+
+################################
 # Paths
 ################################
 

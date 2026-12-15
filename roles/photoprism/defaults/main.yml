@@ -8,6 +8,14 @@
 ##########################################################################
 ---
 ################################
+# Settings
+################################
+
+# Password for PhotoPrism's admin account, set when PhotoPrism first starts.
+# It must be at least 8 characters. Changing it later has no effect.
+photoprism_role_admin_password: "{{ user.pass }}"
+
+################################
 # Paths
 ################################
 
@@ -66,7 +74,7 @@ photoprism_role_docker_image: "{{ lookup('role_var', '_docker_image_repo', role=
 
 # Envs
 photoprism_role_docker_envs_default:
-  PHOTOPRISM_ADMIN_PASSWORD: "{{ user.pass }}"
+  PHOTOPRISM_ADMIN_PASSWORD: "{{ lookup('role_var', '_admin_password', role='photoprism') | string }}"
   PHOTOPRISM_AUTH_MODE: "password"
   PHOTOPRISM_SITE_URL: "{{ lookup('role_var', '_web_url', role='photoprism') }}"
   PHOTOPRISM_ORIGINALS_LIMIT: "5000"

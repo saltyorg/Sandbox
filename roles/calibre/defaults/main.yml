@@ -8,6 +8,14 @@
 #########################################################################
 ---
 ################################
+# Settings
+################################
+
+# Login for Calibre's web desktop.
+calibre_role_web_username: "{{ user.name }}"
+calibre_role_web_password: "{{ user.pass }}"
+
+################################
 # Paths
 ################################
 
@@ -82,8 +90,8 @@ calibre_role_docker_envs_default:
   PUID: "{{ uid }}"
   PGID: "{{ gid }}"
   TZ: "{{ tz }}"
-  CUSTOM_USER: "{{ user.name }}"
-  PASSWORD: "{{ user.pass }}"
+  CUSTOM_USER: "{{ lookup('role_var', '_web_username', role='calibre') | string }}"
+  PASSWORD: "{{ lookup('role_var', '_web_password', role='calibre') | string }}"
   LIBRARYINTERNALPATH: "/library"
 calibre_role_docker_envs_custom: {}
 calibre_role_docker_envs: "{{ lookup('role_var', '_docker_envs_default', role='calibre')

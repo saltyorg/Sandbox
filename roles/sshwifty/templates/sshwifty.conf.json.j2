@@ -1,6 +1,6 @@
 {
     "HostName": "",
-    "SharedKey": "{{user.pass}}",
+    "SharedKey": "{{ lookup('role_var', '_shared_key', role='sshwifty') }}",
     "DialTimeout": 5,
     "Socks5": "",
     "Socks5User": "",

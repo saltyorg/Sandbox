@@ -10,6 +10,12 @@
 # Settings
 ################################
 
+# Web UI login written to qBittorrent's config when it is first installed.
+# Changing these later has no effect; change the login in qBittorrent's
+# settings instead.
+qbittorrentvpn_role_web_username: "{{ user.name }}"
+qbittorrentvpn_role_web_password: "{{ user.pass }}"
+
 qbittorrentvpn_log_level_daemon: info
 qbittorrentvpn_log_level_web: info
 qbittorrentvpn_name_servers: "84.200.69.80,1.1.1.1,84.200.70.40,1.0.0.1"
