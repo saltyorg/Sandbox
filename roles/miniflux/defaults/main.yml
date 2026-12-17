@@ -107,8 +107,8 @@ miniflux_role_docker_envs_default:
   DATABASE_URL: "{{ lookup('role_var', '_database_url', role='miniflux') }}"
   RUN_MIGRATIONS: "{{ lookup('role_var', '_run_migrations', role='miniflux') }}"
   CREATE_ADMIN: "{{ lookup('role_var', '_create_admin', role='miniflux') }}"
-  ADMIN_USERNAME: "{{ lookup('role_var', '_admin_username', role='miniflux') }}"
-  ADMIN_PASSWORD: "{{ lookup('role_var', '_admin_password', role='miniflux') }}"
+  ADMIN_USERNAME: "{{ lookup('role_var', '_admin_username', role='miniflux') | string }}"
+  ADMIN_PASSWORD: "{{ lookup('role_var', '_admin_password', role='miniflux') | string }}"
 miniflux_role_docker_envs_custom: {}
 miniflux_role_docker_envs: "{{ lookup('role_var', '_docker_envs_default', role='miniflux')
                                | combine(lookup('role_var', '_docker_envs_custom', role='miniflux')) }}"

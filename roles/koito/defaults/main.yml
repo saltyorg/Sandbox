@@ -96,8 +96,8 @@ koito_role_docker_image: "{{ lookup('role_var', '_docker_image_repo', role='koit
 # Envs
 koito_role_docker_envs_default:
   TZ: "{{ tz }}"
-  KOITO_DEFAULT_USERNAME: "{{ lookup('role_var', '_default_username', role='koito') }}"
-  KOITO_DEFAULT_PASSWORD: "{{ lookup('role_var', '_default_password', role='koito') }}"
+  KOITO_DEFAULT_USERNAME: "{{ lookup('role_var', '_default_username', role='koito') | string }}"
+  KOITO_DEFAULT_PASSWORD: "{{ lookup('role_var', '_default_password', role='koito') | string }}"
   KOITO_DEFAULT_THEME: "{{ lookup('role_var', '_default_theme', role='koito') }}"
   KOITO_LOGIN_GATE: "{{ lookup('role_var', '_login_gate', role='koito') }}"
   KOITO_BIND_ADDR: "{{ lookup('role_var', '_bind_addr', role='koito', default=omit, default_if_empty=true) }}"
