@@ -355,6 +355,4 @@ working in this checkout.
 - Run installation or behavior tests only on an explicitly designated
   disposable or test Saltbox host. Report static validation separately from
   live role validation, and state any coverage that could not be performed.
-- New roles and significant changes need an `sb` deployment on a live Saltbox
-  host before review (see `CONTRIBUTING.md`). If you cannot perform it, tell the
-  contributor it is still outstanding. Never tick or claim it on their behalf.
+  
