@@ -79,7 +79,7 @@ jobs:
           path: sandbox
 
       - name: Run Saltbox Linter
-        uses: saltyorg/github-actions/saltbox-lint@v1.5.4
+        uses: saltyorg/github-actions/saltbox-lint@v1.6.0
         with:
           version: v0.2.7
           working-directory: sandbox
