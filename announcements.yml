@@ -70,3 +70,23 @@ announcements:
       If Silo used an external PostgreSQL database through `silo_role_database_url`, keep that setting. The migration then moves only the application folders, and Silo keeps using that database. If `silo_role_database_url` points at the old `silo-postgres` container, remove it before migrating.
 
       For further assistance, join us in Discord.
+
+  - date: "2026-12-13"
+    title: "Breaking Changes: Renamed Rocket.Chat settings"
+    conditions:
+      - any:
+          - variable: "rocketchat_mongodb_role_docker_image_tag"
+          - variable: "rocketchat_mongodb_role_docker_commands"
+          - variable: "rocketchat_mongodb_role_docker_volumes_custom"
+          - variable: "rocketchat_mongodb_role_paths_location"
+    message: |
+      ## Renamed Rocket.Chat settings
+
+      The settings for Rocket.Chat's database have new names, and the old names no longer have any effect:
+
+      - `rocketchat_mongodb_role_docker_image_tag` is now `rocketchat_role_mongodb_docker_image_tag`
+      - `rocketchat_mongodb_role_docker_commands` is now `rocketchat_role_mongodb_docker_commands`
+      - `rocketchat_mongodb_role_docker_volumes_custom` is now `rocketchat_role_mongodb_docker_volumes_custom`
+      - `rocketchat_mongodb_role_paths_location` is now `rocketchat_role_mongodb_paths_location`
+
+      Rename the ones you use in `inventories/host_vars/localhost.yml`. To see which ones you still use, run `sb validate-config`.
