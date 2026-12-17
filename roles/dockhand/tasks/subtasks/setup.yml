@@ -71,8 +71,8 @@
         return_content: true
         body_format: json
         body:
-          username: "{{ user.name }}"
-          password: "{{ user.pass }}"
+          username: "{{ lookup('role_var', '_admin_username', role='dockhand') | string }}"
+          password: "{{ lookup('role_var', '_admin_password', role='dockhand') | string }}"
 
     - name: Create OIDC provider
       ansible.builtin.uri:

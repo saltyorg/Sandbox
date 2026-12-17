@@ -33,14 +33,14 @@
 
 - name: Post-Install | Settings | Generate Password Hash
   qbittorrent_passwd:
-    password: "{{ user.pass }}"
+    password: "{{ lookup('role_var', '_web_password', role='qbittorrentvpn') | string }}"
   register: qbittorrent_hashed_passwd
 
 - name: Post-Install | Settings | Set qBittorrent 'WebUI\Username'
   community.general.ini_file:
     section: Preferences
     option: WebUI\Username
-    value: '{{ user.name }}'
+    value: "{{ lookup('role_var', '_web_username', role='qbittorrentvpn') }}"
     path: "{{ lookup('role_var', '_paths_conf', role='qbittorrentvpn') }}"
     state: present
     owner: "{{ user.name }}"

@@ -8,6 +8,15 @@
 #########################################################################
 ---
 ################################
+# Settings
+################################
+
+# Login for the user Gotify creates on its first start. Changing these later
+# doesn't change the existing account.
+gotify_role_admin_username: "{{ user.name }}"
+gotify_role_admin_password: "{{ user.pass }}"
+
+################################
 # Paths
 ################################
 
@@ -63,8 +72,8 @@ gotify_role_docker_envs_default:
   PUID: "{{ uid }}"
   PGID: "{{ gid }}"
   TZ: "{{ tz }}"
-  GOTIFY_DEFAULTUSER_NAME: "{{ user.name }}"
-  GOTIFY_DEFAULTUSER_PASS: "{{ user.pass }}"
+  GOTIFY_DEFAULTUSER_NAME: "{{ lookup('role_var', '_admin_username', role='gotify') | string }}"
+  GOTIFY_DEFAULTUSER_PASS: "{{ lookup('role_var', '_admin_password', role='gotify') | string }}"
 gotify_role_docker_envs_custom: {}
 gotify_role_docker_envs: "{{ lookup('role_var', '_docker_envs_default', role='gotify')
                              | combine(lookup('role_var', '_docker_envs_custom', role='gotify')) }}"

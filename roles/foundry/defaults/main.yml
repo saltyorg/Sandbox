@@ -11,6 +11,10 @@
 # Settings
 ################################
 
+# Administrator key for Foundry's setup page. Used only when Foundry's
+# config is first created; changing it later has no effect.
+foundry_role_admin_key: "{{ user.pass }}"
+
 foundry_role_user: "your_foundryvtt_username"
 foundry_role_pass: "your_foundryvtt_password"
 foundry_role_app_key: "your_foundryvtt_license"
@@ -71,7 +75,7 @@ foundry_role_docker_image: "{{ lookup('role_var', '_docker_image_repo', role='fo
 # Envs
 foundry_role_docker_envs_default:
   FOUNDRY_HOSTNAME: "{{ foundry_name }}.{{ user.domain }}"
-  FOUNDRY_ADMIN_KEY: "{{ user.pass }}"
+  FOUNDRY_ADMIN_KEY: "{{ lookup('role_var', '_admin_key', role='foundry') | string }}"
   FOUNDRY_GID: "{{ gid }}"
   FOUNDRY_UID: "{{ uid }}"
   CONTAINER_PRESERVE_CONFIG: "true"

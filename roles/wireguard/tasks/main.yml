@@ -21,10 +21,10 @@
 
 - name: Validate password length
   ansible.builtin.fail:
-    msg: "Your password, defined in accounts.yml, needs to be at least 12 characters to work in this role."
+    msg: "wireguard_role_admin_password, which defaults to your accounts.yml password, needs to be at least 12 characters."
   when:
     - (not wireguard_db.stat.exists)
-    - (user.pass | string | length < 12)
+    - (lookup('role_var', '_admin_password', role='wireguard') | string | length < 12)
 
 - name: Remove existing Docker container
   ansible.builtin.include_tasks: "{{ resources_tasks_path }}/docker/remove_docker_container.yml"

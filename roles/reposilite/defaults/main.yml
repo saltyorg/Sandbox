@@ -9,6 +9,15 @@
 #########################################################################
 ---
 ################################
+# Settings
+################################
+
+# Name and secret of the manager token Reposilite creates each time it
+# starts.
+reposilite_role_token_name: "{{ user.name }}"
+reposilite_role_token_secret: "{{ user.pass }}"
+
+################################
 # Paths
 ################################
 
@@ -64,7 +73,7 @@ reposilite_role_docker_envs_default:
   TZ: "{{ tz }}"
   PUID: "{{ uid }}"
   PGID: "{{ gid }}"
-  REPOSILITE_OPTS: "--token {{ user.name }}:{{ user.pass }}"
+  REPOSILITE_OPTS: "--token {{ lookup('role_var', '_token_name', role='reposilite') }}:{{ lookup('role_var', '_token_secret', role='reposilite') }}"
 reposilite_role_docker_envs_custom: {}
 reposilite_role_docker_envs: "{{ lookup('role_var', '_docker_envs_default', role='reposilite')
                                  | combine(lookup('role_var', '_docker_envs_custom', role='reposilite')) }}"

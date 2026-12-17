@@ -8,6 +8,16 @@
 ##########################################################################
 ---
 ################################
+# Settings
+################################
+
+# Login for the administrator created when PufferPanel is first installed.
+# Changing these later doesn't change the existing account.
+pufferpanel_role_admin_username: "{{ user.name }}"
+pufferpanel_role_admin_email: "{{ user.email }}"
+pufferpanel_role_admin_password: "{{ user.pass }}"
+
+################################
 # Paths
 ################################
 

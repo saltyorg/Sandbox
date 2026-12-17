@@ -8,6 +8,15 @@
 ##########################################################################
 ---
 ################################
+# Settings
+################################
+
+# linkding creates this superuser when no user with this name exists.
+# Changing the password later doesn't change an existing account.
+linkding_role_admin_username: "{{ user.name }}"
+linkding_role_admin_password: "{{ user.pass }}"
+
+################################
 # Paths
 ################################
 
@@ -65,8 +74,8 @@ linkding_role_docker_envs_default:
   LD_CONTAINER_NAME: "{{ linkding_name }}"
   LD_HOST_PORT: "9090"
   LD_HOST_DATA_DIR: "./data"
-  LD_SUPERUSER_NAME: "{{ user.name }}"
-  LD_SUPERUSER_PASSWORD: "{{ user.pass }}"
+  LD_SUPERUSER_NAME: "{{ lookup('role_var', '_admin_username', role='linkding') | string }}"
+  LD_SUPERUSER_PASSWORD: "{{ lookup('role_var', '_admin_password', role='linkding') | string }}"
   LD_DISABLE_BACKGROUND_TASKS: "false"
   LD_DISABLE_URL_VALIDATION: "false"
   LD_ENABLE_AUTH_PROXY: "false"

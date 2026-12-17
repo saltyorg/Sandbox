@@ -11,6 +11,12 @@
 # Settings
 ################################
 
+# Login for the administrator created the first time you run the
+# `dockhand-oidc` tag, before Dockhand's authentication is on. Changing these
+# afterwards doesn't change the existing account.
+dockhand_role_admin_username: "{{ user.name }}"
+dockhand_role_admin_password: "{{ user.pass }}"
+
 # Enable PostgreSQL (false = SQLite)
 dockhand_role_postgres_deploy: true
 dockhand_role_database_url: ""

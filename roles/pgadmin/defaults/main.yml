@@ -8,6 +8,15 @@
 ##########################################################################
 ---
 ################################
+# Settings
+################################
+
+# Email and password for the account created when pgAdmin first starts.
+# Changing these later doesn't change the existing account.
+pgadmin_role_admin_email: "{{ user.email }}"
+pgadmin_role_admin_password: "{{ user.pass }}"
+
+################################
 # Web
 ################################
 
@@ -53,8 +62,8 @@ pgadmin_role_docker_image: "{{ lookup('role_var', '_docker_image_repo', role='pg
 
 # Envs
 pgadmin_role_docker_envs_default:
-  PGADMIN_DEFAULT_EMAIL: "{{ user.email }}"
-  PGADMIN_DEFAULT_PASSWORD: "{{ user.pass }}"
+  PGADMIN_DEFAULT_EMAIL: "{{ lookup('role_var', '_admin_email', role='pgadmin') | string }}"
+  PGADMIN_DEFAULT_PASSWORD: "{{ lookup('role_var', '_admin_password', role='pgadmin') | string }}"
 pgadmin_role_docker_envs_custom: {}
 pgadmin_role_docker_envs: "{{ lookup('role_var', '_docker_envs_default', role='pgadmin')
                               | combine(lookup('role_var', '_docker_envs_custom', role='pgadmin')) }}"

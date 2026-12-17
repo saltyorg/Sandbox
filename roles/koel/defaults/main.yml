@@ -8,6 +8,15 @@
 ##########################################################################
 ---
 ################################
+# Settings
+################################
+
+# Email and password for the administrator set up when Koel is first
+# installed. Changing these later doesn't change the existing account.
+koel_role_admin_email: "{{ user.email }}"
+koel_role_admin_password: "{{ user.pass }}"
+
+################################
 # Paths
 ################################
 

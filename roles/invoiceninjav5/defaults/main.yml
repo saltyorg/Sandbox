@@ -11,6 +11,11 @@
 # Settings
 ################################
 
+# Login for the account created when Invoice Ninja is first set up.
+# Changing these later doesn't change the existing account.
+invoiceninjav5_role_admin_email: "{{ user.email }}"
+invoiceninjav5_role_admin_password: "{{ user.pass }}"
+
 invoiceninjav5_overwrite_nginx_config: true
 invoiceninjav5_role_app_key: "base64:O1S3kAJEDgo92gPkXtxfdCJpoGShgKloUSdcaHMXmoY="
 
@@ -88,8 +93,8 @@ invoiceninjav5_role_docker_envs_default:
   PDF_GENERATOR: "hosted_ninja"
   IS_DOCKER: "true"
   PHANTOMJS_PDF_GENERATION: "false"
-  IN_USER_EMAIL: "{{ user.email }}"
-  IN_PASSWORD: "{{ user.pass }}"
+  IN_USER_EMAIL: "{{ lookup('role_var', '_admin_email', role='invoiceninjav5') | string }}"
+  IN_PASSWORD: "{{ lookup('role_var', '_admin_password', role='invoiceninjav5') | string }}"
 invoiceninjav5_role_docker_envs_custom: {}
 invoiceninjav5_role_docker_envs: "{{ lookup('role_var', '_docker_envs_default', role='invoiceninjav5')
                                      | combine(lookup('role_var', '_docker_envs_custom', role='invoiceninjav5')) }}"

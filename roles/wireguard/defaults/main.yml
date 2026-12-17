@@ -11,6 +11,12 @@
 # Settings
 ################################
 
+# Login for the account wg-easy creates when WireGuard is first installed.
+# The password must be at least 12 characters. Changing these later doesn't
+# change the existing account.
+wireguard_role_admin_username: "{{ user.name }}"
+wireguard_role_admin_password: "{{ user.pass }}"
+
 wireguard_role_listen_port: "51820"
 wireguard_role_dns: "1.1.1.1,8.8.8.8"
 
@@ -89,8 +95,8 @@ wireguard_role_docker_envs_default:
   WG_DEVICE: "eth0"
 wireguard_role_docker_envs_setup:
   INIT_ENABLED: "true"
-  INIT_USERNAME: "{{ user.name }}"
-  INIT_PASSWORD: "{{ user.pass | string }}"
+  INIT_USERNAME: "{{ lookup('role_var', '_admin_username', role='wireguard') | string }}"
+  INIT_PASSWORD: "{{ lookup('role_var', '_admin_password', role='wireguard') | string }}"
   INIT_HOST: "{{ lookup('role_var', '_web_host', role='wireguard') }}"
   INIT_PORT: "{{ lookup('role_var', '_listen_port', role='wireguard') }}"
   INIT_DNS: "{{ lookup('role_var', '_dns', role='wireguard') }}"

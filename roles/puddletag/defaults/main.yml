@@ -8,6 +8,14 @@
 #########################################################################
 ---
 ################################
+# Settings
+################################
+
+# Login for puddletag's web desktop.
+puddletag_role_web_username: "{{ user.name }}"
+puddletag_role_web_password: "{{ user.pass }}"
+
+################################
 # Paths
 ################################
 
@@ -64,8 +72,8 @@ puddletag_role_docker_envs_default:
   PGID: "{{ gid }}"
   TZ: "{{ tz }}"
   APPNAME: "{{ puddletag_name }}"
-  GUAC_USER: "{{ user.name }}"
-  GUAC_PASS: "{{ user.pass | hash('md5') }}"
+  GUAC_USER: "{{ lookup('role_var', '_web_username', role='puddletag') | string }}"
+  GUAC_PASS: "{{ lookup('role_var', '_web_password', role='puddletag') | string | hash('md5') }}"
 puddletag_role_docker_envs_custom: {}
 puddletag_role_docker_envs: "{{ lookup('role_var', '_docker_envs_default', role='puddletag')
                                 | combine(lookup('role_var', '_docker_envs_custom', role='puddletag')) }}"
