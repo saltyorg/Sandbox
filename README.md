@@ -1,9 +1,10 @@
-# Saltbox Sandbox Repo
+# Saltbox Community Repo
+
 [![Discord](https://img.shields.io/discord/853755447970758686)](https://discord.gg/ugfKXpFND8)
 [![CI](https://github.com/saltyorg/Sandbox/actions/workflows/sandbox.yml/badge.svg)](https://github.com/saltyorg/Sandbox/actions/workflows/sandbox.yml)
 [![License:](https://img.shields.io/github/license/saltyorg/Sandbox)](LICENSE.md)
 
-Sandbox Repository for Unofficial Saltbox Add-ons
+Repository for unofficial Saltbox add-ons (roles)
 
 Roles may get moved to the main repo if they become officially maintained.
 
@@ -15,18 +16,23 @@ Roles may get moved to the main repo if they become officially maintained.
 
 - [Sandbox](https://docs.saltbox.dev/reference/modules/sandbox)
 
+### Support
+
+Need help? General support is provided on our [Discord](https://discord.gg/ugfKXpFND8).
+
+Please open an issue here for the following concerns:
+
+- a new role or role enhancement (multiple instances, exposing new settings, etc.) request;
+- adding an endpoint to the SSO whitelist request
+- flagging a significant upstream change that calls for a role update;
+- reporting an in use app or Docker image that has been retired.
+
 ### Contributing
 
-Be aware that Sandbox is not a catch-all space for self-hosted software. Given the large number of existing roles, we are selective about new submissions.
+Read the [contributing guidelines](CONTRIBUTING.md) before opening a pull request.
 
-Before opening a pull request for a new role, make sure it meets these criteria:
-
-- The role aligns with Saltbox's purpose: media acquisition, collection, delivery, and server administration.
-- The role addresses a genuine need from Saltbox users. We encourage opening an issue first, or creating a poll in our Discord server, to gauge community interest.
-- The role targets an established project with active maintenance, solid documentation, and broad community adoption.
-- The role is written and understood by a human. Please don't submit a role generated wholesale by AI.
-
-Need guidance on building a role? Feel free to join our Discord's _#development_ channel—we're glad to help.
+> [!TIP]
+> New to Saltbox role development? [Here](https://github.com/saltyorg/saltbox_mod#usage)'s a good place to start. For guidance on coding specifics, you are welcome to join our [Discord](https://discord.gg/ugfKXpFND8) and ask in _#development_.
 
 ### Requesting a new app
 

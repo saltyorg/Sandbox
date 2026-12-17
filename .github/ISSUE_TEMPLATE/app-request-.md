@@ -6,6 +6,8 @@ labels: AppRequest
 
 ---
 
+Check the app against the [contributing guidelines](https://github.com/saltyorg/Sandbox/blob/master/CONTRIBUTING.md) first.
+
 # App name
 
 **What does it do? Why? Please describe.**
@@ -22,8 +24,8 @@ A clear and concise description of what the app does
 
 ## What are you willing to do to help?
 
-- [ ] I will you help with making docs if this gets picked up.
-- [ ] I will you help with testing.
+- [ ] I will help with making docs if this gets picked up.
+- [ ] I will help with testing.
 - [ ] Other things:
 
 ## Anything else you would like to add.

@@ -5,8 +5,8 @@ working in this checkout.
 
 ## Before adding or changing a role
 
-- Before creating a role, read and follow the contribution criteria in
-  `README.md` and the new-role requirements in
+- Before adding or changing a role, read and follow `CONTRIBUTING.md`. For a
+  new role, also complete the new-role requirements in
   `.github/PULL_REQUEST_TEMPLATE.md`.
 - Derive patterns from current, actively deployed roles. Deprecated, migration,
   alias, and `No CI` roles are exceptions and must not be used as templates for
@@ -355,3 +355,6 @@ working in this checkout.
 - Run installation or behavior tests only on an explicitly designated
   disposable or test Saltbox host. Report static validation separately from
   live role validation, and state any coverage that could not be performed.
+- New roles and significant changes need an `sb` deployment on a live Saltbox
+  host before review (see `CONTRIBUTING.md`). If you cannot perform it, tell the
+  contributor it is still outstanding. Never tick or claim it on their behalf.

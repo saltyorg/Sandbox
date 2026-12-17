@@ -1,3 +1,5 @@
+Please read the [contributing guidelines](https://github.com/saltyorg/Sandbox/blob/master/CONTRIBUTING.md) first.
+
 ## Description
 
 For a new role, please include:
