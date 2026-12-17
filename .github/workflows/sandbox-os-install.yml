@@ -1,0 +1,151 @@
+name: CI - Every OS - Install
+
+on:
+  workflow_call:
+    inputs:
+      os:
+        description: Ubuntu release to install on, such as 24.04.
+        required: true
+        type: string
+      roles:
+        description: Role matrix JSON from .github/scripts/ci-role-matrix.py.
+        required: true
+        type: string
+    secrets:
+      DOCKERHUB_TOKEN:
+        required: false
+      DOCKERHUB_USERNAME:
+        required: false
+
+jobs:
+  install:
+    name: '${{ matrix.roles }}-${{ inputs.os }}'
+    runs-on: ubuntu-${{ inputs.os }}
+    strategy:
+      matrix: ${{ fromJson(inputs.roles) }}
+      fail-fast: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Check that port 443 is free (actions/runner-images#15496)
+        run: |
+          listeners="$(sudo ss -Hltnp 'sport = :443')"
+          if [ -n "$listeners" ]; then
+            printf '%s\n' "$listeners"
+            echo "::error title=Port 443 is taken::This runner already listens on port 443 (https://github.com/actions/runner-images/issues/15496), so Traefik can't start. Failing now so the job is retried."
+            exit 1
+          fi
+
+      - name: Install sb
+        uses: ./.github/actions/install-sb
+
+      # The SALTBOX_BRANCH_MAP repository variable holds a JSON object mapping
+      # Sandbox branches to the Saltbox branch to test against, for example
+      # {"develop": "develop"}. Unmapped branches use master.
+      - name: Resolve Saltbox branch
+        env:
+          SALTBOX_BRANCH_MAP: ${{ vars.SALTBOX_BRANCH_MAP || '{}' }}
+          SANDBOX_BRANCH: ${{ github.ref_name }}
+        run: |
+          saltbox_branch=$(jq -r --arg branch "$SANDBOX_BRANCH" '.[$branch] // "master"' <<< "$SALTBOX_BRANCH_MAP")
+          echo "SALTBOX_BRANCH=$saltbox_branch" >> "$GITHUB_ENV"
+
+      - name: Install Dependencies
+        run: /usr/local/bin/sb setup -v -b "$SALTBOX_BRANCH" && /srv/ansible/venv/bin/ansible --version
+
+      - name: Chown /srv/git
+        run: sudo chown -R runner:runner /srv/git
+
+      - name: Print pip dependencies
+        run: cat /srv/git/saltbox/requirements/requirements-saltbox.txt
+
+      - name: Edit accounts.yml
+        run: cd /srv/git/saltbox && sed -i 's/seed/runner/g' accounts.yml
+
+      - name: Syntax Check
+        run: cd /srv/git/saltbox && sudo ansible-playbook saltbox.yml --syntax-check
+
+      - name: Create basic vars file
+        run: |
+          echo "continuous_integration: true" > /tmp/vars.yml
+          echo "server_appdata_path: /opt2" >> /tmp/vars.yml
+          sudo mkdir -p /opt2
+
+      - name: Create CI vars file
+        if: github.repository == 'saltyorg/Sandbox' && github.event.repository.fork == false
+        run: |
+          echo "dockerhub:" >> /tmp/vars.yml
+          echo "  token: ${{ secrets.DOCKERHUB_TOKEN }}" >> /tmp/vars.yml
+          echo "  user: ${{ secrets.DOCKERHUB_USERNAME }}" >> /tmp/vars.yml
+
+      - name: Install Saltbox Preinstall
+        run: cd /srv/git/saltbox && sudo /srv/ansible/venv/bin/ansible-playbook saltbox.yml --tags "preinstall" --skip-tags "settings" --extra-vars "@/tmp/vars.yml"
+
+      - name: Install Saltbox Core
+        run: cd /srv/git/saltbox && sudo ansible-playbook saltbox.yml --tags "core" --skip-tags "settings" --extra-vars "@/tmp/vars.yml"
+
+      - name: Install ${{ matrix.roles }}
+        run: sudo ansible-playbook sandbox.yml --tags "${{ matrix.roles }}" --skip-tags "settings" --extra-vars "@/tmp/vars.yml"
+
+      - name: Run Tree on app data folder
+        run: sudo tree -aug /opt2
+
+      - name: Inspect all Docker containers
+        run: |
+          echo "=== Inspecting all Docker containers ==="
+
+          # Get list of all containers (running and stopped)
+          ALL_CONTAINERS=$(docker ps -a -q)
+
+          if [ -z "$ALL_CONTAINERS" ]; then
+            echo "No containers found on this system"
+            exit 0
+          fi
+
+          echo "Found containers: $ALL_CONTAINERS"
+          echo ""
+
+          # Loop through each container and inspect it
+          for container_id in $ALL_CONTAINERS; do
+            echo "========================================="
+            echo "Inspecting container: $container_id"
+            echo "========================================="
+
+            # Get container name and status for better readability
+            CONTAINER_NAME=$(docker inspect --format='{{.Name}}' $container_id | sed 's/^\///')
+            CONTAINER_STATUS=$(docker inspect --format='{{.State.Status}}' $container_id)
+
+            echo "Container Name: $CONTAINER_NAME"
+            echo "Container Status: $CONTAINER_STATUS"
+            echo ""
+            echo "Full inspection details:"
+            echo "----------------------------------------"
+
+            # Print full inspection details
+            docker inspect $container_id
+
+            echo ""
+            echo "========================================="
+            echo ""
+          done
+
+          echo "=== Container inspection completed ==="
+
+      - name: Print all Docker container logs
+        if: always()
+        run: |
+          ALL_CONTAINERS=$(docker ps -a -q 2>/dev/null || true)
+
+          if [ -z "$ALL_CONTAINERS" ]; then
+            echo "No containers found on this system"
+            exit 0
+          fi
+
+          for container_id in $ALL_CONTAINERS; do
+            CONTAINER_NAME=$(docker inspect --format='{{.Name}}' "$container_id" 2>/dev/null | sed 's/^\///' || true)
+            CONTAINER_NAME=${CONTAINER_NAME:-$container_id}
+
+            echo "::group::Container logs: $CONTAINER_NAME ($container_id)"
+            docker logs --timestamps "$container_id" 2>&1 || true
+            echo "::endgroup::"
+          done
