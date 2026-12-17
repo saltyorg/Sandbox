@@ -61,6 +61,9 @@
     force: true
   when: lookup('role_var', '_traefik_enabled', role='cockpit')
 
+- name: Basic auth file
+  ansible.builtin.include_tasks: "{{ resources_tasks_path }}/traefik/basicauth_file.yml"
+
 - name: "Import Systemd Tasks"
   ansible.builtin.include_tasks: "subtasks/systemd.yml"
 
