@@ -8,12 +8,6 @@
 ##########################################################################
 ---
 ################################
-# Basics
-################################
-
-foundry_name: foundry
-
-################################
 # Settings
 ################################
 
@@ -25,12 +19,10 @@ foundry_role_app_key: "your_foundryvtt_license"
 # Paths
 ################################
 
-foundry_role_paths_folder: "{{ foundry_name }}"
-foundry_role_paths_location: "{{ server_appdata_path }}/{{ foundry_role_paths_folder }}"
 foundry_role_paths_folders_list:
-  - "{{ foundry_role_paths_location }}"
-  - "{{ foundry_role_paths_location }}/data"
-  - "{{ foundry_role_paths_location }}/container_cache"
+  - "{{ lookup('role_var', '_paths_location', role='foundry') }}"
+  - "{{ lookup('role_var', '_paths_location', role='foundry') }}/data"
+  - "{{ lookup('role_var', '_paths_location', role='foundry') }}/container_cache"
 
 ################################
 # Web

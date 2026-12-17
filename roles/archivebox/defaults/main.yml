@@ -8,19 +8,11 @@
 #########################################################################
 ---
 ################################
-# Basics
-################################
-
-archivebox_name: archivebox
-
-################################
 # Paths
 ################################
 
-archivebox_role_paths_folder: "{{ archivebox_name }}"
-archivebox_role_paths_location: "{{ server_appdata_path }}/{{ archivebox_role_paths_folder }}"
 archivebox_role_paths_folders_list:
-  - "{{ archivebox_role_paths_location }}"
+  - "{{ lookup('role_var', '_paths_location', role='archivebox') }}"
 
 ################################
 # Web

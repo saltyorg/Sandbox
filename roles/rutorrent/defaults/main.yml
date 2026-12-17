@@ -8,12 +8,6 @@
 ##########################################################################
 ---
 ################################
-# Basics
-################################
-
-rutorrent_instances: ["rutorrent"]
-
-################################
 # Settings
 ################################
 
@@ -138,15 +132,13 @@ rutorrent_role_ru_locale: ""
 # Paths
 ################################
 
-rutorrent_role_paths_folder: "rtorrent-{{ rutorrent_name }}"
-rutorrent_role_paths_location: "{{ server_appdata_path }}/{{ rutorrent_role_paths_folder }}"
 rutorrent_role_paths_downloads_location: "{{ downloads_root_path }}/{{ rutorrent_role_paths_folder }}"
 rutorrent_role_paths_downloads_complete_location: "{{ rutorrent_role_paths_downloads_location }}/complete"
 rutorrent_role_paths_folders_list:
-  - "{{ rutorrent_role_paths_location }}/rtorrent"
-  - "{{ rutorrent_role_paths_location }}/rutorrent/plugins-conf"
-  - "{{ rutorrent_role_paths_location }}/rutorrent/plugins"
-  - "{{ rutorrent_role_paths_location }}/rutorrent/themes"
+  - "{{ lookup('role_var', '_paths_location', role='rutorrent') }}/rtorrent"
+  - "{{ lookup('role_var', '_paths_location', role='rutorrent') }}/rutorrent/plugins-conf"
+  - "{{ lookup('role_var', '_paths_location', role='rutorrent') }}/rutorrent/plugins"
+  - "{{ lookup('role_var', '_paths_location', role='rutorrent') }}/rutorrent/themes"
   - "{{ rutorrent_role_paths_downloads_complete_location }}"
 
 ################################

@@ -8,12 +8,6 @@
 ##########################################################################
 ---
 ################################
-# Basics
-################################
-
-karakeep_name: karakeep
-
-################################
 # Container Dependant Variables
 ################################
 
@@ -26,10 +20,8 @@ karakeep_chrome_port: "9222"
 # Paths
 ################################
 
-karakeep_role_paths_folder: "{{ karakeep_name }}"
-karakeep_role_paths_location: "{{ server_appdata_path }}/{{ karakeep_role_paths_folder }}"
 karakeep_role_paths_folders_list:
-  - "{{ karakeep_role_paths_location }}"
+  - "{{ lookup('role_var', '_paths_location', role='karakeep') }}"
 
 ################################
 # Web

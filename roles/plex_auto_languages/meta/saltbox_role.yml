@@ -1,0 +1,7 @@
+---
+schema: 1
+instances:
+  single: "plex-auto-languages"
+paths:
+  folder: "{name}"
+  location: "{appdata}/{folder}"

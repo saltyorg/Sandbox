@@ -1,0 +1,7 @@
+---
+schema: 1
+instances:
+  single: "flaresolverr"
+paths:
+  folder: "{name}"
+  location: "{appdata}/{folder}"

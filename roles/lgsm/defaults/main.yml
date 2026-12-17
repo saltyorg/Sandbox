@@ -8,19 +8,11 @@
 ########################################################################
 ---
 ################################
-# Basics
-################################
-
-lgsm_instances: []
-
-################################
 # Paths
 ################################
 
-lgsm_role_paths_folder: "{{ lgsm_name }}"
-lgsm_role_paths_location: "{{ server_appdata_path }}/{{ lgsm_role_paths_folder }}"
 lgsm_role_paths_folders_list:
-  - "{{ lgsm_role_paths_location }}"
+  - "{{ lookup('role_var', '_paths_location', role='lgsm') }}"
 
 ################################
 # Web

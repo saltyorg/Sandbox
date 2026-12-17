@@ -8,20 +8,12 @@
 ##########################################################################
 ---
 ################################
-# Basics
-################################
-
-dashy_name: dashy
-
-################################
 # Paths
 ################################
 
-dashy_role_paths_folder: "{{ dashy_name }}"
-dashy_role_paths_location: "{{ server_appdata_path }}/{{ dashy_role_paths_folder }}"
 dashy_role_paths_folders_list:
-  - "{{ dashy_role_paths_location }}"
-dashy_role_paths_config_location: "{{ dashy_role_paths_location }}/conf.yml"
+  - "{{ lookup('role_var', '_paths_location', role='dashy') }}"
+dashy_role_paths_config_location: "{{ lookup('role_var', '_paths_location', role='dashy') }}/conf.yml"
 
 ################################
 # Web

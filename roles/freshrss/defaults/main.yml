@@ -8,19 +8,11 @@
 ##########################################################################
 ---
 ################################
-# Basics
-################################
-
-freshrss_name: freshrss
-
-################################
 # Paths
 ################################
 
-freshrss_role_paths_folder: "{{ freshrss_name }}"
-freshrss_role_paths_location: "{{ server_appdata_path }}/{{ freshrss_role_paths_folder }}"
 freshrss_role_paths_folders_list:
-  - "{{ freshrss_role_paths_location }}"
+  - "{{ lookup('role_var', '_paths_location', role='freshrss') }}"
 
 ################################
 # Web

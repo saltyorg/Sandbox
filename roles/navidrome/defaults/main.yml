@@ -8,19 +8,11 @@
 ##########################################################################
 ---
 ################################
-# Basics
-################################
-
-navidrome_name: navidrome
-
-################################
 # Paths
 ################################
 
-navidrome_role_paths_folder: "{{ navidrome_name }}"
-navidrome_role_paths_location: "{{ server_appdata_path }}/{{ navidrome_role_paths_folder }}"
 navidrome_role_paths_folders_list:
-  - "{{ navidrome_role_paths_location }}"
+  - "{{ lookup('role_var', '_paths_location', role='navidrome') }}"
 
 ################################
 # Web

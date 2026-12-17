@@ -8,23 +8,15 @@
 #########################################################################
 ---
 ################################
-# Basics
-################################
-
-stash_name: stash
-
-################################
 # Paths
 ################################
 
-stash_role_paths_folder: "{{ stash_name }}"
-stash_role_paths_location: "{{ server_appdata_path }}/{{ stash_role_paths_folder }}"
 stash_role_paths_folders_list:
-  - "{{ stash_role_paths_location }}"
-  - "{{ stash_role_paths_location }}/config"
-  - "{{ stash_role_paths_location }}/metadata"
-  - "{{ stash_role_paths_location }}/cache"
-  - "{{ stash_role_paths_location }}/generated"
+  - "{{ lookup('role_var', '_paths_location', role='stash') }}"
+  - "{{ lookup('role_var', '_paths_location', role='stash') }}/config"
+  - "{{ lookup('role_var', '_paths_location', role='stash') }}/metadata"
+  - "{{ lookup('role_var', '_paths_location', role='stash') }}/cache"
+  - "{{ lookup('role_var', '_paths_location', role='stash') }}/generated"
   - "/mnt/unionfs/Media/Adult"
 
 ################################

@@ -1,0 +1,7 @@
+---
+schema: 1
+instances:
+  multi: ["minecraft"]
+paths:
+  folder: "minecraft"
+  location: "{appdata}/{folder}"

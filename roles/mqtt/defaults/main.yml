@@ -8,22 +8,14 @@
 ##########################################################################
 ---
 ################################
-# Basics
-################################
-
-mqtt_name: mqtt
-
-################################
 # Paths
 ################################
 
-mqtt_role_paths_folder: "{{ mqtt_name }}"
-mqtt_role_paths_location: "{{ server_appdata_path }}/{{ mqtt_role_paths_folder }}"
-mqtt_role_paths_config_location: "{{ mqtt_role_paths_location }}/config/mosquitto.conf"
+mqtt_role_paths_config_location: "{{ lookup('role_var', '_paths_location', role='mqtt') }}/config/mosquitto.conf"
 mqtt_role_paths_folders_list:
-  - "{{ mqtt_role_paths_location }}/config"
-  - "{{ mqtt_role_paths_location }}/data"
-  - "{{ mqtt_role_paths_location }}/log"
+  - "{{ lookup('role_var', '_paths_location', role='mqtt') }}/config"
+  - "{{ lookup('role_var', '_paths_location', role='mqtt') }}/data"
+  - "{{ lookup('role_var', '_paths_location', role='mqtt') }}/log"
 
 ################################
 # Docker

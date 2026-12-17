@@ -8,19 +8,11 @@
 #########################################################################
 ---
 ################################
-# Basics
-################################
-
-bookstack_name: bookstack
-
-################################
 # Paths
 ################################
 
-bookstack_role_paths_folder: "{{ bookstack_name }}"
-bookstack_role_paths_location: "{{ server_appdata_path }}/{{ bookstack_role_paths_folder }}"
 bookstack_role_paths_folders_list:
-  - "{{ bookstack_role_paths_location }}"
+  - "{{ lookup('role_var', '_paths_location', role='bookstack') }}"
 
 ################################
 # Web

@@ -7,20 +7,12 @@
 #########################################################################
 ---
 ################################
-# Basics
-################################
-
-rflood_instances: ["rflood"]
-
-################################
 # Paths
 ################################
 
-rflood_role_paths_folder: "{{ rflood_name }}"
-rflood_role_paths_location: "{{ server_appdata_path }}/{{ rflood_role_paths_folder }}"
 rflood_role_paths_downloads_location: "{{ downloads_torrents_path }}/{{ rflood_role_paths_folder }}"
 rflood_role_paths_folders_list:
-  - "{{ rflood_role_paths_location }}"
+  - "{{ lookup('role_var', '_paths_location', role='rflood') }}"
   - "{{ rflood_role_paths_downloads_location }}"
   - "{{ rflood_role_paths_downloads_location }}/completed"
   - "{{ rflood_role_paths_downloads_location }}/incoming"
@@ -28,7 +20,7 @@ rflood_role_paths_folders_list:
   - "{{ rflood_role_paths_downloads_location }}/torrents"
 
 # Config files
-rflood_role_paths_rtorrent_rc_location: "{{ rflood_role_paths_location }}/rtorrent.rc"
+rflood_role_paths_rtorrent_rc_location: "{{ lookup('role_var', '_paths_location', role='rflood') }}/rtorrent.rc"
 
 ################################
 # Web

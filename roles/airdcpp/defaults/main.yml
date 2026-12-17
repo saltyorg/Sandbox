@@ -8,19 +8,11 @@
 ##########################################################################
 ---
 ################################
-# Basics
-################################
-
-airdcpp_name: airdcpp
-
-################################
 # Paths
 ################################
 
-airdcpp_role_paths_folder: "{{ airdcpp_name }}"
-airdcpp_role_paths_location: "{{ server_appdata_path }}/{{ airdcpp_role_paths_folder }}"
 airdcpp_role_paths_folders_list:
-  - "{{ airdcpp_role_paths_location }}"
+  - "{{ lookup('role_var', '_paths_location', role='airdcpp') }}"
   - "{{ server_local_folder_path }}/downloads/airdcpp"
   - "{{ server_local_folder_path }}/downloads/airdcpp/Movies"
   - "{{ server_local_folder_path }}/downloads/airdcpp/TV"

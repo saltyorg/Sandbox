@@ -8,19 +8,11 @@
 ##########################################################################
 ---
 ################################
-# Basics
-################################
-
-heimdall_name: heimdall
-
-################################
 # Paths
 ################################
 
-heimdall_role_paths_folder: "{{ heimdall_name }}"
-heimdall_role_paths_location: "{{ server_appdata_path }}/{{ heimdall_role_paths_folder }}"
 heimdall_role_paths_folders_list:
-  - "{{ heimdall_role_paths_location }}"
+  - "{{ lookup('role_var', '_paths_location', role='heimdall') }}"
 
 ################################
 # Web

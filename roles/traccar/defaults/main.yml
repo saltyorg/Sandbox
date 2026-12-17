@@ -8,12 +8,6 @@
 ##########################################################################
 ---
 ################################
-# Basics
-################################
-
-traccar_name: traccar
-
-################################
 # Settings
 ################################
 
@@ -52,11 +46,9 @@ traccar_role_postgres_docker_envs:
 # Paths
 ################################
 
-traccar_role_paths_folder: "{{ traccar_name }}"
-traccar_role_paths_location: "{{ server_appdata_path }}/{{ traccar_role_paths_folder }}"
 traccar_role_paths_folders_list:
-  - "{{ traccar_role_paths_location }}"
-  - "{{ traccar_role_paths_location }}/logs"
+  - "{{ lookup('role_var', '_paths_location', role='traccar') }}"
+  - "{{ lookup('role_var', '_paths_location', role='traccar') }}/logs"
 
 ################################
 # Web

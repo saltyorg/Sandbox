@@ -8,19 +8,11 @@
 ##########################################################################
 ---
 ################################
-# Basics
-################################
-
-profilarr_name: profilarr
-
-################################
 # Paths
 ################################
 
-profilarr_role_paths_folder: "{{ profilarr_name }}"
-profilarr_role_paths_location: "{{ server_appdata_path }}/{{ profilarr_role_paths_folder }}"
 profilarr_role_paths_folders_list:
-  - "{{ profilarr_role_paths_location }}"
+  - "{{ lookup('role_var', '_paths_location', role='profilarr') }}"
 
 ################################
 # Web

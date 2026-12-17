@@ -8,19 +8,11 @@
 ##########################################################################
 ---
 ################################
-# Basics
-################################
-
-lazylibrarian_name: lazylibrarian
-
-################################
 # Paths
 ################################
 
-lazylibrarian_role_paths_folder: "{{ lazylibrarian_name }}"
-lazylibrarian_role_paths_location: "{{ server_appdata_path }}/{{ lazylibrarian_role_paths_folder }}"
 lazylibrarian_role_paths_folders_list:
-  - "{{ lazylibrarian_role_paths_location }}"
+  - "{{ lookup('role_var', '_paths_location', role='lazylibrarian') }}"
 
 ################################
 # Web

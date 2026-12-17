@@ -8,22 +8,14 @@
 ##########################################################################
 ---
 ################################
-# Basics
-################################
-
-photoprism_name: photoprism
-
-################################
 # Paths
 ################################
 
-photoprism_role_paths_folder: "{{ photoprism_name }}"
-photoprism_role_paths_location: "{{ server_appdata_path }}/{{ photoprism_role_paths_folder }}"
 photoprism_role_paths_folders_list:
-  - "{{ photoprism_role_paths_location }}"
-  - "{{ photoprism_role_paths_location }}/originals"
-  - "{{ photoprism_role_paths_location }}/storage"
-  - "{{ photoprism_role_paths_location }}/import"
+  - "{{ lookup('role_var', '_paths_location', role='photoprism') }}"
+  - "{{ lookup('role_var', '_paths_location', role='photoprism') }}/originals"
+  - "{{ lookup('role_var', '_paths_location', role='photoprism') }}/storage"
+  - "{{ lookup('role_var', '_paths_location', role='photoprism') }}/import"
 
 ################################
 # Web

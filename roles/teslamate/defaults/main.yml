@@ -9,8 +9,6 @@
 ---
 # defaults/main.yml
 
-teslamate_name: teslamate
-
 ################################
 # Settings
 ################################
@@ -49,10 +47,8 @@ teslamate_role_postgres_paths_location: "{{ server_appdata_path }}/{{ teslamate_
 # Paths
 ################################
 
-teslamate_role_paths_folder: "{{ teslamate_name }}"
-teslamate_role_paths_location: "{{ server_appdata_path }}/{{ teslamate_role_paths_folder }}"
 teslamate_role_paths_folders_list:
-  - "{{ teslamate_role_paths_location }}"
+  - "{{ lookup('role_var', '_paths_location', role='teslamate') }}"
 
 ################################
 # Web

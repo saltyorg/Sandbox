@@ -8,22 +8,14 @@
 ##########################################################################
 ---
 ################################
-# Basics
-################################
-
-jdownloader2_name: jdownloader2
-
-################################
 # Paths
 ################################
 
-jdownloader2_role_paths_folder: "{{ jdownloader2_name }}"
-jdownloader2_role_paths_location: "{{ server_appdata_path }}/{{ jdownloader2_role_paths_folder }}"
 jdownloader2_role_paths_downloads_location: "{{ server_local_folder_path }}/downloads/{{ jdownloader2_name }}/output"
-jdownloader2_role_paths_tools_location: "{{ jdownloader2_role_paths_location }}/config/libs"
+jdownloader2_role_paths_tools_location: "{{ lookup('role_var', '_paths_location', role='jdownloader2') }}/config/libs"
 jdownloader2_role_paths_folders_list:
-  - "{{ jdownloader2_role_paths_location }}"
-  - "{{ jdownloader2_role_paths_location }}/config"
+  - "{{ lookup('role_var', '_paths_location', role='jdownloader2') }}"
+  - "{{ lookup('role_var', '_paths_location', role='jdownloader2') }}/config"
   - "{{ jdownloader2_role_paths_tools_location }}"
   - "{{ jdownloader2_role_paths_downloads_location }}"
 

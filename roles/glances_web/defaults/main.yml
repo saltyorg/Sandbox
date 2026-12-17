@@ -7,12 +7,6 @@
 #########################################################################
 ---
 ################################
-# Basics
-################################
-
-glances_web_name: glances
-
-################################
 # Docker Socket Proxy
 ################################
 
@@ -24,12 +18,10 @@ glances_web_role_docker_socket_proxy_envs:
 # Paths
 ################################
 
-glances_web_role_paths_folder: "{{ glances_web_name }}"
-glances_web_role_paths_location: "{{ server_appdata_path }}/{{ glances_web_role_paths_folder }}"
 glances_web_role_paths_folders_list:
-  - "{{ glances_web_role_paths_location }}"
-  - "{{ glances_web_role_paths_location }}/config"
-glances_web_role_paths_config_location: "{{ glances_web_role_paths_location }}/config/glances.conf"
+  - "{{ lookup('role_var', '_paths_location', role='glances_web') }}"
+  - "{{ lookup('role_var', '_paths_location', role='glances_web') }}/config"
+glances_web_role_paths_config_location: "{{ lookup('role_var', '_paths_location', role='glances_web') }}/config/glances.conf"
 
 ################################
 # Web

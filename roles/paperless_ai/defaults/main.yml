@@ -8,19 +8,11 @@
 ##########################################################################
 ---
 ################################
-# Basics
-################################
-
-paperless_ai_name: paperless-ai
-
-################################
 # Paths
 ################################
 
-paperless_ai_role_paths_folder: "{{ paperless_ai_name }}"
-paperless_ai_role_paths_location: "{{ server_appdata_path }}/{{ paperless_ai_role_paths_folder }}"
 paperless_ai_role_paths_folders_list:
-  - "{{ paperless_ai_role_paths_location }}"
+  - "{{ lookup('role_var', '_paths_location', role='paperless_ai') }}"
 
 ################################
 # Web

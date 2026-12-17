@@ -8,20 +8,12 @@
 #########################################################################
 ---
 ################################
-# Basics
-################################
-
-metube_name: metube
-
-################################
 # Paths
 ################################
 
-metube_role_paths_folder: "{{ metube_name }}"
-metube_role_paths_location: "{{ server_appdata_path }}/{{ metube_role_paths_folder }}"
 metube_role_paths_downloads_location: "{{ downloads_root_path }}/{{ metube_name }}"
 metube_role_paths_folders_list:
-  - "{{ metube_role_paths_location }}"
+  - "{{ lookup('role_var', '_paths_location', role='metube') }}"
   - "{{ metube_role_paths_downloads_location }}"
 
 ################################

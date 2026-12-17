@@ -8,24 +8,16 @@
 #########################################################################
 ---
 ################################
-# Basics
-################################
-
-adguardhome_name: adguardhome
-
-################################
 # Paths
 ################################
 
-adguardhome_role_paths_folder: "{{ adguardhome_name }}"
-adguardhome_role_paths_location: "{{ server_appdata_path }}/{{ adguardhome_role_paths_folder }}"
-adguardhome_role_paths_config_path: "{{ adguardhome_role_paths_location }}/conf/AdGuardHome.yaml"
+adguardhome_role_paths_config_path: "{{ lookup('role_var', '_paths_location', role='adguardhome') }}/conf/AdGuardHome.yaml"
 adguardhome_role_paths_folders_list:
-  - "{{ adguardhome_role_paths_location }}"
-  - "{{ adguardhome_role_paths_location }}/conf"
-  - "{{ adguardhome_role_paths_location }}/work"
-  - "{{ adguardhome_role_paths_location }}/work/data"
-  - "{{ adguardhome_role_paths_location }}/work/data/filters"
+  - "{{ lookup('role_var', '_paths_location', role='adguardhome') }}"
+  - "{{ lookup('role_var', '_paths_location', role='adguardhome') }}/conf"
+  - "{{ lookup('role_var', '_paths_location', role='adguardhome') }}/work"
+  - "{{ lookup('role_var', '_paths_location', role='adguardhome') }}/work/data"
+  - "{{ lookup('role_var', '_paths_location', role='adguardhome') }}/work/data/filters"
 
 ################################
 # Web

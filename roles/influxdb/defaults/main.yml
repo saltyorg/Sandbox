@@ -8,20 +8,12 @@
 ##########################################################################
 ---
 ################################
-# Basics
-################################
-
-influxdb_name: influxdb
-
-################################
 # Paths
 ################################
 
-influxdb_role_paths_folder: "{{ influxdb_name }}"
-influxdb_role_paths_location: "{{ server_appdata_path }}/{{ influxdb_role_paths_folder }}"
 influxdb_role_paths_recursive: true
 influxdb_role_paths_folders_list:
-  - "{{ influxdb_role_paths_location }}"
+  - "{{ lookup('role_var', '_paths_location', role='influxdb') }}"
 
 ################################
 # Docker

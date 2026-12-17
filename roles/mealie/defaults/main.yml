@@ -8,19 +8,11 @@
 ##########################################################################
 ---
 ################################
-# Basics
-################################
-
-mealie_name: mealie
-
-################################
 # Paths
 ################################
 
-mealie_role_paths_folder: "{{ mealie_name }}"
-mealie_role_paths_location: "{{ server_appdata_path }}/{{ mealie_role_paths_folder }}"
 mealie_role_paths_folders_list:
-  - "{{ mealie_role_paths_location }}"
+  - "{{ lookup('role_var', '_paths_location', role='mealie') }}"
 
 ################################
 # Web

@@ -8,19 +8,11 @@
 ##########################################################################
 ---
 ################################
-# Basics
-################################
-
-makemkv_name: makemkv
-
-################################
 # Paths
 ################################
 
-makemkv_role_paths_folder: "{{ makemkv_name }}"
-makemkv_role_paths_location: "{{ server_appdata_path }}/{{ makemkv_role_paths_folder }}"
 makemkv_role_paths_folders_list:
-  - "{{ makemkv_role_paths_location }}"
+  - "{{ lookup('role_var', '_paths_location', role='makemkv') }}"
   - "/mnt/unionfs/makemkv"
 
 ################################

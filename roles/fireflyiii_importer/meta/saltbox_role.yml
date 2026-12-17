@@ -1,0 +1,6 @@
+---
+schema: 1
+instances:
+  single: "fireflyiii-importer"
+paths:
+  shared_with: "fireflyiii"

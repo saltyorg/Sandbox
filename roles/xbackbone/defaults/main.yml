@@ -8,12 +8,6 @@
 ##########################################################################
 ---
 ################################
-# Basics
-################################
-
-xbackbone_name: xbackbone
-
-################################
 # Settings
 ################################
 
@@ -24,11 +18,9 @@ xbackbone_role_admin_password: "{{ user.pass }}"
 # Paths
 ################################
 
-xbackbone_role_paths_folder: "{{ xbackbone_name }}"
-xbackbone_role_paths_location: "{{ server_appdata_path }}/{{ xbackbone_role_paths_folder }}"
-xbackbone_role_paths_config_location: "{{ xbackbone_role_paths_location }}/www/xbackbone/config.php"
+xbackbone_role_paths_config_location: "{{ lookup('role_var', '_paths_location', role='xbackbone') }}/www/xbackbone/config.php"
 xbackbone_role_paths_folders_list:
-  - "{{ xbackbone_role_paths_location }}"
+  - "{{ lookup('role_var', '_paths_location', role='xbackbone') }}"
 
 ################################
 # Web

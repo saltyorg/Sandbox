@@ -8,23 +8,15 @@
 ##########################################################################
 ---
 ################################
-# Basics
-################################
-
-gitea_name: gitea
-
-################################
 # Paths
 ################################
 
-gitea_role_paths_folder: "{{ gitea_name }}"
-gitea_role_paths_location: "{{ server_appdata_path }}/{{ gitea_role_paths_folder }}"
 gitea_role_paths_recursive: true
 gitea_role_paths_folders_list:
-  - "{{ gitea_role_paths_location }}"
-  - "{{ gitea_role_paths_location }}/git"
-  - "{{ gitea_role_paths_location }}/gitea"
-  - "{{ gitea_role_paths_location }}/ssh"
+  - "{{ lookup('role_var', '_paths_location', role='gitea') }}"
+  - "{{ lookup('role_var', '_paths_location', role='gitea') }}/git"
+  - "{{ lookup('role_var', '_paths_location', role='gitea') }}/gitea"
+  - "{{ lookup('role_var', '_paths_location', role='gitea') }}/ssh"
 
 ################################
 # Web

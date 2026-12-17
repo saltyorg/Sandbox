@@ -8,20 +8,12 @@
 #########################################################################
 ---
 ################################
-# Basics
-################################
-
-suwayomi_name: suwayomi
-
-################################
 # Paths
 ################################
 
-suwayomi_role_paths_folder: "{{ suwayomi_name }}"
-suwayomi_role_paths_location: "{{ server_appdata_path }}/{{ suwayomi_role_paths_folder }}"
-suwayomi_role_paths_config_location: "{{ suwayomi_role_paths_location }}/server.conf"
+suwayomi_role_paths_config_location: "{{ lookup('role_var', '_paths_location', role='suwayomi') }}/server.conf"
 suwayomi_role_paths_folders_list:
-  - "{{ suwayomi_role_paths_location }}"
+  - "{{ lookup('role_var', '_paths_location', role='suwayomi') }}"
   - "{{ server_local_folder_path }}/Media/Comics"
 
 ################################

@@ -8,21 +8,13 @@
 ##########################################################################
 ---
 ################################
-# Basics
-################################
-
-tauticord_name: tauticord
-
-################################
 # Paths
 ################################
 
-tauticord_role_paths_folder: "{{ tauticord_name }}"
-tauticord_role_paths_location: "{{ server_appdata_path }}/{{ tauticord_role_paths_folder }}"
 tauticord_role_paths_folders_list:
-  - "{{ tauticord_role_paths_location }}"
-  - "{{ tauticord_role_paths_location }}/config"
-  - "{{ tauticord_role_paths_location }}/logs"
+  - "{{ lookup('role_var', '_paths_location', role='tauticord') }}"
+  - "{{ lookup('role_var', '_paths_location', role='tauticord') }}/config"
+  - "{{ lookup('role_var', '_paths_location', role='tauticord') }}/logs"
 
 ################################
 # Docker

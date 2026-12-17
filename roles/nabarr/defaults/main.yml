@@ -8,20 +8,12 @@
 ##########################################################################
 ---
 ################################
-# Basics
-################################
-
-nabarr_name: nabarr
-
-################################
 # Paths
 ################################
 
-nabarr_role_paths_folder: "{{ nabarr_name }}"
-nabarr_role_paths_location: "{{ server_appdata_path }}/{{ nabarr_role_paths_folder }}"
 nabarr_role_paths_folders_list:
-  - "{{ nabarr_role_paths_location }}"
-nabarr_role_paths_config_location: "{{ nabarr_role_paths_location }}/config.yml"
+  - "{{ lookup('role_var', '_paths_location', role='nabarr') }}"
+nabarr_role_paths_config_location: "{{ lookup('role_var', '_paths_location', role='nabarr') }}/config.yml"
 
 ################################
 # Docker

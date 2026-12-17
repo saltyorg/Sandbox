@@ -8,20 +8,12 @@
 ##########################################################################
 ---
 ################################
-# Basics
-################################
-
-fireflyiii_importer_name: fireflyiii-importer
-
-################################
 # Paths
 ################################
 
-fireflyiii_importer_role_paths_folder: "{{ fireflyiii_name }}"
-fireflyiii_importer_role_paths_location: "{{ server_appdata_path }}/{{ fireflyiii_importer_role_paths_folder }}"
 fireflyiii_importer_role_paths_folders_list:
-  - "{{ fireflyiii_importer_role_paths_location }}"
-  - "{{ fireflyiii_importer_role_paths_location }}/import"
+  - "{{ lookup('role_var', '_paths_location', role='fireflyiii_importer') }}"
+  - "{{ lookup('role_var', '_paths_location', role='fireflyiii_importer') }}/import"
 
 ################################
 # Web

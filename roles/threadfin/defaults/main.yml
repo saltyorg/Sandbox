@@ -8,19 +8,11 @@
 ##########################################################################
 ---
 ################################
-# Basics
-################################
-
-threadfin_name: threadfin
-
-################################
 # Paths
 ################################
 
-threadfin_role_paths_folder: "{{ threadfin_name }}"
-threadfin_role_paths_location: "{{ server_appdata_path }}/{{ threadfin_role_paths_folder }}"
 threadfin_role_paths_folders_list:
-  - "{{ threadfin_role_paths_location }}"
+  - "{{ lookup('role_var', '_paths_location', role='threadfin') }}"
 
 ################################
 # Web

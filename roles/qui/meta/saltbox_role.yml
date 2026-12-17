@@ -1,0 +1,7 @@
+---
+schema: 1
+instances:
+  multi: ["qui"]
+paths:
+  folder: "{name}"
+  location: "{appdata}/{folder}"
