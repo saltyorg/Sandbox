@@ -90,3 +90,16 @@ announcements:
       - `rocketchat_mongodb_role_paths_location` is now `rocketchat_role_mongodb_paths_location`
 
       Rename the ones you use in `inventories/host_vars/localhost.yml`. To see which ones you still use, run `sb validate-config`.
+
+  - date: "2026-12-13"
+    title: "Recyclarr web interface"
+    conditions:
+      - role: "recyclarr"
+    message: |
+      ## Recyclarr web interface
+
+      The next time you run the Recyclarr role, Recyclarr gets a web interface at `recyclarr.` followed by your domain. Sign in with the user name and password from `accounts.yml`.
+
+      Recyclarr only accepts a password of 12 to 128 characters and a user name of at most 64. If yours don't fit, the role stops and says what to change. You can give Recyclarr its own with `recyclarr_role_auth_username` and `recyclarr_role_auth_password` in `inventories/host_vars/localhost.yml`.
+
+      Setting `recyclarr_role_auth_password: ""` turns off the password sign-in, for example when you sign in through an OpenID Connect provider instead. Without such a provider, nobody can then sign in to the web interface.

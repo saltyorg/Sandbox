@@ -26,6 +26,28 @@
     fail_msg: "recyclarr_role_api_key must be at least 32 characters."
     quiet: true
 
+- name: Validate Recyclarr sign-in
+  ansible.builtin.assert:
+    that:
+      - (lookup('role_var', '_auth_password', role='recyclarr') | string | length == 0)
+        or ((lookup('role_var', '_auth_password', role='recyclarr') | string | length >= 12)
+        and (lookup('role_var', '_auth_password', role='recyclarr') | string | length <= 128)
+        and (lookup('role_var', '_auth_username', role='recyclarr') | length >= 1)
+        and (lookup('role_var', '_auth_username', role='recyclarr') | length <= 64))
+    fail_msg: >-
+      Recyclarr requires a web UI password of 12 to 128 characters and a username of 1 to 64.
+      recyclarr_role_auth_password defaults to your password in accounts.yml. Set
+      recyclarr_role_auth_username and recyclarr_role_auth_password in the inventory, or set
+      recyclarr_role_auth_password to "" to turn off password sign-in.
+    quiet: true
+
+- name: Add DNS record
+  ansible.builtin.include_tasks: "{{ resources_tasks_path }}/dns/tasker.yml"
+  vars:
+    dns_record: "{{ lookup('role_var', '_dns_record', role='recyclarr') }}"
+    dns_zone: "{{ lookup('role_var', '_dns_zone', role='recyclarr') }}"
+    dns_proxy: "{{ lookup('role_var', '_dns_proxy', role='recyclarr') }}"
+
 - name: Remove existing Docker container
   ansible.builtin.include_tasks: "{{ resources_tasks_path }}/docker/remove_docker_container.yml"
 
