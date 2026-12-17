@@ -1,0 +1,25 @@
+# telegraf and minecraft keep one folder for every instance; rutorrent keeps its rtorrent- prefix.
+---
+localhost:
+  telegraf_instances:
+  - "telegraf"
+  - "telegraf-lab"
+  minecraft_instances:
+  - "minecraft"
+  - "mc-creative"
+  rutorrent_instances:
+  - "rutorrent"
+  - "rutorrent-2"
+expect:
+  telegraf:
+    instances:
+      telegraf: "/opt/telegraf"
+      telegraf-lab: "/opt/telegraf"
+  minecraft:
+    instances:
+      mc-creative: "/opt/minecraft"
+      minecraft: "/opt/minecraft"
+  rutorrent:
+    instances:
+      rutorrent: "/opt/rtorrent-rutorrent"
+      rutorrent-2: "/opt/rtorrent-rutorrent-2"

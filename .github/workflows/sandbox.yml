@@ -27,15 +27,16 @@ jobs:
 
       # The SALTBOX_BRANCH_MAP repository variable holds a JSON object mapping
       # Sandbox branches to the Saltbox branch to test against, for example
-      # {"develop": "develop"}. Pull requests use their target branch, and
-      # unmapped branches use master.
+      # {"develop": "develop"}. Pull requests use their own branch's entry first,
+      # then their target branch's, and unmapped branches use master.
       - &resolve-saltbox-branch
         name: Resolve Saltbox branch
         env:
           SALTBOX_BRANCH_MAP: ${{ vars.SALTBOX_BRANCH_MAP || '{}' }}
+          HEAD_BRANCH: ${{ github.head_ref }}
           SANDBOX_BRANCH: ${{ github.base_ref || github.ref_name }}
         run: |
-          saltbox_branch=$(jq -r --arg branch "$SANDBOX_BRANCH" '.[$branch] // "master"' <<< "$SALTBOX_BRANCH_MAP")
+          saltbox_branch=$(jq -r --arg head "$HEAD_BRANCH" --arg branch "$SANDBOX_BRANCH" '(if $head == "" then null else .[$head] end) // .[$branch] // "master"' <<< "$SALTBOX_BRANCH_MAP")
           echo "SALTBOX_BRANCH=$saltbox_branch" >> "$GITHUB_ENV"
 
       - name: Checkout Saltbox repository
@@ -78,11 +79,91 @@ jobs:
         with:
           path: sandbox
 
+      - *resolve-saltbox-branch
+
+      # Sandbox's roles follow Saltbox's role metadata schema and include Saltbox roles as sidecars.
+      - name: Checkout Saltbox repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: saltyorg/Saltbox
+          ref: ${{ env.SALTBOX_BRANCH }}
+          path: saltbox
+          persist-credentials: false
+
       - name: Run Saltbox Linter
         uses: saltyorg/github-actions/saltbox-lint@v1.6.0
         with:
-          version: v0.2.7
+          version: v0.4.0
           working-directory: sandbox
+        env:
+          SALTBOX_LINT_SALTBOX_ROOT: ${{ github.workspace }}/saltbox
+
+  role-metadata-conformance:
+    if: github.event_name == 'pull_request' || !(github.event_name == 'push' && github.actor == 'renovate[bot]')
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: sandbox
+          persist-credentials: false
+
+      - *resolve-saltbox-branch
+
+      - name: Checkout Saltbox repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: saltyorg/Saltbox
+          ref: ${{ env.SALTBOX_BRANCH }}
+          path: saltbox
+          persist-credentials: false
+
+      # Same pinned uv, Python and locked requirements as Saltbox's own CI.
+      - uses: ./saltbox/.github/actions/setup-saltbox-uv
+
+      - name: Install packages
+        id: packages
+        working-directory: saltbox
+        run: |
+          uv python install --managed-python --no-bin "$(< .python-version)"
+          uv venv --python "$(< .python-version)" --managed-python --no-project .venv
+          uv pip sync --python .venv/bin/python --require-hashes requirements/requirements-saltbox.txt
+
+      - name: Check that the defaults case lists every role with metadata
+        run: saltbox/.venv/bin/python sandbox/scripts/check_conformance_roles.py
+
+      - name: Install sb
+        id: sb
+        uses: ./sandbox/.github/actions/install-sb
+
+      # Saltbox's conformance runner checks Sandbox's role metadata against Saltbox's schema
+      # and resolves Sandbox's cases with Sandbox's roles before Saltbox's, as a Sandbox run does.
+      # sb's half runs as root: as another user, sb relaunches itself through sudo, which keeps
+      # none of the SB_ variables the runners set. A skipped sb case fails the step.
+      - name: Resolve the role metadata corpus with Ansible and sb
+        run: |
+          set -o pipefail
+          sudo saltbox/.venv/bin/python saltbox/schema/conformance/run.py \
+            --saltbox saltbox --roles sandbox/roles \
+            --ansible-playbook saltbox/.venv/bin/ansible-playbook \
+            --sb --sb-binary /usr/local/bin/sb \
+            sandbox/.github/conformance/*.yml \
+            | tee "$RUNNER_TEMP/roles.log"
+          if grep -E "^SKIP .*\(sb\)|^sb's half skipped " "$RUNNER_TEMP/roles.log"; then
+            echo "::error::sb's half of the role metadata corpus skipped"
+            exit 1
+          fi
+
+      - name: Check the announcements corpus against the schema and sb
+        if: ${{ !cancelled() && steps.packages.outcome == 'success' && steps.sb.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          sudo saltbox/.venv/bin/python saltbox/schema/conformance/run_announcements.py \
+            --sb --sb-binary /usr/local/bin/sb \
+            | tee "$RUNNER_TEMP/announcements.log"
+          if grep -E "^SKIP .*\(sb\)|^sb's half skipped " "$RUNNER_TEMP/announcements.log"; then
+            echo "::error::sb's half of the announcements corpus skipped"
+            exit 1
+          fi
 
   check-entries:
     if: github.event_name == 'pull_request' || !(github.event_name == 'push' && github.actor == 'renovate[bot]')
@@ -131,6 +212,45 @@ jobs:
           matrix=$(saltbox/.venv/bin/python .github/scripts/ci-role-matrix.py)
           echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
 
+  announcements-check:
+    if: github.event_name == 'pull_request' || !(github.event_name == 'push' && github.actor == 'renovate[bot]')
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install sb
+        uses: ./.github/actions/install-sb
+
+      - *resolve-saltbox-branch
+
+      - name: Install Dependencies
+        run: /usr/local/bin/sb setup -v -b "$SALTBOX_BRANCH" && /srv/ansible/venv/bin/ansible --version
+
+      # sb reads Sandbox at <server_appdata_path>/sandbox, /opt/sandbox by default.
+      - name: Symlink cloned repository to /opt/sandbox
+        run: sudo ln -s "$GITHUB_WORKSPACE" /opt/sandbox
+
+      # sb's commands run as root, and sudo keeps only the variables given on its command line.
+      - name: Refresh the tags cache
+        run: sudo SB_LOG_DIR="$RUNNER_TEMP/sb-log" /usr/local/bin/sb list --refresh
+
+      - name: Check announcements.yml with sb
+        run: |
+          set -o pipefail
+          sudo SB_LOG_DIR="$RUNNER_TEMP/sb-log" /usr/local/bin/sb announcements check \
+            /opt/sandbox/announcements.yml --repo sandbox --color never \
+            | tee "$RUNNER_TEMP/announcements-check.log"
+          if grep -F "migration tags not checked" "$RUNNER_TEMP/announcements-check.log"; then
+            echo "::error::sb checked no migration tags"
+            exit 1
+          fi
+
+      - name: Print sb's log
+        if: ${{ failure() }}
+        run: sudo cat "$RUNNER_TEMP/sb-log/sb.log"
+
   install:
     name: '${{ matrix.roles }}'
     needs: [ansible-lint, saltbox-lint, check-entries, find-roles]
@@ -141,21 +261,8 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Install sb binary
-        uses: jaxxstorm/action-install-gh-release@b82b2052fdf822192f2119b7e289a6f63e668bc8 # v4.0.0
-        with:
-          repo: saltyorg/sb-go
-          tag: latest
-          extension-matching: disable
-          platform: linux
-          arch: amd64
-          rename-to: sb
-          chmod: "0755"
-
-      - name: Check sb version
-        run: |
-          sudo mv /opt/hostedtoolcache/saltyorg/sb-go/latest/linux-amd64/sb /usr/local/bin/sb
-          /usr/local/bin/sb version
+      - name: Install sb
+        uses: ./.github/actions/install-sb
 
       - *resolve-saltbox-branch
 

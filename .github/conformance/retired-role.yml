@@ -1,0 +1,19 @@
+# A removed Sandbox role, resolved by sb from Sandbox's roles_retired/quillr.yml. Ansible
+# never reads roles_retired/. The renamed instance and the role-level folder key still apply.
+---
+retired:
+  quillr:
+    schema: 1
+    retired: "2027-03-01"
+    instances:
+      single: "quillr"
+    paths:
+      folder: "{name}"
+      location: "{appdata}/{folder}/data"
+localhost:
+  quillr_name: "notes"
+  quillr_role_paths_folder: "writing/notes"
+expect:
+  quillr:
+    instances:
+      notes: "/opt/writing/notes/data"
