@@ -17,6 +17,8 @@ silo_migrate_name: silo-migrate
 # Settings
 ################################
 
+# Silo instance name to migrate from the legacy multi-container layout
+silo_migrate_role_instance: "{{ silo_name | default(silo_instances[0] if (silo_instances | length > 0) else 'silo') }}"
 # Whether the legacy Silo installation deployed its own PostgreSQL container
 silo_migrate_role_postgres_deploy: "{{ lookup('role_var', '_postgres_deploy', role='silo', default=true) }}"
 # Skip docs

@@ -11,7 +11,7 @@
 # Basics
 ################################
 
-silo_name: silo
+silo_instances: ["silo"]
 
 ################################
 # Settings
@@ -30,6 +30,7 @@ silo_role_secret_key: "{{ silo_saltbox_facts.facts.secret_key }}"
 
 # Connection string of an external PostgreSQL database
 # Leave empty to use the database bundled in the image
+# Set per instance (<instance>_database_url) when deploying multiple instances
 silo_role_database_url: ""
 
 ################################
