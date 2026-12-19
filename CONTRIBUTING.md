@@ -1,5 +1,3 @@
-Markdown · CONTRIBUTING.md
-
 # Contributing to Sandbox
 
 Sandbox is maintained by volunteers. Please read these guidelines before requesting an app or opening a pull request.
