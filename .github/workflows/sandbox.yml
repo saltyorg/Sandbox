@@ -131,9 +131,10 @@ jobs:
       - name: Check that the defaults case lists every role with metadata
         run: saltbox/.venv/bin/python sandbox/scripts/check_conformance_roles.py
 
+      # The sb that the Saltbox branch under test pins.
       - name: Install sb
         id: sb
-        uses: ./sandbox/.github/actions/install-sb
+        uses: ./saltbox/.github/actions/install-sb
 
       # Saltbox's conformance runner checks Sandbox's role metadata against Saltbox's schema
       # and resolves Sandbox's cases with Sandbox's roles before Saltbox's, as a Sandbox run does.
@@ -220,10 +221,21 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Install sb
-        uses: ./.github/actions/install-sb
-
       - *resolve-saltbox-branch
+
+      # CI installs the sb that the Saltbox branch it tests against pins, so
+      # Sandbox never keeps a pin of its own that can fall behind Saltbox's uv.
+      - name: Checkout Saltbox's install-sb action
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: saltyorg/Saltbox
+          ref: ${{ env.SALTBOX_BRANCH }}
+          path: .saltbox-actions
+          sparse-checkout: .github/actions/install-sb
+          persist-credentials: false
+
+      - name: Install sb
+        uses: ./.saltbox-actions/.github/actions/install-sb
 
       - name: Install Dependencies
         run: /usr/local/bin/sb setup -v -b "$SALTBOX_BRANCH" && /srv/ansible/venv/bin/ansible --version
@@ -270,10 +282,21 @@ jobs:
             exit 1
           fi
 
-      - name: Install sb
-        uses: ./.github/actions/install-sb
-
       - *resolve-saltbox-branch
+
+      # CI installs the sb that the Saltbox branch it tests against pins, so
+      # Sandbox never keeps a pin of its own that can fall behind Saltbox's uv.
+      - name: Checkout Saltbox's install-sb action
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: saltyorg/Saltbox
+          ref: ${{ env.SALTBOX_BRANCH }}
+          path: .saltbox-actions
+          sparse-checkout: .github/actions/install-sb
+          persist-credentials: false
+
+      - name: Install sb
+        uses: ./.saltbox-actions/.github/actions/install-sb
 
       - name: Install Dependencies
         run: /usr/local/bin/sb setup -v -b "$SALTBOX_BRANCH" && /srv/ansible/venv/bin/ansible --version
