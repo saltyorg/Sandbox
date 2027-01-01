@@ -8,24 +8,32 @@ Repository for unofficial Saltbox add-ons (roles)
 
 Roles may get moved to the main repo if they become officially maintained.
 
-### Requirements
+## Requirements
 
-- [Saltbox](https://github.com/saltyorg/Saltbox/)
+### [Saltbox](https://github.com/saltyorg/Saltbox/)
 
-### Documentation
+## Support
+ 
+### [Documentation](https://docs.saltbox.dev/reference/modules/sandbox)
 
-- [Sandbox](https://docs.saltbox.dev/reference/modules/sandbox)
+Need help? Active support is provided on our [Discord](https://discord.gg/ugfKXpFND8).
 
-### Support
+## Issues
 
-Need help? General support is provided on our [Discord](https://discord.gg/ugfKXpFND8).
+### Requesting a new app
 
-Please open an issue here for the following concerns:
+If you'd like to see a new app added, open an App Request issue in this repository. It's recommended to check the software against the [contribution criteria](CONTRIBUTING.md#what-belongs-in-sandbox) first—a PR for a role that doesn't meet them may be rejected, so it's worth confirming before requesting.
 
-- a new role or role enhancement (multiple instances, exposing new settings, etc.) request;
-- adding an endpoint to the SSO whitelist request
-- flagging a significant upstream change that calls for a role update;
-- reporting an in use app or Docker image that has been retired.
+Before opening a new issue, search existing ones to see if the app has already been requested. This repo auto-marks issues stale after 30 days of inactivity and closes them 5 days later. If a matching request exists, even one closed by the stale-bot, comment on it to revive it instead of opening a duplicate.
+
+### Other
+
+Please open an issue/PR in this repository for any of the following concerns:
+
+- requesting a role enhancement (multiple instances, exposing new settings, ...)
+- requesting to add an endpoint to a role's SSO whitelist
+- flagging a significant upstream change that calls for a role update
+- reporting a deprecated app or Docker image
 
 ### Contributing
 
@@ -33,12 +41,6 @@ Read the [contributing guidelines](CONTRIBUTING.md) before opening a pull reques
 
 > [!TIP]
 > New to Saltbox role development? [Here](https://github.com/saltyorg/saltbox_mod#usage)'s a good place to start. For guidance on coding specifics, you are welcome to join our [Discord](https://discord.gg/ugfKXpFND8) and ask in _#development_.
-
-### Requesting a new app
-
-If you'd like to see a new app added, open an App Request issue in this repository. Check the software against the Contributing criteria above first—a PR for a role that doesn't meet them may be rejected, so it's worth confirming before requesting.
-
-Before opening a new issue, search existing ones to see if the app has already been requested. This repo auto-marks issues stale after 30 days of inactivity and closes them 5 days later. If a matching request exists, even one closed by the stale-bot, comment on it to revive it instead of opening a duplicate.
 
 ### Contributors
 
