@@ -25,7 +25,7 @@ jobs:
       - uses: BobAnkh/add-contributors@8bd02ce413bee09225ff2f27791ecb78ea273743 # master
         with:
           REPO_NAME: ${{ github.repository }}
-          CONTRIBUTOR: '### Contributors'
+          CONTRIBUTOR: '## Contributors'
           COLUMN_PER_ROW: '6'
           ACCESS_TOKEN: ${{ steps.app-token.outputs.token }}
           IMG_WIDTH: '100'
