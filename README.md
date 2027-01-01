@@ -35,14 +35,14 @@ Please open an issue/PR in this repository for any of the following concerns:
 - flagging a significant upstream change that calls for a role update
 - reporting a deprecated app or Docker image
 
-### Contributing
+## Contributing
 
 Read the [contributing guidelines](CONTRIBUTING.md) before opening a pull request.
 
 > [!TIP]
 > New to Saltbox role development? [Here](https://github.com/saltyorg/saltbox_mod#usage)'s a good place to start. For guidance on coding specifics, you are welcome to join our [Discord](https://discord.gg/ugfKXpFND8) and ask in _#development_.
 
-### Contributors
+## Contributors
 
 <table>
 <tr>
