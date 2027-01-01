@@ -1,0 +1,101 @@
+##########################################################################
+# Title:         Sandbox: Tactical RMM API | Default Variables           #
+# Author(s):     falco1717                                               #
+# URL:           https://github.com/saltyorg/Sandbox                     #
+# --                                                                     #
+##########################################################################
+#                   GNU General Public License v3.0                      #
+##########################################################################
+---
+################################
+# Web
+################################
+
+# The API, which the dashboard and the agents connect to. Agents keep this address, so changing it
+# later means installing them again.
+tactical_rmm_api_role_web_subdomain: "api"
+tactical_rmm_api_role_web_domain: "{{ user.domain }}"
+tactical_rmm_api_role_web_port: "4443"
+tactical_rmm_api_role_web_scheme: "https"
+tactical_rmm_api_role_web_serverstransport: "skipverify@file"
+tactical_rmm_api_role_web_url: "{{ lookup('role_web', role='tactical_rmm_api', scheme='https') }}"
+tactical_rmm_api_role_web_host: "{{ lookup('role_web', role='tactical_rmm_api') }}"
+
+################################
+# DNS
+################################
+
+tactical_rmm_api_role_dns_record: "{{ lookup('role_var', '_web_subdomain', role='tactical_rmm_api') }}"
+tactical_rmm_api_role_dns_zone: "{{ lookup('role_var', '_web_domain', role='tactical_rmm_api') }}"
+# Tactical RMM does not work through the Cloudflare proxy
+tactical_rmm_api_role_dns_proxy: false
+
+################################
+# Traefik
+################################
+
+# Tactical RMM has its own login, and its agents cannot sign in through SSO
+tactical_rmm_api_role_traefik_sso_middleware: ""
+tactical_rmm_api_role_traefik_middleware_default: "{{ traefik_default_middleware }}"
+tactical_rmm_api_role_traefik_middleware_custom: ""
+tactical_rmm_api_role_traefik_middleware_default_api: "{{ traefik_default_middleware_api }}"
+tactical_rmm_api_role_traefik_middleware_custom_api: ""
+tactical_rmm_api_role_traefik_certresolver: "{{ traefik_default_certresolver }}"
+tactical_rmm_api_role_traefik_enabled: true
+tactical_rmm_api_role_traefik_api_enabled: false
+tactical_rmm_api_role_traefik_api_endpoint: ""
+
+################################
+# Docker
+################################
+
+# Container
+tactical_rmm_api_role_docker_container: "{{ tactical_rmm_api_name }}"
+
+# Image
+tactical_rmm_api_role_docker_image_pull: true
+tactical_rmm_api_role_docker_image_repo: "tacticalrmm/tactical-nginx"
+tactical_rmm_api_role_docker_image_tag: "{{ lookup('role_var', '_docker_image_tag', role='tactical_rmm') }}"
+tactical_rmm_api_role_docker_image: "{{ lookup('role_var', '_docker_image_repo', role='tactical_rmm_api') }}:{{ lookup('role_var', '_docker_image_tag', role='tactical_rmm_api') }}"
+
+# Envs
+tactical_rmm_api_role_docker_envs_default:
+  TZ: "{{ tz }}"
+  APP_HOST: "{{ lookup('role_var', '_web_host', role='tactical_rmm') }}"
+  API_HOST: "{{ lookup('role_var', '_web_host', role='tactical_rmm_api') }}"
+  MESH_HOST: "{{ lookup('role_var', '_web_host', role='tactical_rmm_mesh') }}"
+  BACKEND_SERVICE: "{{ lookup('role_var', '_docker_container', role='tactical_rmm_backend') }}"
+  FRONTEND_SERVICE: "{{ lookup('role_var', '_docker_container', role='tactical_rmm') }}"
+  MESH_SERVICE: "{{ lookup('role_var', '_docker_container', role='tactical_rmm_mesh') }}"
+  NATS_SERVICE: "{{ lookup('role_var', '_docker_container', role='tactical_rmm_nats') }}"
+  WEBSOCKETS_SERVICE: "{{ lookup('role_var', '_docker_container', role='tactical_rmm_websockets') }}"
+tactical_rmm_api_role_docker_envs_custom: {}
+tactical_rmm_api_role_docker_envs: "{{ lookup('role_var', '_docker_envs_default', role='tactical_rmm_api')
+                                       | combine(lookup('role_var', '_docker_envs_custom', role='tactical_rmm_api')) }}"
+
+# Volumes
+tactical_rmm_api_role_docker_volumes_default:
+  - "{{ lookup('role_var', '_paths_location', role='tactical_rmm') }}/data:/opt/tactical"
+tactical_rmm_api_role_docker_volumes_custom: []
+tactical_rmm_api_role_docker_volumes: "{{ lookup('role_var', '_docker_volumes_default', role='tactical_rmm_api')
+                                          + lookup('role_var', '_docker_volumes_custom', role='tactical_rmm_api') }}"
+tactical_rmm_api_role_docker_volumes_global: false
+
+# Hostname
+tactical_rmm_api_role_docker_hostname: "{{ tactical_rmm_api_name }}"
+
+# Networks
+tactical_rmm_api_role_docker_networks_alias: "{{ tactical_rmm_api_name }}"
+tactical_rmm_api_role_docker_networks_default: []
+tactical_rmm_api_role_docker_networks_custom: []
+tactical_rmm_api_role_docker_networks: "{{ docker_networks_common
+                                           + lookup('role_var', '_docker_networks_default', role='tactical_rmm_api')
+                                           + lookup('role_var', '_docker_networks_custom', role='tactical_rmm_api') }}"
+
+# Restart Policy
+tactical_rmm_api_role_docker_restart_policy: unless-stopped
+
+# Dependencies
+tactical_rmm_api_role_depends_on: "{{ lookup('role_var', '_docker_container', role='tactical_rmm_backend') }},{{ lookup('role_var', '_docker_container', role='tactical_rmm_websockets') }},{{ lookup('role_var', '_docker_container', role='tactical_rmm_nats') }}"
+tactical_rmm_api_role_depends_on_delay: "0"
+tactical_rmm_api_role_depends_on_healthchecks: "false"

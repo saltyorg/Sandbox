@@ -1,0 +1,43 @@
+##########################################################################
+# Title:         Sandbox: Tactical RMM Init | Tasks                      #
+# Author(s):     falco1717                                               #
+# URL:           https://github.com/saltyorg/Sandbox                     #
+# --                                                                     #
+##########################################################################
+#                   GNU General Public License v3.0                      #
+##########################################################################
+---
+- name: Remove existing Docker container
+  ansible.builtin.include_tasks: "{{ resources_tasks_path }}/docker/remove_docker_container.yml"
+
+- name: Create Docker container
+  ansible.builtin.include_tasks: "{{ resources_tasks_path }}/docker/create_docker_container.yml"
+
+# Tactical RMM's own setup: it writes the settings, updates the database and creates the first login
+- name: Wait for Tactical RMM to finish its setup
+  community.docker.docker_container_info:
+    name: "{{ lookup('role_var', '_docker_container', role='tactical_rmm_init') }}"
+  register: tactical_rmm_init_container
+  until: (tactical_rmm_init_container.container.State.Status == "exited")
+  retries: 90
+  delay: 10
+
+- name: Get the log of a failed setup
+  ansible.builtin.command:
+    argv:
+      - "docker"
+      - "logs"
+      - "--tail"
+      - "40"
+      - "{{ lookup('role_var', '_docker_container', role='tactical_rmm_init') }}"
+  register: tactical_rmm_init_log
+  changed_when: false
+  when: (tactical_rmm_init_container.container.State.ExitCode != 0)
+
+- name: Stop when the setup failed
+  ansible.builtin.fail:
+    msg: "{{ ['Tactical RMM could not finish its setup:'] + tactical_rmm_init_log.stdout_lines + tactical_rmm_init_log.stderr_lines }}"
+  when: (tactical_rmm_init_container.container.State.ExitCode != 0)
+
+- name: Remove finished Docker container
+  ansible.builtin.include_tasks: "{{ resources_tasks_path }}/docker/remove_docker_container.yml"

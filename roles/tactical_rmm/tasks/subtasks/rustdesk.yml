@@ -1,0 +1,38 @@
+##########################################################################
+# Title:         Sandbox: Tactical RMM | RustDesk                        #
+# Author(s):     falco1717                                               #
+# URL:           https://github.com/saltyorg/Sandbox                     #
+# --                                                                     #
+##########################################################################
+#                   GNU General Public License v3.0                      #
+##########################################################################
+---
+- name: Add the RustDesk scripts, fields, actions and policy
+  ansible.builtin.command:
+    argv:
+      - "docker"
+      - "exec"
+      - "-i"
+      - "-w"
+      - "/opt/tactical/api"
+      - "-e"
+      - "RUSTDESK_SETUP={{ tactical_rmm_rustdesk_setup | to_json }}"
+      - "{{ lookup('role_var', '_docker_container', role='tactical_rmm_backend') }}"
+      - "python"
+      - "manage.py"
+      - "shell"
+    stdin: "{{ lookup('ansible.builtin.file', 'rustdesk_setup.py') }}"
+  vars:
+    tactical_rmm_rustdesk_setup:
+      install: "{{ lookup('ansible.builtin.file', 'rustdesk_install.ps1') }}"
+      password: "{{ lookup('ansible.builtin.file', 'rustdesk_password.ps1') }}"
+      values:
+        "@@ID_SERVER@@": "{{ rustdesk_role_id_server_lookup }}"
+        "@@RELAY_SERVER@@": "{{ rustdesk_role_relay_server_lookup }}"
+        "@@KEY@@": "{{ rustdesk_role_public_key_lookup }}"
+        "@@VERSION@@": "{{ lookup('role_var', '_rustdesk_client_version', role='tactical_rmm') }}"
+        "@@SHA256_X86_64@@": "{{ lookup('role_var', '_rustdesk_client_sha256_x86_64', role='tactical_rmm') }}"
+        "@@SHA256_X86@@": "{{ lookup('role_var', '_rustdesk_client_sha256_x86', role='tactical_rmm') }}"
+  register: tactical_rmm_rustdesk_result
+  changed_when: ('RUSTDESK CHANGED' in tactical_rmm_rustdesk_result.stdout)
+  failed_when: (tactical_rmm_rustdesk_result.rc != 0) or ('RUSTDESK DONE' not in tactical_rmm_rustdesk_result.stdout)

@@ -370,6 +370,12 @@ expect:
   rocketchat:
     instances:
       rocketchat: "/opt/rocketchat"
+  rustdesk:
+    instances:
+      rustdesk: "/opt/rustdesk"
+  rustdesk_relay:
+    instances:
+      rustdesk-relay: ""
   rutorrent:
     instances:
       rutorrent: "/opt/rtorrent-rutorrent"
@@ -412,6 +418,33 @@ expect:
   syncthing:
     instances:
       syncthing: "/opt/syncthing"
+  tactical_rmm:
+    instances:
+      tactical-rmm: "/opt/tactical-rmm"
+  tactical_rmm_api:
+    instances:
+      tactical-rmm-api: ""
+  tactical_rmm_backend:
+    instances:
+      tactical-rmm-backend: ""
+  tactical_rmm_celery:
+    instances:
+      tactical-rmm-celery: ""
+  tactical_rmm_celerybeat:
+    instances:
+      tactical-rmm-celerybeat: ""
+  tactical_rmm_init:
+    instances:
+      tactical-rmm-init: ""
+  tactical_rmm_mesh:
+    instances:
+      tactical-rmm-mesh: ""
+  tactical_rmm_nats:
+    instances:
+      tactical-rmm-nats: ""
+  tactical_rmm_websockets:
+    instances:
+      tactical-rmm-websockets: ""
   tandoor:
     instances:
       tandoor: "/opt/tandoor"

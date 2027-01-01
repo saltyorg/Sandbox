@@ -1,0 +1,61 @@
+##########################################################################
+# Title:         Sandbox: RustDesk Relay | Default Variables             #
+# Author(s):     falco1717                                               #
+# URL:           https://github.com/saltyorg/Sandbox                     #
+# --                                                                     #
+##########################################################################
+#                   GNU General Public License v3.0                      #
+##########################################################################
+---
+################################
+# Docker
+################################
+
+# Container
+rustdesk_relay_role_docker_container: "{{ rustdesk_relay_name }}"
+
+# Image
+rustdesk_relay_role_docker_image_pull: true
+rustdesk_relay_role_docker_image_repo: "{{ lookup('role_var', '_docker_image_repo', role='rustdesk') }}"
+rustdesk_relay_role_docker_image_tag: "{{ lookup('role_var', '_docker_image_tag', role='rustdesk') }}"
+rustdesk_relay_role_docker_image: "{{ lookup('role_var', '_docker_image_repo', role='rustdesk_relay') }}:{{ lookup('role_var', '_docker_image_tag', role='rustdesk_relay') }}"
+
+# Ports
+rustdesk_relay_role_docker_ports_default:
+  - "{{ (lookup('role_var', '_port', role='rustdesk') | int) + 1 }}:{{ (lookup('role_var', '_port', role='rustdesk') | int) + 1 }}/tcp"
+rustdesk_relay_role_docker_ports_custom: []
+rustdesk_relay_role_docker_ports: "{{ lookup('role_var', '_docker_ports_default', role='rustdesk_relay')
+                                      + lookup('role_var', '_docker_ports_custom', role='rustdesk_relay') }}"
+
+# Commands
+rustdesk_relay_role_docker_commands_default:
+  - "hbbr"
+  - "-k"
+  - "_"
+  - "-p"
+  - "{{ (lookup('role_var', '_port', role='rustdesk') | int) + 1 }}"
+rustdesk_relay_role_docker_commands_custom: []
+rustdesk_relay_role_docker_commands: "{{ lookup('role_var', '_docker_commands_default', role='rustdesk_relay')
+                                         + lookup('role_var', '_docker_commands_custom', role='rustdesk_relay') }}"
+
+# Volumes
+rustdesk_relay_role_docker_volumes_default:
+  - "{{ lookup('role_var', '_paths_location', role='rustdesk') }}:/root"
+rustdesk_relay_role_docker_volumes_custom: []
+rustdesk_relay_role_docker_volumes: "{{ lookup('role_var', '_docker_volumes_default', role='rustdesk_relay')
+                                        + lookup('role_var', '_docker_volumes_custom', role='rustdesk_relay') }}"
+rustdesk_relay_role_docker_volumes_global: false
+
+# Hostname
+rustdesk_relay_role_docker_hostname: "{{ rustdesk_relay_name }}"
+
+# Networks
+rustdesk_relay_role_docker_networks_alias: "{{ rustdesk_relay_name }}"
+rustdesk_relay_role_docker_networks_default: []
+rustdesk_relay_role_docker_networks_custom: []
+rustdesk_relay_role_docker_networks: "{{ docker_networks_common
+                                         + lookup('role_var', '_docker_networks_default', role='rustdesk_relay')
+                                         + lookup('role_var', '_docker_networks_custom', role='rustdesk_relay') }}"
+
+# Restart Policy
+rustdesk_relay_role_docker_restart_policy: unless-stopped

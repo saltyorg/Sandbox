@@ -134,6 +134,7 @@
     - { role: resiliosync, tags: ['resiliosync'] }
     - { role: rflood, tags: ['rflood'] }
     - { role: rocketchat, tags: ['rocketchat'] }
+    - { role: rustdesk, tags: ['rustdesk'] }
     - { role: rutorrent, tags: ['rutorrent'] }
     - { role: sabthrottle, tags: ['sabthrottle'] }
     - { role: semaphoreui, tags: ['semaphoreui'] }
@@ -147,6 +148,7 @@
     - { role: sure, tags: ['sure'] }
     - { role: suwayomi, tags: ['suwayomi'] }
     - { role: syncthing, tags: ['syncthing'] }
+    - { role: tactical_rmm, tags: ['tactical-rmm'] }
     - { role: tandoor, tags: ['tandoor'] }
     - { role: tauticord, tags: ['tauticord'] }
     - { role: tdarr, tags: ['tdarr'] }
@@ -189,5 +191,14 @@
     - { role: main_tag, tags: ['roles', 'sandbox-roles'] }
     - { role: n8n_runner, tags: ['never'] }
     - { role: plex_auto_languages, tags: ['plex-auto-languages'] }
+    - { role: rustdesk_relay, tags: ['never'] }
     - { role: silo_migrate, tags: ['silo-migrate'] }
     - { role: sure_worker, tags: ['never'] }
+    - { role: tactical_rmm_api, tags: ['never'] }
+    - { role: tactical_rmm_backend, tags: ['never'] }
+    - { role: tactical_rmm_celery, tags: ['never'] }
+    - { role: tactical_rmm_celerybeat, tags: ['never'] }
+    - { role: tactical_rmm_init, tags: ['never'] }
+    - { role: tactical_rmm_mesh, tags: ['never'] }
+    - { role: tactical_rmm_nats, tags: ['never'] }
+    - { role: tactical_rmm_websockets, tags: ['never'] }

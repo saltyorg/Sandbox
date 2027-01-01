@@ -1,0 +1,155 @@
+##########################################################################
+# Title:         Sandbox: Tactical RMM | Tasks                           #
+# Author(s):     falco1717                                               #
+# URL:           https://github.com/saltyorg/Sandbox                     #
+# --                                                                     #
+##########################################################################
+#                   GNU General Public License v3.0                      #
+##########################################################################
+---
+- name: Check the login settings
+  ansible.builtin.fail:
+    msg: "tactical_rmm_role{{ item }} is empty or has a character that Tactical RMM does not support: a space, a quote, a backslash or one of * ? [ ]. Set another value in the inventory."
+  when: (lookup('role_var', item, role='tactical_rmm') | string is not match("^[^-\\s'\"\\\\*?\\[\\]][^\\s'\"\\\\*?\\[\\]]*$"))
+  loop:
+    - "_admin_user"
+    - "_admin_password"
+    - "_mesh_user"
+    - "_mesh_password"
+
+- name: Look for an older Docker Compose install
+  ansible.builtin.stat:
+    path: "{{ lookup('role_var', '_paths_location', role='tactical_rmm') }}/postgres_data"
+  register: tactical_rmm_compose_data
+
+- name: Stop when there is an older Docker Compose install
+  ansible.builtin.fail:
+    msg: "{{ tactical_rmm_compose_data.stat.path }} is the database of a Tactical RMM that was installed with Docker Compose. This role does not take over its data, and would start an empty Tactical RMM on the same addresses. Nothing was changed."
+  when: tactical_rmm_compose_data.stat.exists
+
+- name: Check the RustDesk ports
+  ansible.builtin.include_role:
+    name: rustdesk
+    tasks_from: "subtasks/check_ports.yml"
+  when: (lookup('role_var', '_rustdesk_enabled', role='tactical_rmm') | bool)
+
+- name: "Save Tactical RMM Saltbox facts"
+  saltbox_facts:
+    role: "tactical_rmm"
+    instance: "{{ tactical_rmm_name }}"
+    keys:
+      postgres_password: "{{ lookup('ansible.builtin.password', '/dev/null', chars=['ascii_letters', 'digits'], length=32) }}"
+      mongodb_password: "{{ lookup('ansible.builtin.password', '/dev/null', chars=['ascii_letters', 'digits'], length=32) }}"
+    owner: "{{ user.name }}"
+    group: "{{ user.name }}"
+    base_path: "{{ server_appdata_path }}"
+  register: tactical_rmm_saltbox_facts
+  no_log: true
+
+- name: Add DNS record
+  ansible.builtin.include_tasks: "{{ resources_tasks_path }}/dns/tasker.yml"
+  vars:
+    dns_record: "{{ lookup('role_var', '_dns_record') }}"
+    dns_zone: "{{ lookup('role_var', '_dns_zone') }}"
+    dns_proxy: "{{ lookup('role_var', '_dns_proxy') }}"
+
+- name: Remove existing Docker container
+  ansible.builtin.include_tasks: "{{ resources_tasks_path }}/docker/remove_docker_container.yml"
+
+- name: Remove the other Tactical RMM Docker containers
+  ansible.builtin.include_tasks: "{{ resources_tasks_path }}/docker/remove_docker_container.yml"
+  vars:
+    container_name: "{{ lookup('role_var', '_docker_container', role=tactical_rmm_part) }}"
+  loop:
+    - "tactical_rmm_api"
+    - "tactical_rmm_nats"
+    - "tactical_rmm_celerybeat"
+    - "tactical_rmm_celery"
+    - "tactical_rmm_websockets"
+    - "tactical_rmm_backend"
+    - "tactical_rmm_mesh"
+    - "tactical_rmm_init"
+  loop_control:
+    loop_var: tactical_rmm_part
+
+- name: Create directories
+  ansible.builtin.include_tasks: "{{ resources_tasks_path }}/directories/create_directories.yml"
+
+- name: Redis Role
+  ansible.builtin.include_role:
+    name: redis
+  vars:
+    redis_instances: ["{{ lookup('role_var', '_redis_name', role='tactical_rmm') }}"]
+    redis_role_docker_image_tag: "{{ lookup('role_var', '_redis_docker_image_tag', role='tactical_rmm') }}"
+    redis_role_paths_folder: "{{ lookup('role_var', '_redis_paths_folder', role='tactical_rmm') }}"
+    redis_role_paths_location: "{{ lookup('role_var', '_redis_paths_location', role='tactical_rmm') }}"
+
+- name: Postgres Role
+  ansible.builtin.include_role:
+    name: postgres
+  vars:
+    postgres_instances: ["{{ lookup('role_var', '_postgres_name', role='tactical_rmm') }}"]
+    postgres_role_docker_image_repo: "{{ lookup('role_var', '_postgres_docker_image_repo', role='tactical_rmm') }}"
+    postgres_role_docker_image_tag: "{{ lookup('role_var', '_postgres_docker_image_tag', role='tactical_rmm') }}"
+    postgres_role_docker_env_db: "{{ lookup('role_var', '_postgres_docker_env_db', role='tactical_rmm') }}"
+    postgres_role_docker_env_user_include: "{{ lookup('role_var', '_postgres_user', role='tactical_rmm') }}"
+    postgres_role_docker_env_password_include: "{{ tactical_rmm_role_postgres_password_lookup }}"
+    postgres_role_paths_folder: "{{ lookup('role_var', '_postgres_paths_folder', role='tactical_rmm') }}"
+    postgres_role_paths_location: "{{ lookup('role_var', '_postgres_paths_location', role='tactical_rmm') }}"
+
+- name: MongoDB Role
+  ansible.builtin.include_role:
+    name: mongodb
+  vars:
+    mongodb_instances: ["{{ lookup('role_var', '_mongodb_name', role='tactical_rmm') }}"]
+    mongodb_role_docker_image_tag: "{{ lookup('role_var', '_mongodb_docker_image_tag', role='tactical_rmm') }}"
+    mongodb_role_docker_envs_custom:
+      MONGO_INITDB_ROOT_USERNAME: "{{ lookup('role_var', '_mongodb_user', role='tactical_rmm') }}"
+      MONGO_INITDB_ROOT_PASSWORD: "{{ tactical_rmm_role_mongodb_password_lookup }}"
+    mongodb_role_paths_folder: "{{ lookup('role_var', '_mongodb_paths_folder', role='tactical_rmm') }}"
+    mongodb_role_paths_location: "{{ lookup('role_var', '_mongodb_paths_location', role='tactical_rmm') }}"
+
+# The setup needs MeshCentral, and the other containers need the finished setup
+- name: Tactical RMM Mesh Role
+  ansible.builtin.include_role:
+    name: tactical_rmm_mesh
+
+- name: Tactical RMM Init Role
+  ansible.builtin.include_role:
+    name: tactical_rmm_init
+
+- name: Tactical RMM Backend Role
+  ansible.builtin.include_role:
+    name: tactical_rmm_backend
+
+- name: Tactical RMM Websockets Role
+  ansible.builtin.include_role:
+    name: tactical_rmm_websockets
+
+- name: Tactical RMM Celery Role
+  ansible.builtin.include_role:
+    name: tactical_rmm_celery
+
+- name: Tactical RMM Celery Beat Role
+  ansible.builtin.include_role:
+    name: tactical_rmm_celerybeat
+
+- name: Tactical RMM NATS Role
+  ansible.builtin.include_role:
+    name: tactical_rmm_nats
+
+- name: Tactical RMM API Role
+  ansible.builtin.include_role:
+    name: tactical_rmm_api
+
+- name: Create Docker container
+  ansible.builtin.include_tasks: "{{ resources_tasks_path }}/docker/create_docker_container.yml"
+
+- name: RustDesk Role
+  ansible.builtin.include_role:
+    name: rustdesk
+  when: (lookup('role_var', '_rustdesk_enabled', role='tactical_rmm') | bool)
+
+- name: Add RustDesk to Tactical RMM
+  ansible.builtin.include_tasks: "subtasks/rustdesk.yml"
+  when: (lookup('role_var', '_rustdesk_enabled', role='tactical_rmm') | bool)

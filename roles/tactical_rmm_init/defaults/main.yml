@@ -1,0 +1,73 @@
+##########################################################################
+# Title:         Sandbox: Tactical RMM Init | Default Variables          #
+# Author(s):     falco1717                                               #
+# URL:           https://github.com/saltyorg/Sandbox                     #
+# --                                                                     #
+##########################################################################
+#                   GNU General Public License v3.0                      #
+##########################################################################
+---
+################################
+# Docker
+################################
+
+# Container
+tactical_rmm_init_role_docker_container: "{{ tactical_rmm_init_name }}"
+
+# Image
+tactical_rmm_init_role_docker_image_pull: true
+tactical_rmm_init_role_docker_image_repo: "tacticalrmm/tactical"
+tactical_rmm_init_role_docker_image_tag: "{{ lookup('role_var', '_docker_image_tag', role='tactical_rmm') }}"
+tactical_rmm_init_role_docker_image: "{{ lookup('role_var', '_docker_image_repo', role='tactical_rmm_init') }}:{{ lookup('role_var', '_docker_image_tag', role='tactical_rmm_init') }}"
+
+# Envs
+tactical_rmm_init_role_docker_envs_default:
+  TZ: "{{ tz }}"
+  NATS_CONNECT_HOST: "{{ lookup('role_var', '_docker_container', role='tactical_rmm_nats') }}"
+  APP_HOST: "{{ lookup('role_var', '_web_host', role='tactical_rmm') }}"
+  API_HOST: "{{ lookup('role_var', '_web_host', role='tactical_rmm_api') }}"
+  MESH_HOST: "{{ lookup('role_var', '_web_host', role='tactical_rmm_mesh') }}"
+  TRMM_USER: "{{ lookup('role_var', '_admin_user', role='tactical_rmm') }}"
+  TRMM_PASS: "{{ lookup('role_var', '_admin_password', role='tactical_rmm') }}"
+  MESH_USER: "{{ lookup('role_var', '_mesh_user', role='tactical_rmm') }}"
+  MESH_SERVICE: "{{ lookup('role_var', '_docker_container', role='tactical_rmm_mesh') }}"
+  POSTGRES_HOST: "{{ lookup('role_var', '_postgres_name', role='tactical_rmm') }}"
+  POSTGRES_USER: "{{ lookup('role_var', '_postgres_user', role='tactical_rmm') }}"
+  POSTGRES_PASS: "{{ tactical_rmm_role_postgres_password_lookup }}"
+  POSTGRES_DB: "{{ lookup('role_var', '_postgres_docker_env_db', role='tactical_rmm') }}"
+  REDIS_HOST: "{{ lookup('role_var', '_redis_name', role='tactical_rmm') }}"
+  TRMM_DISABLE_WEB_TERMINAL: "{{ lookup('role_var', '_disable_web_terminal', role='tactical_rmm') }}"
+  TRMM_DISABLE_SERVER_SCRIPTS: "{{ lookup('role_var', '_disable_server_scripts', role='tactical_rmm') }}"
+  TRMM_DISABLE_SSO: "{{ lookup('role_var', '_disable_sso', role='tactical_rmm') }}"
+tactical_rmm_init_role_docker_envs_custom: {}
+tactical_rmm_init_role_docker_envs: "{{ lookup('role_var', '_docker_envs_default', role='tactical_rmm_init')
+                                        | combine(lookup('role_var', '_docker_envs_custom', role='tactical_rmm_init')) }}"
+
+# Commands
+tactical_rmm_init_role_docker_commands_default:
+  - "tactical-init"
+tactical_rmm_init_role_docker_commands_custom: []
+tactical_rmm_init_role_docker_commands: "{{ lookup('role_var', '_docker_commands_default', role='tactical_rmm_init')
+                                            + lookup('role_var', '_docker_commands_custom', role='tactical_rmm_init') }}"
+
+# Volumes
+tactical_rmm_init_role_docker_volumes_default:
+  - "{{ lookup('role_var', '_paths_location', role='tactical_rmm') }}/data:/opt/tactical"
+tactical_rmm_init_role_docker_volumes_custom: []
+tactical_rmm_init_role_docker_volumes: "{{ lookup('role_var', '_docker_volumes_default', role='tactical_rmm_init')
+                                           + lookup('role_var', '_docker_volumes_custom', role='tactical_rmm_init') }}"
+tactical_rmm_init_role_docker_volumes_global: false
+
+# Hostname
+tactical_rmm_init_role_docker_hostname: "{{ tactical_rmm_init_name }}"
+
+# Networks
+tactical_rmm_init_role_docker_networks_alias: "{{ tactical_rmm_init_name }}"
+tactical_rmm_init_role_docker_networks_default: []
+tactical_rmm_init_role_docker_networks_custom: []
+tactical_rmm_init_role_docker_networks: "{{ docker_networks_common
+                                            + lookup('role_var', '_docker_networks_default', role='tactical_rmm_init')
+                                            + lookup('role_var', '_docker_networks_custom', role='tactical_rmm_init') }}"
+
+# Restart Policy
+tactical_rmm_init_role_docker_restart_policy: "no"

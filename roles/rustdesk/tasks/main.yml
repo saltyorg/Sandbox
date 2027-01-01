@@ -1,0 +1,54 @@
+##########################################################################
+# Title:         Sandbox: RustDesk | Tasks                               #
+# Author(s):     falco1717                                               #
+# URL:           https://github.com/saltyorg/Sandbox                     #
+# --                                                                     #
+##########################################################################
+#                   GNU General Public License v3.0                      #
+##########################################################################
+---
+- name: Check the ports
+  ansible.builtin.include_tasks: "subtasks/check_ports.yml"
+
+- name: Add DNS record
+  ansible.builtin.include_tasks: "{{ resources_tasks_path }}/dns/tasker.yml"
+  vars:
+    dns_record: "{{ lookup('role_var', '_dns_record') }}"
+    dns_zone: "{{ lookup('role_var', '_dns_zone') }}"
+    dns_proxy: "{{ lookup('role_var', '_dns_proxy') }}"
+
+- name: Remove existing Docker container
+  ansible.builtin.include_tasks: "{{ resources_tasks_path }}/docker/remove_docker_container.yml"
+
+- name: Create directories
+  ansible.builtin.include_tasks: "{{ resources_tasks_path }}/directories/create_directories.yml"
+
+- name: Create Docker container
+  ansible.builtin.include_tasks: "{{ resources_tasks_path }}/docker/create_docker_container.yml"
+
+# RustDesk creates its key pair on the first start, and the relay has to use the same one
+- name: Wait for the key
+  ansible.builtin.wait_for:
+    path: "{{ lookup('role_var', '_paths_location', role='rustdesk') }}/id_ed25519.pub"
+    search_regex: "\\S{40,}"
+    timeout: 60
+
+- name: Read the public key
+  ansible.builtin.slurp:
+    src: "{{ lookup('role_var', '_paths_location', role='rustdesk') }}/id_ed25519.pub"
+  register: rustdesk_public_key
+
+- name: RustDesk Relay Role
+  ansible.builtin.include_role:
+    name: rustdesk_relay
+
+- name: Show what to enter in the RustDesk app
+  ansible.builtin.debug:
+    msg:
+      - "In the RustDesk app, open Settings > Network > ID/Relay server and enter:"
+      - "ID server: {{ rustdesk_role_id_server_lookup }}"
+      - "Relay server: {{ rustdesk_role_relay_server_lookup }}"
+      - "Key: {{ rustdesk_role_public_key_lookup }}"
+      - "Open on the router, to this server: TCP {{ (rustdesk_main_port | int) - 1 }}-{{ (rustdesk_main_port | int) + 1 }} and UDP {{ rustdesk_main_port }}"
+  vars:
+    rustdesk_main_port: "{{ lookup('role_var', '_port', role='rustdesk') }}"

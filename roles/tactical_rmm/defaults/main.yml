@@ -1,0 +1,181 @@
+##########################################################################
+# Title:         Sandbox: Tactical RMM | Default Variables               #
+# Author(s):     falco1717                                               #
+# URL:           https://github.com/saltyorg/Sandbox                     #
+# --                                                                     #
+##########################################################################
+#                   GNU General Public License v3.0                      #
+##########################################################################
+---
+################################
+# Settings
+################################
+
+# Login for the first Tactical RMM administrator. Changing these later does not change the existing
+# account. Spaces, quotes, backslashes and the characters * ? [ ] are not supported.
+tactical_rmm_role_admin_user: "{{ user.name }}"
+tactical_rmm_role_admin_password: "{{ user.pass }}"
+# Login for the first MeshCentral administrator, with the same restrictions
+tactical_rmm_role_mesh_user: "{{ user.name | lower }}"
+tactical_rmm_role_mesh_password: "{{ user.pass }}"
+# Set to "1" to keep your own changes to MeshCentral's config.json. With "0" it is written again on every start.
+tactical_rmm_role_mesh_persistent_config: "0"
+# Turns off the web terminal for everyone
+# Valid options: "True", "False"
+tactical_rmm_role_disable_web_terminal: "False"
+# Turns off scripts that run on the server itself
+# Valid options: "True", "False"
+tactical_rmm_role_disable_server_scripts: "False"
+# Turns off single sign-on inside Tactical RMM
+# Valid options: "True", "False"
+tactical_rmm_role_disable_sso: "False"
+# Also installs a RustDesk server, and adds scripts, fields, actions and a policy for it to Tactical RMM.
+# This opens three ports on the server. Setting it back to false does not remove RustDesk.
+tactical_rmm_role_rustdesk_enabled: false
+# The RustDesk app that the script installs on Windows computers, with the SHA256 checksums of
+# rustdesk-<version>-x86_64.exe and rustdesk-<version>-x86-sciter.exe
+tactical_rmm_role_rustdesk_client_version: "1.5.5"
+tactical_rmm_role_rustdesk_client_sha256_x86_64: "24102101febd3cecd44a31b015c36221bb21bd5369a580435252b43353888cd9"
+tactical_rmm_role_rustdesk_client_sha256_x86: "dca7952826f226cded9840240f47064acfa851dcfaadfb7d34db6cc46617b1d2"
+
+################################
+# Postgres
+################################
+
+tactical_rmm_role_postgres_name: "{{ tactical_rmm_name }}-postgres"
+tactical_rmm_role_postgres_user: "tactical"
+# Generated on the first install when empty
+tactical_rmm_role_postgres_password: ""
+tactical_rmm_role_postgres_docker_env_db: "tacticalrmm"
+tactical_rmm_role_postgres_docker_image_repo: "postgres"
+tactical_rmm_role_postgres_docker_image_tag: "18"
+tactical_rmm_role_postgres_paths_folder: "{{ tactical_rmm_name }}"
+tactical_rmm_role_postgres_paths_location: "{{ server_appdata_path }}/{{ tactical_rmm_role_postgres_paths_folder }}/postgres"
+# Skip docs
+tactical_rmm_role_postgres_password_lookup: "{{ lookup('role_var', '_postgres_password', role='tactical_rmm', default=tactical_rmm_saltbox_facts.facts.postgres_password, default_if_empty=true) }}"
+
+################################
+# MongoDB
+################################
+
+tactical_rmm_role_mongodb_name: "{{ tactical_rmm_name }}-mongodb"
+tactical_rmm_role_mongodb_user: "tactical"
+# Generated on the first install when empty. Use only letters and digits.
+tactical_rmm_role_mongodb_password: ""
+tactical_rmm_role_mongodb_docker_image_tag: "7.0"
+tactical_rmm_role_mongodb_paths_folder: "{{ tactical_rmm_name }}"
+tactical_rmm_role_mongodb_paths_location: "{{ server_appdata_path }}/{{ tactical_rmm_role_mongodb_paths_folder }}/mongodb"
+# Skip docs
+tactical_rmm_role_mongodb_password_lookup: "{{ lookup('role_var', '_mongodb_password', role='tactical_rmm', default=tactical_rmm_saltbox_facts.facts.mongodb_password, default_if_empty=true) }}"
+
+################################
+# Redis
+################################
+
+tactical_rmm_role_redis_name: "{{ tactical_rmm_name }}-redis"
+tactical_rmm_role_redis_docker_image_tag: "8-alpine"
+tactical_rmm_role_redis_paths_folder: "{{ tactical_rmm_name }}"
+tactical_rmm_role_redis_paths_location: "{{ server_appdata_path }}/{{ tactical_rmm_role_redis_paths_folder }}/redis"
+
+################################
+# Paths
+################################
+
+tactical_rmm_role_paths_folders_list:
+  - "{{ lookup('role_var', '_paths_location', role='tactical_rmm') }}"
+  - "{{ lookup('role_var', '_paths_location', role='tactical_rmm') }}/data"
+  - "{{ lookup('role_var', '_paths_location', role='tactical_rmm') }}/data/certs"
+  - "{{ lookup('role_var', '_paths_location', role='tactical_rmm') }}/data/tmp"
+  - "{{ lookup('role_var', '_paths_location', role='tactical_rmm') }}/mesh"
+# The Tactical RMM images always run as this user
+tactical_rmm_role_paths_owner: "1000"
+tactical_rmm_role_paths_group: "1000"
+
+################################
+# Web
+################################
+
+# The dashboard
+tactical_rmm_role_web_subdomain: "rmm"
+tactical_rmm_role_web_domain: "{{ user.domain }}"
+tactical_rmm_role_web_port: "8080"
+tactical_rmm_role_web_url: "{{ lookup('role_web', role='tactical_rmm', scheme='https') }}"
+tactical_rmm_role_web_host: "{{ lookup('role_web', role='tactical_rmm') }}"
+
+################################
+# DNS
+################################
+
+tactical_rmm_role_dns_record: "{{ lookup('role_var', '_web_subdomain', role='tactical_rmm') }}"
+tactical_rmm_role_dns_zone: "{{ lookup('role_var', '_web_domain', role='tactical_rmm') }}"
+# Tactical RMM does not work through the Cloudflare proxy
+tactical_rmm_role_dns_proxy: false
+
+################################
+# Traefik
+################################
+
+# Tactical RMM has its own login, and its agents cannot sign in through SSO
+tactical_rmm_role_traefik_sso_middleware: ""
+tactical_rmm_role_traefik_middleware_default: "{{ traefik_default_middleware }}"
+tactical_rmm_role_traefik_middleware_custom: ""
+tactical_rmm_role_traefik_middleware_default_api: "{{ traefik_default_middleware_api }}"
+tactical_rmm_role_traefik_middleware_custom_api: ""
+tactical_rmm_role_traefik_certresolver: "{{ traefik_default_certresolver }}"
+tactical_rmm_role_traefik_enabled: true
+tactical_rmm_role_traefik_api_enabled: false
+tactical_rmm_role_traefik_api_endpoint: ""
+
+################################
+# Docker
+################################
+
+# Container
+tactical_rmm_role_docker_container: "{{ tactical_rmm_name }}"
+
+# Image
+tactical_rmm_role_docker_image_pull: true
+tactical_rmm_role_docker_image_repo: "tacticalrmm/tactical-frontend"
+# The version of Tactical RMM, for all of its containers. Tactical RMM cannot go back to an older
+# version, so restore a backup instead of lowering it.
+tactical_rmm_role_docker_image_tag: "latest"
+tactical_rmm_role_docker_image: "{{ lookup('role_var', '_docker_image_repo', role='tactical_rmm') }}:{{ lookup('role_var', '_docker_image_tag', role='tactical_rmm') }}"
+
+# Envs
+tactical_rmm_role_docker_envs_default:
+  TZ: "{{ tz }}"
+  API_HOST: "{{ lookup('role_var', '_web_host', role='tactical_rmm_api') }}"
+tactical_rmm_role_docker_envs_custom: {}
+tactical_rmm_role_docker_envs: "{{ lookup('role_var', '_docker_envs_default', role='tactical_rmm')
+                                   | combine(lookup('role_var', '_docker_envs_custom', role='tactical_rmm')) }}"
+
+# Volumes
+tactical_rmm_role_docker_volumes_default:
+  - "{{ lookup('role_var', '_paths_location', role='tactical_rmm') }}/data:/opt/tactical"
+tactical_rmm_role_docker_volumes_custom: []
+tactical_rmm_role_docker_volumes: "{{ lookup('role_var', '_docker_volumes_default', role='tactical_rmm')
+                                      + lookup('role_var', '_docker_volumes_custom', role='tactical_rmm') }}"
+tactical_rmm_role_docker_volumes_global: false
+
+# Hostname
+tactical_rmm_role_docker_hostname: "{{ tactical_rmm_name }}"
+
+# Networks
+tactical_rmm_role_docker_networks_alias: "{{ tactical_rmm_name }}"
+tactical_rmm_role_docker_networks_default: []
+tactical_rmm_role_docker_networks_custom: []
+tactical_rmm_role_docker_networks: "{{ docker_networks_common
+                                       + lookup('role_var', '_docker_networks_default', role='tactical_rmm')
+                                       + lookup('role_var', '_docker_networks_custom', role='tactical_rmm') }}"
+
+# Restart Policy
+tactical_rmm_role_docker_restart_policy: unless-stopped
+
+# Stop Timeout
+# For all Tactical RMM containers. Most of them ignore the request to stop, so waiting longer does not help.
+tactical_rmm_role_docker_stop_timeout: 10
+
+# Dependencies
+tactical_rmm_role_depends_on: "{{ lookup('role_var', '_docker_container', role='tactical_rmm_api') }}"
+tactical_rmm_role_depends_on_delay: "0"
+tactical_rmm_role_depends_on_healthchecks: "false"

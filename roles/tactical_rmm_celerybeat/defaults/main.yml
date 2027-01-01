@@ -1,0 +1,66 @@
+##########################################################################
+# Title:         Sandbox: Tactical RMM Celery Beat | Default Variables   #
+# Author(s):     falco1717                                               #
+# URL:           https://github.com/saltyorg/Sandbox                     #
+# --                                                                     #
+##########################################################################
+#                   GNU General Public License v3.0                      #
+##########################################################################
+---
+################################
+# Docker
+################################
+
+# Container
+tactical_rmm_celerybeat_role_docker_container: "{{ tactical_rmm_celerybeat_name }}"
+
+# Image
+tactical_rmm_celerybeat_role_docker_image_pull: true
+tactical_rmm_celerybeat_role_docker_image_repo: "tacticalrmm/tactical"
+tactical_rmm_celerybeat_role_docker_image_tag: "{{ lookup('role_var', '_docker_image_tag', role='tactical_rmm') }}"
+tactical_rmm_celerybeat_role_docker_image: "{{ lookup('role_var', '_docker_image_repo', role='tactical_rmm_celerybeat') }}:{{ lookup('role_var', '_docker_image_tag', role='tactical_rmm_celerybeat') }}"
+
+# Envs
+tactical_rmm_celerybeat_role_docker_envs_default:
+  TZ: "{{ tz }}"
+  NATS_CONNECT_HOST: "{{ lookup('role_var', '_docker_container', role='tactical_rmm_nats') }}"
+tactical_rmm_celerybeat_role_docker_envs_custom: {}
+tactical_rmm_celerybeat_role_docker_envs: "{{ lookup('role_var', '_docker_envs_default', role='tactical_rmm_celerybeat')
+                                              | combine(lookup('role_var', '_docker_envs_custom', role='tactical_rmm_celerybeat')) }}"
+
+# Commands
+tactical_rmm_celerybeat_role_docker_commands_default:
+  - "tactical-celerybeat"
+tactical_rmm_celerybeat_role_docker_commands_custom: []
+tactical_rmm_celerybeat_role_docker_commands: "{{ lookup('role_var', '_docker_commands_default', role='tactical_rmm_celerybeat')
+                                                  + lookup('role_var', '_docker_commands_custom', role='tactical_rmm_celerybeat') }}"
+
+# Volumes
+tactical_rmm_celerybeat_role_docker_volumes_default:
+  - "{{ lookup('role_var', '_paths_location', role='tactical_rmm') }}/data:/opt/tactical"
+tactical_rmm_celerybeat_role_docker_volumes_custom: []
+tactical_rmm_celerybeat_role_docker_volumes: "{{ lookup('role_var', '_docker_volumes_default', role='tactical_rmm_celerybeat')
+                                                 + lookup('role_var', '_docker_volumes_custom', role='tactical_rmm_celerybeat') }}"
+tactical_rmm_celerybeat_role_docker_volumes_global: false
+
+# Hostname
+tactical_rmm_celerybeat_role_docker_hostname: "{{ tactical_rmm_celerybeat_name }}"
+
+# Networks
+tactical_rmm_celerybeat_role_docker_networks_alias: "{{ tactical_rmm_celerybeat_name }}"
+tactical_rmm_celerybeat_role_docker_networks_default: []
+tactical_rmm_celerybeat_role_docker_networks_custom: []
+tactical_rmm_celerybeat_role_docker_networks: "{{ docker_networks_common
+                                                  + lookup('role_var', '_docker_networks_default', role='tactical_rmm_celerybeat')
+                                                  + lookup('role_var', '_docker_networks_custom', role='tactical_rmm_celerybeat') }}"
+
+# Restart Policy
+tactical_rmm_celerybeat_role_docker_restart_policy: unless-stopped
+
+# User
+tactical_rmm_celerybeat_role_docker_user: "1000:1000"
+
+# Dependencies
+tactical_rmm_celerybeat_role_depends_on: "{{ lookup('role_var', '_postgres_name', role='tactical_rmm') }},{{ lookup('role_var', '_redis_name', role='tactical_rmm') }},{{ lookup('role_var', '_docker_container', role='tactical_rmm_mesh') }}"
+tactical_rmm_celerybeat_role_depends_on_delay: "0"
+tactical_rmm_celerybeat_role_depends_on_healthchecks: "false"

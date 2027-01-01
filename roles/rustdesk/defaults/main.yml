@@ -1,0 +1,104 @@
+##########################################################################
+# Title:         Sandbox: RustDesk | Default Variables                   #
+# Author(s):     falco1717                                               #
+# URL:           https://github.com/saltyorg/Sandbox                     #
+# --                                                                     #
+##########################################################################
+#                   GNU General Public License v3.0                      #
+##########################################################################
+---
+################################
+# Settings
+################################
+
+# RustDesk needs three ports in a row. This is the middle one, used for both TCP and UDP. The port
+# before it and the port after it are TCP only. All three have to be reachable from the internet.
+rustdesk_role_port: "21116"
+# The address computers connect to. Use the server's local IP address here to try RustDesk at home
+# without opening ports on the router.
+rustdesk_role_server: "{{ lookup('role_web', role='rustdesk') }}"
+# Skip docs
+rustdesk_role_id_server_lookup: "{{ lookup('role_var', '_server', role='rustdesk') }}:{{ lookup('role_var', '_port', role='rustdesk') }}"
+# Skip docs
+rustdesk_role_relay_server_lookup: "{{ lookup('role_var', '_server', role='rustdesk') }}:{{ (lookup('role_var', '_port', role='rustdesk') | int) + 1 }}"
+# Skip docs
+rustdesk_role_public_key_lookup: "{{ rustdesk_public_key.content | b64decode | trim }}"
+
+################################
+# Paths
+################################
+
+rustdesk_role_paths_folders_list:
+  - "{{ lookup('role_var', '_paths_location', role='rustdesk') }}"
+
+################################
+# Web
+################################
+
+# RustDesk is not a website. This only sets its address.
+rustdesk_role_web_subdomain: "{{ rustdesk_name }}"
+rustdesk_role_web_domain: "{{ user.domain }}"
+
+################################
+# DNS
+################################
+
+rustdesk_role_dns_record: "{{ lookup('role_var', '_web_subdomain', role='rustdesk') }}"
+rustdesk_role_dns_zone: "{{ lookup('role_var', '_web_domain', role='rustdesk') }}"
+# RustDesk does not work through the Cloudflare proxy
+rustdesk_role_dns_proxy: false
+
+################################
+# Docker
+################################
+
+# Container
+rustdesk_role_docker_container: "{{ rustdesk_name }}"
+
+# Image
+rustdesk_role_docker_image_pull: true
+rustdesk_role_docker_image_repo: "rustdesk/rustdesk-server"
+rustdesk_role_docker_image_tag: "latest"
+rustdesk_role_docker_image: "{{ lookup('role_var', '_docker_image_repo', role='rustdesk') }}:{{ lookup('role_var', '_docker_image_tag', role='rustdesk') }}"
+
+# Ports
+rustdesk_role_docker_ports_default:
+  - "{{ (lookup('role_var', '_port', role='rustdesk') | int) - 1 }}:{{ (lookup('role_var', '_port', role='rustdesk') | int) - 1 }}/tcp"
+  - "{{ lookup('role_var', '_port', role='rustdesk') }}:{{ lookup('role_var', '_port', role='rustdesk') }}/tcp"
+  - "{{ lookup('role_var', '_port', role='rustdesk') }}:{{ lookup('role_var', '_port', role='rustdesk') }}/udp"
+rustdesk_role_docker_ports_custom: []
+rustdesk_role_docker_ports: "{{ lookup('role_var', '_docker_ports_default', role='rustdesk')
+                                + lookup('role_var', '_docker_ports_custom', role='rustdesk') }}"
+
+# Commands
+rustdesk_role_docker_commands_default:
+  - "hbbs"
+  - "-k"
+  - "_"
+  - "-p"
+  - "{{ lookup('role_var', '_port', role='rustdesk') }}"
+rustdesk_role_docker_commands_custom: []
+rustdesk_role_docker_commands: "{{ lookup('role_var', '_docker_commands_default', role='rustdesk')
+                                   + lookup('role_var', '_docker_commands_custom', role='rustdesk') }}"
+
+# Volumes
+rustdesk_role_docker_volumes_default:
+  - "{{ lookup('role_var', '_paths_location', role='rustdesk') }}:/root"
+rustdesk_role_docker_volumes_custom: []
+rustdesk_role_docker_volumes: "{{ lookup('role_var', '_docker_volumes_default', role='rustdesk')
+                                  + lookup('role_var', '_docker_volumes_custom', role='rustdesk') }}"
+rustdesk_role_docker_volumes_global: false
+
+# Hostname
+rustdesk_role_docker_hostname: "{{ rustdesk_name }}"
+
+# Networks
+rustdesk_role_docker_networks_alias: "{{ rustdesk_name }}"
+rustdesk_role_docker_networks_default: []
+rustdesk_role_docker_networks_custom: []
+rustdesk_role_docker_networks: "{{ docker_networks_common
+                                   + lookup('role_var', '_docker_networks_default', role='rustdesk')
+                                   + lookup('role_var', '_docker_networks_custom', role='rustdesk') }}"
+
+# Restart Policy
+rustdesk_role_docker_restart_policy: unless-stopped

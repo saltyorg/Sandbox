@@ -1,0 +1,33 @@
+##########################################################################
+# Title:         Sandbox: RustDesk | Check Ports                         #
+# Author(s):     falco1717                                               #
+# URL:           https://github.com/saltyorg/Sandbox                     #
+# --                                                                     #
+##########################################################################
+#                   GNU General Public License v3.0                      #
+##########################################################################
+---
+- name: Look for containers on the RustDesk ports
+  ansible.builtin.command:
+    argv:
+      - "docker"
+      - "ps"
+      - "--filter"
+      - "publish={{ (rustdesk_main_port | int) - 1 }}-{{ (rustdesk_main_port | int) + 1 }}/tcp"
+      - "--filter"
+      - "publish={{ rustdesk_main_port }}/udp"
+      - "--format"
+      - "{{ '{{' }}.Names{{ '}}' }}"
+  vars:
+    rustdesk_main_port: "{{ lookup('role_var', '_port', role='rustdesk') }}"
+  register: rustdesk_port_users
+  changed_when: false
+
+- name: Stop when another container uses the RustDesk ports
+  ansible.builtin.fail:
+    msg: "The RustDesk ports are in use by: {{ rustdesk_other_containers | join(', ') }}. Remove that container, or set another rustdesk_role_port in the inventory. Nothing was changed."
+  vars:
+    rustdesk_other_containers: "{{ rustdesk_port_users.stdout_lines
+                                   | difference([lookup('role_var', '_docker_container', role='rustdesk'),
+                                                 lookup('role_var', '_docker_container', role='rustdesk_relay')]) }}"
+  when: (rustdesk_other_containers | length > 0)
