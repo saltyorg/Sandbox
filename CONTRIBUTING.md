@@ -4,7 +4,7 @@ Sandbox is maintained by volunteers. Please read these guidelines before request
 
 ## What belongs in Sandbox
 
-Sandbox is not a catch-all for self-hosted software, and we are selective about new roles. A good candidate:
+Sandbox is not a catch-all for self-hosted software; given the large number of existing apps, we are selective about new submissions. A good candidate:
 
 - fits Saltbox's purpose of media acquisition, collection, delivery, and server administration;
 - meets a genuine need among Saltbox users, which you can gauge by opening an issue or a poll in our Discord server;
@@ -12,13 +12,13 @@ Sandbox is not a catch-all for self-hosted software, and we are selective about 
 
 These points are a guide rather than a checklist. Acceptance is at the reviewers' discretion.
 
-## Debrid services
+### Debrid services
 
 We do not provide official integrations or support for applications designed primarily around debrid services. We will also decline applications that actively accommodate debrid workflows.
 
 ## Role standards
 
-Roles must follow Saltbox conventions. [AGENTS.md](AGENTS.md) documents many of them, but conventions evolve and no written list is complete. Where it does not answer a question, follow current, actively deployed roles and check how your role interacts with the rest of the Saltbox ecosystem. Examples of components to consider, among others:
+Roles must follow Saltbox conventions. The [role authoring guide](AGENTS.md) documents many of them, but conventions evolve and no written list is complete. Where it does not answer a question, follow current, actively deployed roles and check how your role interacts with the rest of the Saltbox ecosystem. Examples of components to consider, among others:
 
 - [Saltbox](https://github.com/saltyorg/Saltbox): the shared tasks, lookups, and modules that your role's tasks and defaults call;
 - [sb](https://github.com/saltyorg/sb-rust): the role tags in `sandbox.yml` and the entries in `announcements.yml`;
@@ -49,9 +49,10 @@ AI assistance is tolerated, but you are responsible for everything you submit. Y
 
 We will not get drawn into reviewing by way of your coding agent, whether it replies itself or you pass messages back and forth for it. When identifying problematic agentic code that CI does not report, we will simply mark the pull request "Changes requested" until we are satisfied with the changes.
 
-"Vibe coded" submissions are time-consuming to assess and are likely to be left waiting.
+Wholesale AI-generated submissions are time-consuming to assess and are likely to be left waiting.
 
 ## Pull requests
 
 - Complete the pull request template, including what you tested and the result.
+- Keep each pull request to one application or one cohesive change. Companion roles needed to deploy an application belong in the same pull request; separate applications and unrelated changes do not.
 - Make sure CI passes. We may not review a failing pull request unless the failure is clearly unrelated to your changes, such as a transient failure that also occurs on `master`.
